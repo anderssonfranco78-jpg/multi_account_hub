@@ -211,9 +211,9 @@ class TestChallengerActivationStress(unittest.TestCase):
     def test_cli_live_subprocess_refresh_all(self):
         """
         Execute python hub_engine.py refresh --all via subprocess
-        against the live production database to confirm real CLI behavior.
+        against the isolated copy of the production database to confirm real CLI behavior.
         """
-        cmd = [sys.executable, "hub_engine.py", "refresh", "--all"]
+        cmd = [sys.executable, "hub_engine.py", "--data-path", self.test_db_path, "refresh", "--all"]
         proc = subprocess.run(
             cmd,
             cwd=HUB_ROOT,
@@ -232,9 +232,9 @@ class TestChallengerActivationStress(unittest.TestCase):
     def test_cli_live_subprocess_refresh_by_id(self):
         """
         Execute python hub_engine.py refresh --id steamfur-pro via subprocess
-        against the live production database.
+        against the isolated copy of the production database.
         """
-        cmd = [sys.executable, "hub_engine.py", "refresh", "--id", "steamfur-pro"]
+        cmd = [sys.executable, "hub_engine.py", "--data-path", self.test_db_path, "refresh", "--id", "steamfur-pro"]
         proc = subprocess.run(
             cmd,
             cwd=HUB_ROOT,

@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0",
-  "updated_at": "2026-10-14T16:43:59.321619+00:00",
+  "version": "1.1.0",
+  "updated_at": "2026-10-15T10:33:40.476049+00:00",
   "total_businesses": 4,
   "businesses": [
     {
@@ -9,18 +9,19 @@
       "nicho": "Mascotas & Cuidado del Hogar",
       "producto_asociado": {
         "nombre_completo": "SteamFur Pro™ — Cepillo de Vapor Iónico 3 en 1 para Mascotas",
+        "product_image": "assets/images/steamfur.webp",
         "categoria": "Pet Supplies & Home Care",
         "descripcion": "Conical silicone pet brush with integrated cold ion ultrasonic mist that neutralizes static and allows peeling off shed pet hair in a single solid sheet in 2 seconds.",
         "precio_sugerido_usd": 29.99,
-        "costo_proveedor_usd": 1.0,
-        "costo_envio_usd": 2.5,
-        "costo_puesto_usd": 3.5,
-        "beneficio_neto_usd": 25.02,
-        "margen_neto_pct": 83.43,
-        "markup_multiplier": 8.57,
-        "proveedor_url": "https://www.aliexpress.com/w/wholesale-steamy-cat-brush.html",
+        "costo_proveedor_usd": 4.73,
+        "costo_envio_usd": 3.54,
+        "costo_puesto_usd": 8.27,
+        "beneficio_neto_usd": 18.64,
+        "margen_neto_pct": 62.15,
+        "markup_multiplier": 3.63,
+        "proveedor_url": "https://www.aliexpress.com/item/1005007791672610.html",
         "sourcing_cj_url": "https://cjdropshipping.com/list-detail.html?search=steamy%20pet%20brush",
-        "linea_logistica": "YunExpress Ordinary / CJPacket Fast Line (7 - 10 días laborables)",
+        "linea_logistica": "AliExpress Choice (7–11 días a EE. UU. · 602 uds verificadas en DSers)",
         "paises_objetivo": [
           "US",
           "CA",
@@ -28,8 +29,8 @@
           "AU"
         ]
       },
-      "score_hunter": 100.0,
-      "enlace_tienda": "https://trysteamfur.com/products/pet-brush",
+      "score_hunter": 100,
+      "enlace_tienda": "https://ralfandco.myshopify.com/products/steamfur-pro",
       "cluster_canales": {
         "youtube_shorts": {
           "handle": "@SteamFurPro",
@@ -79,10 +80,10 @@
         "vistas_hoy": 0,
         "clics_tienda_hoy": 0,
         "vistas_ultimos_7_dias": 0,
-        "tasa_conversion_bio_pct": 0.0,
+        "tasa_conversion_bio_pct": 0,
         "dias_sin_publicar": 0,
-        "account_health_score": 17.5,
-        "health_status": "critico"
+        "account_health_score": 95,
+        "health_status": "optimo"
       },
       "historial_metricas": [],
       "ganchos_conversion": {
@@ -121,8 +122,9 @@
       ],
       "status": "activo",
       "created_at": "2026-09-20T12:00:00Z",
-      "updated_at": "2026-10-14T16:43:59.321562+00:00",
-      "refreshed_at": "2026-10-14T16:43:59.321562+00:00"
+      "updated_at": "2026-09-30T03:24:02.505635+00:00",
+      "refreshed_at": "2026-09-30T03:24:02.505635+00:00",
+      "warmup_day": 5
     },
     {
       "id": "prosmile-ultrasonic",
@@ -130,6 +132,7 @@
       "nicho": "Salud Dental & Cuidado Personal",
       "producto_asociado": {
         "nombre_completo": "ProSmile Ultrasonic™ — Limpiador Dental Ultrasónico de Sarro y Placa",
+        "product_image": "assets/images/prosmile.webp",
         "categoria": "Dental Health & Personal Care",
         "descripcion": "Home dental hygiene scaler with 40 kHz acoustic micro-vibrations and bioelectric sensor that shatters solid calculus instantly while stopping automatically on gums.",
         "precio_sugerido_usd": 34.99,
@@ -149,7 +152,7 @@
           "AU"
         ]
       },
-      "score_hunter": 100.0,
+      "score_hunter": 100,
       "enlace_tienda": "https://getprosmile.com/products/ultrasonic-scaler",
       "cluster_canales": {
         "youtube_shorts": {
@@ -197,9 +200,9 @@
         "vistas_hoy": 0,
         "clics_tienda_hoy": 0,
         "vistas_ultimos_7_dias": 0,
-        "tasa_conversion_bio_pct": 0.0,
+        "tasa_conversion_bio_pct": 0,
         "dias_sin_publicar": 0,
-        "account_health_score": 75.0,
+        "account_health_score": 75,
         "health_status": "en_espera"
       },
       "historial_metricas": [],
@@ -239,7 +242,7 @@
       ],
       "status": "en_preparacion",
       "created_at": "2026-09-19T10:00:00Z",
-      "updated_at": "2026-09-23T23:00:00Z"
+      "updated_at": "2026-10-15T10:33:40.476014+00:00"
     },
     {
       "id": "spinerelief-pro",
@@ -247,10 +250,11 @@
       "nicho": "Ergonomía & Salud Lumbar",
       "producto_asociado": {
         "nombre_completo": "SpineRelief Pro™ — Cinturón Neumático de Descompresión Lumbar L1-L5",
+        "product_image": "assets/images/spinerelief.webp",
         "categoria": "Health & Ergonomics",
         "descripcion": "Clinical-grade inflatable lumbar traction belt with 24 pneumatic columns providing 2.5 bar decompression for L1-L5 vertebrae and acute sciatica nerve relief.",
         "precio_sugerido_usd": 54.99,
-        "costo_proveedor_usd": 10.0,
+        "costo_proveedor_usd": 10,
         "costo_envio_usd": 4.8,
         "costo_puesto_usd": 14.8,
         "beneficio_neto_usd": 37.75,
@@ -266,7 +270,7 @@
           "AU"
         ]
       },
-      "score_hunter": 97.0,
+      "score_hunter": 97,
       "enlace_tienda": "https://spinerelief.store/products/traction-belt",
       "cluster_canales": {
         "youtube_shorts": {
@@ -314,9 +318,9 @@
         "vistas_hoy": 0,
         "clics_tienda_hoy": 0,
         "vistas_ultimos_7_dias": 0,
-        "tasa_conversion_bio_pct": 0.0,
+        "tasa_conversion_bio_pct": 0,
         "dias_sin_publicar": 0,
-        "account_health_score": 75.0,
+        "account_health_score": 75,
         "health_status": "en_espera"
       },
       "historial_metricas": [],
@@ -364,10 +368,11 @@
       "nicho": "Automotriz & Herramientas Tácticas",
       "producto_asociado": {
         "nombre_completo": "AeroForce X3™ — Micro-Turbina Violenta de 130,000 RPM para Secado y Detailing",
+        "product_image": "assets/images/aeroforce.webp",
         "categoria": "Automotive & Tactical Tools",
         "descripcion": "Handheld micro-turbine jet fan with 130,000 RPM brushless motor delivering 52 m/s wind speed for contact-free car drying, detailing, and keyboard cleaning without swirl marks.",
         "precio_sugerido_usd": 59.99,
-        "costo_proveedor_usd": 12.0,
+        "costo_proveedor_usd": 12,
         "costo_envio_usd": 4.8,
         "costo_puesto_usd": 16.8,
         "beneficio_neto_usd": 40.55,
@@ -383,7 +388,7 @@
           "UK"
         ]
       },
-      "score_hunter": 97.0,
+      "score_hunter": 97,
       "enlace_tienda": "https://aeroforcejet.com/products/x3-turbo-fan",
       "cluster_canales": {
         "youtube_shorts": {
@@ -431,9 +436,9 @@
         "vistas_hoy": 0,
         "clics_tienda_hoy": 0,
         "vistas_ultimos_7_dias": 0,
-        "tasa_conversion_bio_pct": 0.0,
+        "tasa_conversion_bio_pct": 0,
         "dias_sin_publicar": 0,
-        "account_health_score": 75.0,
+        "account_health_score": 75,
         "health_status": "en_espera"
       },
       "historial_metricas": [],

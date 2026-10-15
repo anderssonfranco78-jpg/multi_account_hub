@@ -68,15 +68,15 @@ INITIAL_BUSINESSES: List[Dict[str, Any]] = [
             "categoria": "Pet Supplies & Home Care",
             "descripcion": "Conical silicone pet brush with integrated cold ion ultrasonic mist that neutralizes static and allows peeling off shed pet hair in a single solid sheet in 2 seconds.",
             "precio_sugerido_usd": 29.99,
-            "costo_proveedor_usd": 1.0,
-            "costo_envio_usd": 2.5,
-            "costo_puesto_usd": 3.5,
-            "beneficio_neto_usd": 25.02,
-            "margen_neto_pct": 83.43,
-            "markup_multiplier": 8.57,
-            "proveedor_url": "https://www.aliexpress.com/w/wholesale-steamy-cat-brush.html",
+            "costo_proveedor_usd": 4.73,
+            "costo_envio_usd": 3.54,
+            "costo_puesto_usd": 8.27,
+            "beneficio_neto_usd": 18.64,
+            "margen_neto_pct": 62.15,
+            "markup_multiplier": 3.63,
+            "proveedor_url": "https://www.aliexpress.com/item/1005007791672610.html",
             "sourcing_cj_url": "https://cjdropshipping.com/list-detail.html?search=steamy%20pet%20brush",
-            "linea_logistica": "YunExpress Ordinary / CJPacket Fast Line (7 - 10 días laborables)",
+            "linea_logistica": "AliExpress Choice (7–11 días a EE. UU. · 602 uds verificadas en DSers)",
             "paises_objetivo": [
                 "US",
                 "CA",
@@ -85,7 +85,7 @@ INITIAL_BUSINESSES: List[Dict[str, Any]] = [
             ]
         },
         "score_hunter": 100.0,
-        "enlace_tienda": "https://trysteamfur.com/products/pet-brush",
+        "enlace_tienda": "https://ralfandco.myshopify.com/products/steamfur-pro",
         "cluster_canales": {
             "youtube_shorts": {
                 "handle": "@SteamFurPro",
@@ -711,7 +711,7 @@ class HealthScorer:
         if posts_today is None:
             posts_today = 0
 
-        if status == "activo" and effective_d_last <= 2 and (posts_today > 0 or effective_d_last == 0):
+        if status == "activo" and effective_d_last <= 2 and posts_today > 0:
             if views_today < 50:
                 p_penalties += 20.0
                 reason = "Riesgo de Shadowban detectado: publicaciones activas con menos de 50 vistas (-20.0 pts)"
@@ -764,13 +764,26 @@ class HealthScorer:
         if not isinstance(metrics_history, list):
             metrics_history = []
 
+        total_channel_posts = sum(
+            (ch.get("videos_publicados") or 0)
+            for ch in channels.values()
+            if isinstance(ch, dict)
+        )
+        is_day_zero = (
+            status == "activo"
+            and not metrics_history
+            and (metrics_summary.get("videos_hoy") or 0) == 0
+            and (metrics_summary.get("vistas_hoy") or 0) == 0
+            and metrics_summary.get("dias_sin_publicar") == 0
+            and total_channel_posts == 0
+        )
+
         # -------------------------------------------------------------
         # 1. Posting Consistency (Max: 35.0 pts)
         # Target: 14 posts over 7 days (2 posts/day)
         # -------------------------------------------------------------
-        if status == "calentamiento":
-            # Warm-up accounts are strictly prohibited from posting in days 1-4.
-            # Grace curve: award full consistency marks.
+        if status == "calentamiento" or is_day_zero:
+            # Warm-up and Day-0 freshly launched accounts receive grace consistency marks.
             s_consistency = 35.0
         else:
             recent_posts_count = 0
@@ -792,11 +805,7 @@ class HealthScorer:
                 # Fallback to summary or channel sums
                 recent_posts_count = metrics_summary.get("videos_hoy") or 0
                 if recent_posts_count == 0:
-                    recent_posts_count = sum(
-                        (ch.get("videos_publicados") or 0)
-                        for ch in channels.values()
-                        if isinstance(ch, dict)
-                    )
+                    recent_posts_count = total_channel_posts
 
             ratio = min(1.0, max(0.0, recent_posts_count / 14.0))
             s_consistency = round(ratio * 35.0, 2)
@@ -805,7 +814,7 @@ class HealthScorer:
         # 2. View Momentum (Max: 30.0 pts)
         # Velocity of 3-day average vs 7-day baseline
         # -------------------------------------------------------------
-        if status == "calentamiento":
+        if status == "calentamiento" or is_day_zero:
             s_momentum = 25.0
         elif len(metrics_history) >= 3:
             last_3 = metrics_history[-3:]
@@ -917,7 +926,7 @@ class HealthScorer:
         else:
             ctr = clicks_sample / max(views_sample, 1)
 
-        if status == "calentamiento":
+        if status == "calentamiento" or is_day_zero:
             s_conversion = 10.0
         elif ctr >= 0.008:
             s_conversion = 10.0
@@ -1495,11 +1504,12 @@ def build_cli_parser() -> argparse.ArgumentParser:
         "command",
         nargs="?",
         default=None,
-        choices=["refresh"],
-        help="Operational command (e.g. refresh)",
+        choices=["refresh", "log-metrics", "set-status", "warmup"],
+        help="Operational command (e.g. refresh, log-metrics, set-status, warmup)",
     )
     parser.add_argument(
         "--id",
+        "--business-id",
         dest="target_id",
         default=None,
         help="Target business ID for commands (e.g. steamfur-pro)",
@@ -1565,7 +1575,8 @@ def build_cli_parser() -> argparse.ArgumentParser:
     parser.add_argument("--include-archived", action="store_true", help="Include archived businesses in list")
     parser.add_argument("--views", type=int, default=0, help="Views count for --log-metric")
     parser.add_argument("--clicks", type=int, default=0, help="Store clicks for --log-metric")
-    parser.add_argument("--posts", type=int, default=0, help="Published posts count for --log-metric")
+    parser.add_argument("--posts", "--videos", dest="posts", type=int, default=0, help="Published posts count for --log-metric")
+    parser.add_argument("--day", type=int, default=1, help="Warmup day (1-5) for warmup command")
     parser.add_argument("--channel", help="Optional specific channel key (e.g. youtube_shorts) for --log-metric")
 
     # Filter arguments
@@ -1592,6 +1603,27 @@ def cli_main(argv: Optional[List[str]] = None) -> int:
     target_id = args.target_id or (args.refresh if (args.refresh and args.refresh != "DEFAULT") else None)
     if getattr(args, "refresh_all", False):
         target_id = None
+
+    if args.command == "log-metrics" and target_id:
+        args.log_metric = target_id
+    elif args.command == "set-status" and target_id and args.status:
+        try:
+            updated = engine.update_business(target_id, {"status": args.status})
+            print(f"[OK] Updated status for '{target_id}' to '{updated.get('status')}'.")
+            return 0
+        except KeyError as err:
+            print(f"[ERROR] {err}", file=sys.stderr)
+            return 1
+    elif args.command == "warmup" and target_id:
+        try:
+            day_clamped = max(1, min(5, int(args.day)))
+            new_status = "activo" if day_clamped >= 5 else "calentamiento"
+            updated = engine.update_business(target_id, {"status": new_status, "warmup_day": day_clamped})
+            print(f"[OK] Warmup day for '{target_id}' set to {day_clamped}/5 (status={updated.get('status')}).")
+            return 0
+        except KeyError as err:
+            print(f"[ERROR] {err}", file=sys.stderr)
+            return 1
 
     if args.command == "refresh" or args.refresh:
         try:

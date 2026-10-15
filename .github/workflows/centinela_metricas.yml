@@ -2,8 +2,9 @@ name: Centinela Métricas Diarias
 
 on:
   schedule:
-    # 12:00 UTC = 06:00 AM CST (El Salvador / Central Standard Time UTC-6)
+    # 12:00 UTC = 06:00 AM CST (El Salvador / Central Standard Time UTC-6) + barridos cada 6 horas
     - cron: '0 12 * * *'
+    - cron: '0 0,6,18 * * *'
   workflow_dispatch:
 
 concurrency:
@@ -17,6 +18,7 @@ jobs:
   refresco-metricas:
     name: Sincronización y Blindaje de Métricas Vivas
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: 1. Checkout del Repositorio
@@ -49,7 +51,24 @@ jobs:
         run: |
           python -m unittest discover tests
 
-      - name: 7. Commit y Push Seguro (Exclusivo data/negocios.json)
+      - name: 7. Resumen de Salud en GitHub Actions
+        if: always()
+        run: |
+          python - << 'EOF' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from pathlib import Path
+          p = Path("data/negocios.json")
+          if p.exists():
+              d = json.loads(p.read_text(encoding="utf-8"))
+              print(f"### 🛡️ Multi-Account Hub Centinela — `{d.get('updated_at', '—')}`")
+              print("| Negocio | Estado | Salud (0-100) | Vistas Hoy | Videos Hoy |")
+              print("|---|---|---|---|---|")
+              for b in d.get("businesses", []):
+                  m = b.get("metricas_resumen", {})
+                  print(f"| **{b.get('nombre')}** | `{b.get('status')}` | **{m.get('account_health_score', '—')}** (`{m.get('health_status', '—')}`) | {m.get('vistas_hoy', 0)} | {m.get('videos_hoy', 0)} |")
+          EOF
+
+      - name: 8. Commit y Push Seguro (Exclusivo data/negocios.json)
         run: |
           git config user.name "Centinela Bot [GitHub Actions]"
           git config user.email "actions@github.com"
@@ -58,5 +77,6 @@ jobs:
             echo "No metric changes detected in data/negocios.json. Working tree clean."
           else
             git commit -m "chore(centinela): sincro metricas vivas [skip ci]"
+            git pull --rebase --autostash -X theirs origin master || (git rebase --abort || true; git fetch origin master && git reset --soft origin/master && git checkout origin/master -- index.html hub_engine.py && git add data/negocios.json && git commit -m "chore(centinela): sincro metricas vivas [skip ci]")
             git push origin master
           fi
