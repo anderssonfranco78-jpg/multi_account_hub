@@ -971,14 +971,37 @@
     if (pushRemote) syncToBackend();
   }
 
+  async function fetchPrivateRepoJson() {
+    var tok = ghToken();
+    if (!tok) return null;
+    try {
+      var r = await fetch('https://api.github.com/repos/' + REPO + '/contents/data/negocios.json', {
+        headers: {
+          'Accept': 'application/vnd.github.raw+json',
+          'Authorization': 'Bearer ' + tok,
+          'X-GitHub-Api-Version': '2022-11-28'
+        },
+        cache: 'no-store'
+      });
+      if (!r.ok) return null;
+      var j = await r.json();
+      if (j && j.content && j.encoding === 'base64') return JSON.parse(b64d(j.content));
+      return j;
+    } catch (e) { return null; }
+  }
+
   async function loadInitialData() {
     var remoteData = null;
-    // 1. Intenta leer data/negocios.json local (servidor o GitHub Pages)
+    // 1. Intenta leer data/negocios.json local (servidor PC)
     try {
       var r1 = await fetch('./data/negocios.json' + '?t=' + Date.now(), { cache: 'no-store' });
       if (r1.ok) remoteData = await r1.json();
     } catch (e) {}
-    // 2. Si estamos en file:/// y hay internet, consulta la copia viva del repo en GitHub
+    // 2. Si el repo está en privado y tenemos el Token de GitHub en el teléfono/navegador, descarga directo de la API privada
+    if (!remoteData && ghToken()) {
+      remoteData = await fetchPrivateRepoJson();
+    }
+    // 3. Fallback a RAW_JSON si el repo fuera público
     if (!remoteData && location.protocol === 'file:') {
       try {
         var r2 = await fetch(RAW_JSON + '?t=' + Date.now(), { cache: 'no-store' });
@@ -1562,7 +1585,14 @@
   }
 
   /* ---------- Sincronización Real con Centinela Local (8766) y GitHub Cloud API ---------- */
-  function ghToken() { try { return localStorage.getItem(TOKEN_KEY) || ''; } catch (e) { return ''; } }
+  function ghToken() {
+    try {
+      var t = localStorage.getItem(TOKEN_KEY) || localStorage.getItem('hub_gh_token') || '';
+      if (t) return t;
+      var cfg = JSON.parse(localStorage.getItem('hunter_gh_cfg') || 'null');
+      return (cfg && cfg.token) ? String(cfg.token) : '';
+    } catch (e) { return ''; }
+  }
   function b64e(str) { var bytes = new TextEncoder().encode(str), bin = ''; for (var i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(bin); }
   function b64d(s) { var bin = atob(String(s).replace(/\s/g, '')), bytes = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i); return new TextDecoder().decode(bytes); }
 
@@ -1607,16 +1637,19 @@
       } catch (e) {}
     }
     state.businesses = state.businesses.map(normalizeBusiness);
-    // Intenta releer data/negocios.json en vivo desde servidor o GitHub
+    // Intenta releer data/negocios.json en vivo desde servidor local o API del repositorio privado de GitHub
     try {
-      var url = location.protocol === 'file:' ? (RAW_JSON + '?t=' + Date.now()) : ('data/negocios.json?t=' + Date.now());
-      var r = await fetch(url, { cache: 'no-store' });
-      if (r.ok) {
-        var j = await r.json();
-        if (j && Array.isArray(j.businesses) && (!state.updatedAt || (j.updated_at && j.updated_at > state.updatedAt))) {
-          state.businesses = j.businesses.map(normalizeBusiness);
-          state.updatedAt = j.updated_at;
-        }
+      var j = null;
+      if (location.protocol !== 'file:') {
+        var r = await fetch('data/negocios.json?t=' + Date.now(), { cache: 'no-store' });
+        if (r.ok) j = await r.json();
+      }
+      if (!j && ghToken()) {
+        j = await fetchPrivateRepoJson();
+      }
+      if (j && Array.isArray(j.businesses) && (!state.updatedAt || (j.updated_at && j.updated_at > state.updatedAt))) {
+        state.businesses = j.businesses.map(normalizeBusiness);
+        state.updatedAt = j.updated_at;
       }
     } catch (e) {}
     // Si tiene token de GitHub, lanza también el workflow centinela_metricas.yml
