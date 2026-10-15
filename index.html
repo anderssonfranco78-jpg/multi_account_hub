@@ -984,7 +984,9 @@
         cache: 'no-store'
       });
       if (!r.ok) return null;
-      var j = await r.json();
+      var text = await r.text();
+      var j = JSON.parse(text);
+      if (j && Array.isArray(j.businesses)) return j;
       if (j && j.content && j.encoding === 'base64') return JSON.parse(b64d(j.content));
       return j;
     } catch (e) { return null; }
