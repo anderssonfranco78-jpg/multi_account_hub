@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "updated_at": "2026-11-10T01:20:03.734257+00:00",
+  "updated_at": "2026-11-10T14:36:14.900403+00:00",
   "total_businesses": 4,
   "businesses": [
     {
@@ -40,7 +40,7 @@
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-11-10T01:20:03.734208+00:00"
+          "ultimo_sondeo": "2026-11-10T14:36:14.900360+00:00"
         },
         "instagram_reels": {
           "handle": "@steamfurpro",
@@ -50,7 +50,7 @@
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-11-10T01:20:03.734208+00:00"
+          "ultimo_sondeo": "2026-11-10T14:36:14.900360+00:00"
         },
         "facebook_reels": {
           "handle": "SteamFur Pro Official",
@@ -60,7 +60,7 @@
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-11-10T01:20:03.734208+00:00"
+          "ultimo_sondeo": "2026-11-10T14:36:14.900360+00:00"
         }
       },
       "credenciales_aisladas": {
@@ -122,8 +122,8 @@
       ],
       "status": "activo",
       "created_at": "2026-09-20T12:00:00Z",
-      "updated_at": "2026-11-10T01:20:03.734208+00:00",
-      "refreshed_at": "2026-11-10T01:20:03.734208+00:00",
+      "updated_at": "2026-11-10T14:36:14.900360+00:00",
+      "refreshed_at": "2026-11-10T14:36:14.900360+00:00",
       "warmup_day": 5
     },
     {
