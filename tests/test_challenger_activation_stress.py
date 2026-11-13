@@ -43,23 +43,47 @@ class TestChallengerActivationStress(unittest.TestCase):
         self.temp_dir = tempfile.mkdtemp(prefix="hub_challenger_test_")
         self.test_db_path = os.path.join(self.temp_dir, "negocios.json")
 
-        # Load canonical seed businesses from data/negocios.json if available, else INITIAL_BUSINESSES
-        canonical_path = os.path.join(HUB_ROOT, "data", "negocios.json")
-        if os.path.exists(canonical_path):
-            with open(canonical_path, "r", encoding="utf-8") as f:
-                data = json.load(f)
-        else:
-            data = {
-                "version": "1.0.0",
-                "updated_at": datetime.now(timezone.utc).isoformat(),
-                "total_businesses": len(INITIAL_BUSINESSES),
-                "businesses": copy.deepcopy(INITIAL_BUSINESSES),
-            }
+        # Initialize isolated 4-store lifecycle fixture from INITIAL_BUSINESSES
+        data = {
+            "version": "1.0.0",
+            "updated_at": datetime.now(timezone.utc).isoformat(),
+            "total_businesses": len(INITIAL_BUSINESSES),
+            "businesses": copy.deepcopy(INITIAL_BUSINESSES),
+        }
 
         with open(self.test_db_path, "w", encoding="utf-8") as f:
             json.dump(data, f, indent=2, ensure_ascii=False)
 
         self.engine = HubEngine(data_path=self.test_db_path)
+
+    def test_production_negocios_json_has_all_9_active_products_and_27_channels(self):
+        """Verify that production data/negocios.json contains all 9 active Ralf & Co. products and 27 active channels."""
+        canonical_path = os.path.join(HUB_ROOT, "data", "negocios.json")
+        self.assertTrue(os.path.exists(canonical_path))
+        prod_engine = HubEngine(data_path=canonical_path)
+        businesses = prod_engine.list_businesses()
+        self.assertEqual(len(businesses), 9, f"Expected 9 businesses in production negocios.json, got {len(businesses)}")
+        expected_ids = {
+            "steamfur-pro",
+            "prosmile-ultrasonic",
+            "spinerelief-pro",
+            "aeroforce-x3",
+            "babyhalo-pro",
+            "luxeweave-pro",
+            "solarfirefly-pro",
+            "magneglide-pro",
+            "rapiddice-pro",
+        }
+        self.assertEqual({b["id"] for b in businesses}, expected_ids)
+        active_channels = 0
+        for b in businesses:
+            self.assertEqual(b["status"], "activo", f"Business {b['id']} should be 'activo'")
+            for ch_key in ("youtube_shorts", "instagram_reels", "facebook_reels"):
+                ch = b["cluster_canales"][ch_key]
+                self.assertEqual(ch["estado"], "activo", f"Channel {ch_key} of {b['id']} should be 'activo'")
+                self.assertTrue(ch.get("canal_url", "").startswith("https://"))
+                active_channels += 1
+        self.assertEqual(active_channels, 27, "All 27 channels across the 9 products must be active")
 
     def tearDown(self):
         """Cleans up temporary directory after each test."""

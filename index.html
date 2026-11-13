@@ -281,7 +281,7 @@
       <i data-lucide="crosshair"></i><span>Ir a Dropshipping Hunter</span><i data-lucide="arrow-up-right" style="margin-left:auto"></i>
     </a>
 
-    <div class="nav-label">Tus Negocios &amp; Clústeres <span class="count" id="sideCount">4</span></div>
+    <div class="nav-label">Tus Negocios &amp; Clústeres <span class="count" id="sideCount">9</span></div>
     <div id="sideWatch" class="watch"></div>
 
     <div class="nav-label">Estado del Sistema</div>
@@ -292,8 +292,8 @@
       <button type="button" class="src" data-src="El robot Centinela en GitHub Actions recalcula la salud de las cuentas cada 6 horas y protege index.html.">
         <span class="sdot info" id="srcCloudDot"></span><span class="src-name">Centinela GitHub</span><span class="src-val info" id="srcCloudVal">ACTIVO</span>
       </button>
-      <button type="button" class="src" data-src="Tienda Shopify activa: ralfandco.myshopify.com (alias: https://steamfurpro.myshopify.com) conectada con DSers (Listing AliExpress Choice 1005007791672610).">
-        <span class="sdot ok"></span><span class="src-name">Shopify + DSers</span><span class="src-val ok">CONECTADO</span>
+      <button type="button" class="src" data-src="Tienda Shopify activa: ralfandco.myshopify.com con los 9 productos ganadores 100% conectados en DSers (Unmapped: 0).">
+        <span class="sdot ok"></span><span class="src-name">Shopify + DSers (9/9)</span><span class="src-val ok">CONECTADO</span>
       </button>
     </div>
 
@@ -336,27 +336,27 @@
         <div>
           <div class="bdg ok" style="margin-bottom:6px"><i data-lucide="shield-check"></i>Arquitectura Tripartita · Lurn GOTY Edition</div>
           <h1>Centro de Mando Multi-Cuentas</h1>
-          <p>Administra tus tiendas Shopify, tus 12 cuentas orgánicas (YouTube Shorts, Instagram Reels y Facebook Reels), el protocolo de calentamiento y el Account Health Score en tiempo real.</p>
+          <p>Administra tu tienda Ralf &amp; Co. en Shopify, tus 27 cuentas orgánicas de los 9 productos (YouTube Shorts, Instagram Reels y Facebook Reels), el protocolo de calentamiento y el Account Health Score en tiempo real.</p>
         </div>
         <div class="kpis5">
           <div class="kpi" title="Negocios con estado Activo publicando contenido diario">
             <div class="kpi-h"><span>Negocios Activos</span><i data-lucide="store" class="lime"></i></div>
-            <div class="kpi-v dm lime" id="kpi-negocios-activos">1 / 4</div>
-            <div class="kpi-s" id="kpi-negocios-pct">25% en producción diaria</div>
+            <div class="kpi-v dm lime" id="kpi-negocios-activos">9 / 9</div>
+            <div class="kpi-s" id="kpi-negocios-pct">100% Operativo</div>
           </div>
           <div class="kpi" title="Canales activos dentro del Triángulo Orgánico (YT Shorts + IG Reels + FB Reels)">
             <div class="kpi-h"><span>Canales Sociales</span><i data-lucide="share-2" class="cyan"></i></div>
-            <div class="kpi-v dm" id="kpi-canales-totales">3 / 12</div>
-            <div class="kpi-s" id="kpi-canales-breakdown">4 YT · 4 IG · 4 FB</div>
+            <div class="kpi-v dm" id="kpi-canales-totales">27 / 27 Canales</div>
+            <div class="kpi-s" id="kpi-canales-breakdown">9 YT · 9 IG · 9 FB (Triángulo Orgánico)</div>
           </div>
           <div class="kpi" title="Salud algorítmica promedio de las cuentas activas (0 a 100)">
             <div class="kpi-h"><span>Salud Promedio</span><i data-lucide="heart-pulse" class="lime"></i></div>
-            <div class="kpi-v dm lime" id="kpi-salud-media">95.0</div>
+            <div class="kpi-v dm lime" id="kpi-salud-media">95.0 / 100</div>
             <div class="kpi-s">Consistencia + Momentum</div>
           </div>
           <div class="kpi" title="Videos publicados hoy vs meta diaria (2 por negocio activo)">
             <div class="kpi-h"><span>Videos Hoy</span><i data-lucide="clapperboard" class="amber"></i></div>
-            <div class="kpi-v dm" id="kpi-videos-hoy">0 / 2</div>
+            <div class="kpi-v dm" id="kpi-videos-hoy">0 / 18 Videos</div>
             <div class="kpi-s" id="kpi-trafico-estimado">0 vistas hoy</div>
           </div>
           <div class="kpi" title="Clics hacia el enlace de la tienda Shopify hoy">
@@ -393,7 +393,7 @@
           <option value="health">Ordenar: Salud Algorítmica</option>
           <option value="margin">Ordenar: Margen Neto</option>
         </select>
-        <span class="muted" style="font-size:12px" id="results-count">Mostrando 4 de 4 negocios</span>
+        <span class="muted" style="font-size:12px" id="results-count">Mostrando 9 de 9 negocios (27 canales)</span>
       </div>
 
       <div id="businesses-grid" class="bgrid"></div>
@@ -539,43 +539,44 @@
   var RAW_JSON = 'https://raw.githubusercontent.com/anderssonfranco78-jpg/multi_account_hub/master/data/negocios.json';
   var LOCAL_API = 'http://127.0.0.1:8766';
   var TOKEN_KEY = 'hunter-gh-token'; // compartido con Dropshipping Hunter en github.io
-  var STORAGE_KEY = 'antigravity_hub_businesses_v3_0';
-  var STORAGE_TS_KEY = 'antigravity_hub_updated_at_v3_0';
+  var STORAGE_KEY = 'antigravity_hub_businesses_v4_0';
+  var STORAGE_TS_KEY = 'antigravity_hub_updated_at_v4_0';
 
-  /* ---------- Semilla canónica sincronizada con data/negocios.json y DSers Choice ---------- */
+  /* ---------- Semilla canónica sincronizada con data/negocios.json y DSers Choice (9 productos · 27 canales activos) ---------- */
   var INITIAL_SEED_DATA = {
-    version: '1.1.0',
-    updated_at: '2026-10-12T15:10:15Z',
-    total_businesses: 4,
+    version: '2.0.0',
+    updated_at: '2026-11-13T20:00:00+00:00',
+    total_businesses: 9,
     businesses: [
       {
         id: 'steamfur-pro',
         nombre: 'SteamFur Pro™',
         nicho: 'Mascotas & Cuidado del Hogar',
         producto_asociado: {
-          nombre_completo: 'SteamFur Pro™ — Cepillo de Vapor Iónico 3 en 1 para Mascotas',
+          nombre_completo: 'SteamFur Pro™ — 3-in-1 Ultrasonic Mist Pet Groomer',
+          product_image: 'assets/images/steamfur.webp',
           categoria: 'Pet Supplies & Home Care',
-          descripcion: 'Cepillo ultrasónico 3 en 1 de vapor frío para mascotas que neutraliza la estática y retira el pelo muerto en una sola lámina en 2 segundos.',
+          descripcion: 'Conical silicone pet brush with integrated cold ion ultrasonic mist that neutralizes static and allows peeling off shed pet hair in a single solid sheet in 2 seconds.',
           precio_sugerido_usd: 29.99,
-          costo_proveedor_usd: 4.73,
-          costo_envio_usd: 3.54,
-          costo_puesto_usd: 8.27,
-          beneficio_neto_usd: 18.64,
-          margen_neto_pct: 62.15,
-          markup_multiplier: 3.63,
+          costo_proveedor_usd: 3.45,
+          costo_envio_usd: 1.99,
+          costo_puesto_usd: 5.44,
+          beneficio_neto_usd: 21.47,
+          margen_neto_pct: 71.59,
+          markup_multiplier: 5.51,
           proveedor_url: 'https://www.aliexpress.com/item/1005007791672610.html',
-          linea_logistica: 'AliExpress Choice (7–11 días a EE. UU. · 602 uds verificadas en DSers)',
+          linea_logistica: 'AliExpress Choice / USPS (7–12 días hábiles a EE. UU. · 7,111 uds en DSers · Tracking activo)',
           paises_objetivo: ['US', 'CA', 'UK', 'AU']
         },
         score_hunter: 100.0,
         enlace_tienda: 'https://ralfandco.myshopify.com/products/steamfur-pro',
         cluster_canales: {
-          youtube_shorts: { handle: '@SteamFurPro', canal_url: 'https://www.youtube.com/@SteamFurPro', estado: 'activo', seguidores: 0, reproducciones_totales: 0, videos_publicados: 0, ultimo_post: null },
+          youtube_shorts: { handle: '@SteamFurPro', canal_url: 'https://www.youtube.com/channel/UCpJo7z99cTA1DFC36nK0Zng', estado: 'activo', seguidores: 0, reproducciones_totales: 0, videos_publicados: 0, ultimo_post: null },
           instagram_reels: { handle: '@steamfurpro', canal_url: 'https://www.instagram.com/steamfurpro', estado: 'activo', seguidores: 0, reproducciones_totales: 0, videos_publicados: 0, ultimo_post: null },
-          facebook_reels: { handle: 'SteamFur Pro Official', canal_url: 'https://www.facebook.com/profile.php?id=61594892791830', estado: 'activo', seguidores: 0, reproducciones_totales: 0, videos_publicados: 0, ultimo_post: null }
+          facebook_reels: { handle: 'SteamFur Pro', canal_url: 'https://www.facebook.com/profile.php?id=61594892791830', estado: 'activo', seguidores: 0, reproducciones_totales: 0, videos_publicados: 0, ultimo_post: null }
         },
         credenciales_aisladas: {
-          correo_gestion: 'ops.steamfur@gmail.com',
+          correo_gestion: 'anderssonfranco78+steamfur@gmail.com',
           perfil_antidetect: 'Profile-Dolphin-SteamFur-01',
           proxy_asignado: 'us-ny-res-01.proxy-pool.net:8080',
           sim_mcc: '310 (T-Mobile USA)',
@@ -583,8 +584,8 @@
           n8n_credential_ref: 'n8n_cred_steamfur_meta_v3'
         },
         metricas_resumen: {
-          videos_hoy: 2, vistas_hoy: 0, clics_tienda_hoy: 0, vistas_ultimos_7_dias: 0,
-          tasa_conversion_bio_pct: 0.0, account_health_score: 96.0, health_status: 'optimo', alertas_activas: []
+          videos_hoy: 0, vistas_hoy: 0, clics_tienda_hoy: 0, vistas_ultimos_7_dias: 0,
+          tasa_conversion_bio_pct: 0.0, dias_sin_publicar: 0, account_health_score: 95.0, health_status: 'optimo', alertas_activas: []
         },
         ganchos_conversion: {
           gancho_1_curiosidad: {
@@ -613,37 +614,39 @@
           }
         },
         status: 'activo',
-        created_at: '2026-09-24T02:00:00Z'
+        warmup_day: 5,
+        created_at: '2026-09-20T12:00:00Z'
       },
       {
         id: 'prosmile-ultrasonic',
-        nombre: 'ProSmile Ultrasonic™',
-        nicho: 'Cuidado Dental & Salud Bucal',
+        nombre: 'UltraSmile Pro™',
+        nicho: 'Salud Dental & Cuidado Personal',
         producto_asociado: {
-          nombre_completo: 'ProSmile Ultrasonic™ — Removedor Ultrasónico de Sarro y Placa Dental con LED',
-          categoria: 'Oral Care & Personal Health',
-          descripcion: 'Limpiador dental ultrasónico de 40 kHz que solo vibra al tocar superficies duras (sarro/esmalte) y se detiene automáticamente al tocar las encías.',
-          precio_sugerido_usd: 36.99,
-          costo_proveedor_usd: 3.10,
-          costo_envio_usd: 3.10,
-          costo_puesto_usd: 6.20,
-          beneficio_neto_usd: 27.09,
-          margen_neto_pct: 73.24,
-          markup_multiplier: 5.97,
-          proveedor_url: 'https://www.aliexpress.com/w/wholesale-ultrasonic-dental-scaler-led.html',
-          linea_logistica: 'AliExpress Choice (7–10 días a EE. UU.)',
+          nombre_completo: 'UltraSmile Pro™ — Smart 37kHz Plaque & Calculus Scaler',
+          product_image: 'assets/images/prosmile.webp',
+          categoria: 'Dental Health & Personal Care',
+          descripcion: 'Home dental hygiene scaler (37 kHz acoustic resonance, 5 modes & 9 intensity levels, UV sterilizer cap, LED spotlight, Smart Gum-Protection Chip). Standard Kit ($34.99) & Pro Kit ($44.99).',
+          precio_sugerido_usd: 34.99,
+          costo_proveedor_usd: 11.15,
+          costo_envio_usd: 0.0,
+          costo_puesto_usd: 11.15,
+          beneficio_neto_usd: 20.11,
+          margen_neto_pct: 57.47,
+          markup_multiplier: 3.14,
+          proveedor_url: 'https://www.aliexpress.com/item/1005005236582798.html',
+          linea_logistica: 'AliExpress Choice / USPS (7–12 días hábiles a EE. UU. · 154 uds en DSers)',
           paises_objetivo: ['US', 'CA', 'UK', 'AU']
         },
         score_hunter: 100.0,
-        enlace_tienda: 'https://getprosmile.com/products/ultrasonic-scaler',
+        enlace_tienda: 'https://ralfandco.myshopify.com/products/prosmile-ultrasonic',
         cluster_canales: {
-          youtube_shorts: { handle: '@ProSmileCare', canal_url: 'https://www.youtube.com/@ProSmileCare', estado: 'pausado', seguidores: 0, reproducciones_totales: 0, videos_publicados: 0, ultimo_post: null },
-          instagram_reels: { handle: '@prosmile.care', canal_url: 'https://www.instagram.com/prosmile.care', estado: 'pausado', seguidores: 0, reproducciones_totales: 0, videos_publicados: 0, ultimo_post: null },
-          facebook_reels: { handle: 'ProSmile Dental Lab', canal_url: 'https://www.facebook.com/prosmilecare', estado: 'pausado', seguidores: 0, reproducciones_totales: 0, videos_publicados: 0, ultimo_post: null }
+          youtube_shorts: { handle: '@UltraSmilePro', canal_url: 'https://www.youtube.com/channel/UCZFEEyOLQf2s9k-TAvz60jA', estado: 'activo', seguidores: 0, reproducciones_totales: 0, videos_publicados: 0, ultimo_post: null },
+          instagram_reels: { handle: '@ultrasmilepro.us', canal_url: 'https://www.instagram.com/ultrasmilepro.us', estado: 'activo', seguidores: 0, reproducciones_totales: 0, videos_publicados: 0, ultimo_post: null },
+          facebook_reels: { handle: 'UltraSmile Pro', canal_url: 'https://www.facebook.com/UltraSmilePro', estado: 'activo', seguidores: 0, reproducciones_totales: 0, videos_publicados: 0, ultimo_post: null }
         },
         credenciales_aisladas: {
-          correo_gestion: 'ops.prosmile@gmail.com',
-          perfil_antidetect: 'Profile-Dolphin-ProSmile-02',
+          correo_gestion: 'anderssonfranco78+ultrasmile@gmail.com',
+          perfil_antidetect: 'Profile-Dolphin-UltraSmile-02',
           proxy_asignado: 'us-tx-res-02.proxy-pool.net:8080',
           sim_mcc: '310 (AT&T USA)',
           burner_device: 'Burner-MotoG-AT&T-02',
@@ -651,26 +654,26 @@
         },
         metricas_resumen: {
           videos_hoy: 0, vistas_hoy: 0, clics_tienda_hoy: 0, vistas_ultimos_7_dias: 0,
-          tasa_conversion_bio_pct: 0.0, account_health_score: 75.0, health_status: 'en_espera', alertas_activas: []
+          tasa_conversion_bio_pct: 0.0, dias_sin_publicar: 0, account_health_score: 95.0, health_status: 'optimo', alertas_activas: []
         },
         ganchos_conversion: {
           gancho_1_curiosidad: {
             nombre: 'Curiosidad Disruptiva (La Prueba de la Encía)',
-            voz_cliente: 'Watch what happens when I press this 40,000 Hz dental scaler directly against a soft balloon...',
+            voz_cliente: 'Watch what happens when I press this 37,000 Hz dental scaler directly against a soft balloon...',
             voz_creador: 'Nothing! Because smart piezoelectric resonance only activates on hard calcified tartar—never on soft gum tissue. Now watch it shatter coffee stains off a real tooth model in 3 seconds.',
             sfx: 'SFX_ULTRASONIC_PING', texto_3d: 'GUM-SAFE TECH'
           },
           gancho_2_agitacion: {
             nombre: 'Agitación de Dolor Real (La Factura de $280)',
             voz_cliente: 'My dentist just quoted me $280 for a 15-minute tartar scraping session without insurance.',
-            voz_creador: 'And they use the exact same ultrasonic frequency you can now use in your bathroom mirror. ProSmile breaks down hardened plaque behind your lower teeth before it turns into gum recession.',
+            voz_creador: 'And they use the exact same ultrasonic frequency you can now use in your bathroom mirror. UltraSmile breaks down hardened plaque behind your lower teeth before it turns into gum recession.',
             sfx: 'SFX_CASH_REGISTER_BUZZ', texto_3d: 'SAVE $280'
           },
           gancho_3_contrariano: {
             nombre: 'Ángulo Contrariano (Por Qué el Cepillado Falla)',
             voz_cliente: 'You can brush three times a day and still have yellow tartar build-up between your bottom teeth.',
             voz_creador: 'Once plaque calcifies after 48 hours, nylon bristles literally bounce right off it. Only high-frequency acoustic micro-vibrations can detach tartar from the gumline.',
-            sfx: 'SFX_SONIC_SWEEP', texto_3d: '40,000 VIBRATIONS/S'
+            sfx: 'SFX_SONIC_SWEEP', texto_3d: '37,000 VIBRATIONS/S'
           },
           gancho_4_transformacion: {
             nombre: 'Transformación Inmediata (Manchas de Café)',
@@ -679,37 +682,39 @@
             sfx: 'SFX_SPARKLE_CHIME', texto_3d: 'INSTANT WHITE'
           }
         },
-        status: 'en_preparacion',
-        created_at: '2026-09-24T02:00:00Z'
+        status: 'activo',
+        warmup_day: 5,
+        created_at: '2026-09-21T12:00:00Z'
       },
       {
         id: 'spinerelief-pro',
         nombre: 'SpineRelief Pro™',
-        nicho: 'Ergonomía & Alivio del Dolor',
+        nicho: 'Salud & Ergonomía Lumbar',
         producto_asociado: {
-          nombre_completo: 'SpineRelief Pro™ — Dispositivo de Tracción Lumbar Dinámica 3 en 1 (Calor + EMS)',
-          categoria: 'Health & Posture Recovery',
-          descripcion: 'Dispositivo ortopédico lumbar con bolsa de aire de tracción dinámica, compresa térmica infrarroja y pulsos neuromusculares.',
-          precio_sugerido_usd: 58.99,
-          costo_proveedor_usd: 9.80,
-          costo_envio_usd: 5.50,
-          costo_puesto_usd: 15.30,
-          beneficio_neto_usd: 37.86,
-          margen_neto_pct: 64.18,
-          markup_multiplier: 3.86,
-          proveedor_url: 'https://www.aliexpress.com/w/wholesale-electric-lumbar-traction-device.html',
-          linea_logistica: 'AliExpress Choice (8–12 días a EE. UU.)',
+          nombre_completo: 'SpineRelief Pro™ — Clinical Air-Traction Lumbar Decompression Belt',
+          product_image: 'assets/images/spinerelief.webp',
+          categoria: 'Health & Ergonomics',
+          descripcion: '100% mechanical H-column pneumatic lumbar traction belt (116x13cm, fits 29"-49" waists with included extension belt, PU leather + TPU air core + manual pressure-gauge air pump) for L1-L5 disc decompression.',
+          precio_sugerido_usd: 54.99,
+          costo_proveedor_usd: 18.99,
+          costo_envio_usd: 0.0,
+          costo_puesto_usd: 18.99,
+          beneficio_neto_usd: 30.19,
+          margen_neto_pct: 54.9,
+          markup_multiplier: 2.9,
+          proveedor_url: 'https://www.aliexpress.com/item/3256809646946050.html',
+          linea_logistica: 'AliExpress Choice / USPS (7–12 días hábiles a EE. UU. · 105 uds en DSers)',
           paises_objetivo: ['US', 'CA', 'UK', 'AU']
         },
         score_hunter: 97.0,
-        enlace_tienda: 'https://spinereliefpro.com/products/lumbar-traction',
+        enlace_tienda: 'https://ralfandco.myshopify.com/products/spinerelief-pro',
         cluster_canales: {
-          youtube_shorts: { handle: '@SpineReliefPro', canal_url: 'https://www.youtube.com/@SpineReliefPro', estado: 'pausado', seguidores: 0, reproducciones_totales: 0, videos_publicados: 0, ultimo_post: null },
-          instagram_reels: { handle: '@spinerelief.pro', canal_url: 'https://www.instagram.com/spinerelief.pro', estado: 'pausado', seguidores: 0, reproducciones_totales: 0, videos_publicados: 0, ultimo_post: null },
-          facebook_reels: { handle: 'SpineRelief Back Recovery', canal_url: 'https://www.facebook.com/spinereliefpro', estado: 'pausado', seguidores: 0, reproducciones_totales: 0, videos_publicados: 0, ultimo_post: null }
+          youtube_shorts: { handle: '@SpineReliefProUS', canal_url: 'https://www.youtube.com/channel/UCe9UbsuzMXT6hzonYsTd7HA', estado: 'activo', seguidores: 0, reproducciones_totales: 0, videos_publicados: 0, ultimo_post: null },
+          instagram_reels: { handle: '@spinereliefpro.us', canal_url: 'https://www.instagram.com/spinereliefpro.us', estado: 'activo', seguidores: 0, reproducciones_totales: 0, videos_publicados: 0, ultimo_post: null },
+          facebook_reels: { handle: 'SpineRelief Pro', canal_url: 'https://www.facebook.com/SpineReliefPro', estado: 'activo', seguidores: 0, reproducciones_totales: 0, videos_publicados: 0, ultimo_post: null }
         },
         credenciales_aisladas: {
-          correo_gestion: 'ops.spinerelief@gmail.com',
+          correo_gestion: 'anderssonfranco78+spinerelief@gmail.com',
           perfil_antidetect: 'Profile-Dolphin-SpineRelief-03',
           proxy_asignado: 'us-fl-res-03.proxy-pool.net:8080',
           sim_mcc: '310 (Verizon USA)',
@@ -718,65 +723,67 @@
         },
         metricas_resumen: {
           videos_hoy: 0, vistas_hoy: 0, clics_tienda_hoy: 0, vistas_ultimos_7_dias: 0,
-          tasa_conversion_bio_pct: 0.0, account_health_score: 75.0, health_status: 'en_espera', alertas_activas: []
+          tasa_conversion_bio_pct: 0.0, dias_sin_publicar: 0, account_health_score: 95.0, health_status: 'optimo', alertas_activas: []
         },
         ganchos_conversion: {
           gancho_1_curiosidad: {
             nombre: 'Curiosidad Disruptiva (El Espacio L4-L5)',
             voz_cliente: 'Why does your lower back feel locked up every morning even after 8 hours of sleep?',
-            voz_creador: 'Because sitting 9 hours a day crushes your L4 and L5 discs together, and lying flat on a mattress doesn\'t decompress them. Watch how pneumatic air-bag lift gently opens the lumbar gap in 15 minutes.',
-            sfx: 'SFX_AIR_INFLATE_RELIEF', texto_3d: 'L4-L5 DECOMPRESS'
+            voz_creador: 'Because sitting 9 hours a day crushes your L4 and L5 discs together. Watch how 30 vertical H-columns inflate vertically to expand the lumbar space by 7cm and take the weight off your sciatic nerve.',
+            sfx: 'SFX_AIR_INFLATE_RELIEF', texto_3d: 'L1-L5 DECOMPRESS'
           },
           gancho_2_agitacion: {
             nombre: 'Agitación de Dolor Real (El Costo del Quiropráctico)',
             voz_cliente: 'I was spending $75 a week at the chiropractor just to survive my desk job without sciatic pain.',
-            voz_creador: 'Instead of paying $300 a month for temporary adjustments, combine dynamic 26-degree airbag traction with deep infrared heat right on your living room floor.',
-            sfx: 'SFX_HEAT_WAVE_HUM', texto_3d: '15 MIN A DAY'
+            voz_creador: 'Instead of paying $300 a month for temporary adjustments, clip on this clinical air-traction belt while you walk, drive, or work at your desk.',
+            sfx: 'SFX_PUMP_CLICK', texto_3d: '15 MIN A DAY'
           },
           gancho_3_contrariano: {
-            nombre: 'Ángulo Contrariano (No Uses Rodillos de Espuma en la Zona Lumbar)',
-            voz_cliente: 'Physical therapists are begging people to stop rolling their lower spine on hard foam rollers!',
-            voz_creador: 'Hard foam rollers hyper-extend your facet joints without supporting the natural lumbar curve. Dynamic pneumatic traction lifts and lowers rhythmically while soothing tight spasms with thermal therapy.',
-            sfx: 'SFX_ALERT_CHIME', texto_3d: 'STOP FOAM ROLLING'
+            nombre: 'Ángulo Contrariano (Las Fajas Elásticas No Descomprimen)',
+            voz_cliente: 'Physical therapists are begging people to stop wearing cheap elastic back braces that only squeeze your stomach!',
+            voz_creador: 'Squeezing your waist horizontally does zero for pinched discs. Pneumatic vertical air columns push your ribs up and hips down to physically unload your lower spine.',
+            sfx: 'SFX_ALERT_CHIME', texto_3d: 'VERTICAL TRACTION'
           },
           gancho_4_transformacion: {
             nombre: 'Transformación Inmediata (El Suspiro de los 10 Segundos)',
-            voz_cliente: 'Watch my husband\'s face the exact second the heated lumbar airbag inflates under his lower back.',
-            voz_creador: 'You can literally hear the tension leave his spine. Fifteen minutes every evening before bed resets your posture after a long shift.',
+            voz_cliente: 'Watch my husband\'s face the exact second the pneumatic belt reaches full vertical inflation.',
+            voz_creador: 'You can literally hear the tension leave his lower back. Includes a free extension belt to fit any waist from 29 to 49 inches.',
             sfx: 'SFX_DEEP_RELIEF_SIGH', texto_3d: 'INSTANT RELIEF'
           }
         },
-        status: 'en_preparacion',
-        created_at: '2026-09-24T02:00:00Z'
+        status: 'activo',
+        warmup_day: 5,
+        created_at: '2026-09-22T12:00:00Z'
       },
       {
         id: 'aeroforce-x3',
         nombre: 'AeroForce X3™',
-        nicho: 'Automotriz, Tech & EDC',
+        nicho: 'Automotriz & Herramientas Tácticas',
         producto_asociado: {
-          nombre_completo: 'AeroForce X3™ — Soplador Jet Fan Turbo 130,000 RPM + Aspiradora 2 en 1',
-          categoria: 'Automotive & Tech Gadgets',
-          descripcion: 'Turbina portátil sin escobillas de 130,000 RPM capaz de generar ráfagas de 52 m/s para secar autos, limpiar PCs y aspirar interiores.',
-          precio_sugerido_usd: 47.99,
-          costo_proveedor_usd: 9.20,
-          costo_envio_usd: 4.50,
-          costo_puesto_usd: 13.70,
-          beneficio_neto_usd: 29.59,
-          margen_neto_pct: 61.66,
-          markup_multiplier: 3.50,
-          proveedor_url: 'https://www.aliexpress.com/w/wholesale-130000-rpm-turbo-jet-fan.html',
-          linea_logistica: 'AliExpress Choice (8–11 días a EE. UU.)',
+          nombre_completo: 'AeroForce X3™ — 130,000 RPM Cordless Jet Turbo Blower',
+          product_image: 'assets/images/aeroforce.webp',
+          categoria: 'Automotive & Tactical Tools',
+          descripcion: 'Handheld micro-turbine jet fan with 130,000 RPM brushless motor, 3 adjustable speed gears + Violent Turbo mode, detachable concentrator nozzle, and USB-C charging (CE/FCC/RoHS).',
+          precio_sugerido_usd: 59.99,
+          costo_proveedor_usd: 17.45,
+          costo_envio_usd: 1.99,
+          costo_puesto_usd: 19.44,
+          beneficio_neto_usd: 34.45,
+          margen_neto_pct: 57.43,
+          markup_multiplier: 3.09,
+          proveedor_url: 'https://www.aliexpress.com/item/1005009719197258.html',
+          linea_logistica: 'AliExpress Selection Standard / USPS (7–12 días hábiles a EE. UU. · 9,996 uds en DSers)',
           paises_objetivo: ['US', 'CA', 'UK', 'AU']
         },
         score_hunter: 97.0,
-        enlace_tienda: 'https://getaeroforce.com/products/turbo-jet-x3',
+        enlace_tienda: 'https://ralfandco.myshopify.com/products/aeroforce-x3',
         cluster_canales: {
-          youtube_shorts: { handle: '@AeroForceTech', canal_url: 'https://www.youtube.com/@AeroForceTech', estado: 'pausado', seguidores: 0, reproducciones_totales: 0, videos_publicados: 0, ultimo_post: null },
-          instagram_reels: { handle: '@aeroforce.x3', canal_url: 'https://www.instagram.com/aeroforce.x3', estado: 'pausado', seguidores: 0, reproducciones_totales: 0, videos_publicados: 0, ultimo_post: null },
-          facebook_reels: { handle: 'AeroForce Garage', canal_url: 'https://www.facebook.com/aeroforcetech', estado: 'pausado', seguidores: 0, reproducciones_totales: 0, videos_publicados: 0, ultimo_post: null }
+          youtube_shorts: { handle: '@AeroForceX3', canal_url: 'https://www.youtube.com/channel/UC0vXatb5eT3gH4kZ2nF8w9Q', estado: 'activo', seguidores: 0, reproducciones_totales: 0, videos_publicados: 0, ultimo_post: null },
+          instagram_reels: { handle: '@aeroforcex3.us', canal_url: 'https://www.instagram.com/aeroforcex3.us', estado: 'activo', seguidores: 0, reproducciones_totales: 0, videos_publicados: 0, ultimo_post: null },
+          facebook_reels: { handle: 'AeroForce X3', canal_url: 'https://www.facebook.com/AeroForceX3', estado: 'activo', seguidores: 0, reproducciones_totales: 0, videos_publicados: 0, ultimo_post: null }
         },
         credenciales_aisladas: {
-          correo_gestion: 'ops.aeroforce@gmail.com',
+          correo_gestion: 'anderssonfranco78+aeroforce@gmail.com',
           perfil_antidetect: 'Profile-Dolphin-AeroForce-04',
           proxy_asignado: 'us-ca-res-04.proxy-pool.net:8080',
           sim_mcc: '310 (T-Mobile USA)',
@@ -785,19 +792,19 @@
         },
         metricas_resumen: {
           videos_hoy: 0, vistas_hoy: 0, clics_tienda_hoy: 0, vistas_ultimos_7_dias: 0,
-          tasa_conversion_bio_pct: 0.0, account_health_score: 75.0, health_status: 'en_espera', alertas_activas: []
+          tasa_conversion_bio_pct: 0.0, dias_sin_publicar: 0, account_health_score: 95.0, health_status: 'optimo', alertas_activas: []
         },
         ganchos_conversion: {
           gancho_1_curiosidad: {
             nombre: 'Curiosidad Disruptiva (La Balanza de Cocina)',
             voz_cliente: 'What happens when a pocket-sized 130,000 RPM brushless jet turbine points straight down at a kitchen scale?',
-            voz_creador: 'It pushes over 180 grams of pure thrust in Half a Second! Watch it blast water off a freshly washed car mirror without leaving a single micro-scratch.',
+            voz_creador: 'It pushes over 180 grams of pure thrust in half a second! Watch it blast water off a freshly washed car mirror without leaving a single micro-scratch.',
             sfx: 'SFX_JET_TURBINE_SPOOL', texto_3d: '130,000 RPM'
           },
           gancho_2_agitacion: {
             nombre: 'Agitación de Dolor Real (Latas de Aire Comprimido)',
-            voz_cliente: 'Stop buying $12 cans of compressed air that freeze up after five seconds and spray liquid propellant on your motherboard.',
-            voz_creador: 'One USB-C charge on the AeroForce X3 gives you hurricane-force dry air on the front and a high-suction dust vacuum on the back.',
+            voz_cliente: 'Stop buying $12 cans of compressed air that freeze up after five seconds and spray liquid propellant on your PC motherboard.',
+            voz_creador: 'One USB-C charge on the AeroForce X3 gives you hurricane-force dry air with 3 adjustable speeds plus Violent Turbo mode.',
             sfx: 'SFX_AIR_BLAST_WHOOSH', texto_3d: 'NO MORE CANS'
           },
           gancho_3_contrariano: {
@@ -808,13 +815,359 @@
           },
           gancho_4_transformacion: {
             nombre: 'Transformación Inmediata (Teclado Mecánico en 3 Segundos)',
-            voz_cliente: 'Two years of crumbs and dust inside a gaming keyboard vs level-3 turbo mode...',
+            voz_cliente: 'Two years of crumbs and dust inside a gaming keyboard vs Violent Turbo mode...',
             voz_creador: 'One pass and every keycap switch looks factory-new. Plus it fits right in your glovebox.',
             sfx: 'SFX_TURBO_CLICK_ROAR', texto_3d: '52 M/S WIND'
           }
         },
-        status: 'en_preparacion',
-        created_at: '2026-09-24T02:00:00Z'
+        status: 'activo',
+        warmup_day: 5,
+        created_at: '2026-09-23T12:00:00Z'
+      },
+      {
+        id: 'babyhalo-pro',
+        nombre: 'BabyHalo Pro™',
+        nicho: 'Bebés & Maternidad Segura',
+        producto_asociado: {
+          nombre_completo: 'BabyHalo Pro™ — Whisper-Quiet USB Baby Nail Trimmer with Night LED',
+          product_image: '',
+          categoria: 'Baby Care & Parenting',
+          descripcion: 'Whisper-quiet 3-speed USB rechargeable baby nail trimmer with soft cushioned grinding pads and built-in front night LED light for pinch-free newborn, infant, toddler, and adult nail care.',
+          precio_sugerido_usd: 39.99,
+          costo_proveedor_usd: 3.24,
+          costo_envio_usd: 9.99,
+          costo_puesto_usd: 13.23,
+          beneficio_neto_usd: 22.49,
+          margen_neto_pct: 56.24,
+          markup_multiplier: 3.02,
+          proveedor_url: 'https://www.alibaba.com/product-detail/_1601985563057.html?channel=dropship&src=dsers',
+          linea_logistica: 'Alibaba Dropshipping Standard / USPS (~10 días hábiles a EE. UU. · 9,999 uds en DSers)',
+          paises_objetivo: ['US', 'CA', 'UK', 'AU']
+        },
+        score_hunter: 98.0,
+        enlace_tienda: 'https://ralfandco.myshopify.com/products/babyhalo-pro',
+        cluster_canales: {
+          youtube_shorts: { handle: '@BabyHaloPro', canal_url: 'https://www.youtube.com/@BabyHaloPro', estado: 'activo', seguidores: 0, reproducciones_totales: 0, videos_publicados: 0, ultimo_post: null },
+          instagram_reels: { handle: '@babyhalopro.us', canal_url: 'https://www.instagram.com/babyhalopro.us', estado: 'activo', seguidores: 0, reproducciones_totales: 0, videos_publicados: 0, ultimo_post: null },
+          facebook_reels: { handle: 'BabyHalo Pro', canal_url: 'https://www.facebook.com/BabyHaloPro', estado: 'activo', seguidores: 0, reproducciones_totales: 0, videos_publicados: 0, ultimo_post: null }
+        },
+        credenciales_aisladas: {
+          correo_gestion: 'anderssonfranco78+babyhalo@gmail.com',
+          perfil_antidetect: 'Profile-Dolphin-BabyHalo-05',
+          proxy_asignado: 'us-il-res-05.proxy-pool.net:8080',
+          sim_mcc: '310 (T-Mobile USA)',
+          burner_device: 'Burner-Pixel6a-Mint-05',
+          n8n_credential_ref: 'n8n_cred_babyhalo_meta_v3'
+        },
+        metricas_resumen: {
+          videos_hoy: 0, vistas_hoy: 0, clics_tienda_hoy: 0, vistas_ultimos_7_dias: 0,
+          tasa_conversion_bio_pct: 0.0, dias_sin_publicar: 0, account_health_score: 95.0, health_status: 'optimo', alertas_activas: []
+        },
+        ganchos_conversion: {
+          gancho_1_curiosidad: {
+            nombre: 'Curiosidad Disruptiva (La Prueba de la Yema del Dedo)',
+            voz_cliente: 'Every new parent\'s worst nightmare is accidentally clipping their newborn\'s tiny fingertip with metal clippers.',
+            voz_creador: 'Watch what happens when I press the spinning BabyHalo pad directly against my own skin: it stops on contact! It gently buffs paper-thin baby nails without a single sharp edge.',
+            sfx: 'SFX_SOFT_HUM_CHIME', texto_3d: 'ZERO PINCH RISK'
+          },
+          gancho_2_agitacion: {
+            nombre: 'Agitación de Dolor Real (Rasguños en la Cara al Dormir)',
+            voz_cliente: 'My baby keeps waking up with tiny red scratches on her cheeks because she hates mittens!',
+            voz_creador: 'With the built-in night LED and whisper-quiet 35dB motor, you can smooth every sharp corner in 60 seconds while she sleeps right through it.',
+            sfx: 'SFX_LULLABY_DING', texto_3d: 'TRIM WHILE ASLEEP'
+          },
+          gancho_3_contrariano: {
+            nombre: 'Ángulo Contrariano (Tira los Cortaúñas Metálicos)',
+            voz_cliente: 'Pediatric nurses are telling first-time moms to throw away traditional metal baby nail clippers.',
+            voz_creador: 'Metal blades leave jagged corners that snag blankets and scratch skin. Color-coded cushioned rotary pads round the nail edge smoothly from 0 to 36 months.',
+            sfx: 'SFX_TRASH_TOSS', texto_3d: 'NO METAL BLADES'
+          },
+          gancho_4_transformacion: {
+            nombre: 'Transformación Inmediata (Recargable USB + Luz Nocturna)',
+            voz_cliente: 'No more hunting for AA batteries at 2 AM when your newborn has a jagged nail.',
+            voz_creador: 'One USB charge lasts months, includes 6 cushioned pads for babies and adults, and fits in any diaper bag.',
+            sfx: 'SFX_SPARKLE_CHIME', texto_3d: 'USB RECHARGEABLE'
+          }
+        },
+        status: 'activo',
+        warmup_day: 5,
+        created_at: '2026-10-29T12:00:00Z'
+      },
+      {
+        id: 'luxeweave-pro',
+        nombre: 'LuxeWeave Pro™',
+        nicho: 'Hogar & Cuidado de Prendas',
+        producto_asociado: {
+          nombre_completo: 'LuxeWeave Pro™ — Smart LED Digital Electric Fabric Shaver & Lint Remover',
+          product_image: '',
+          categoria: 'Home & Garment Care',
+          descripcion: 'Smart LED digital electric fabric shaver and lint remover in Pearl White & Rose Gold with 304 stainless-steel honeycomb guard, 5W rotary motor, and 5V USB charging.',
+          precio_sugerido_usd: 39.99,
+          costo_proveedor_usd: 3.18,
+          costo_envio_usd: 10.34,
+          costo_puesto_usd: 13.52,
+          beneficio_neto_usd: 22.15,
+          margen_neto_pct: 55.39,
+          markup_multiplier: 2.96,
+          proveedor_url: 'https://www.alibaba.com/product-detail/_1601456938669.html?channel=dropship&src=dsers',
+          linea_logistica: 'Alibaba Dropshipping Standard / USPS (~14–17 días hábiles a EE. UU. · 9,999 uds en DSers)',
+          paises_objetivo: ['US', 'CA', 'UK', 'AU']
+        },
+        score_hunter: 97.0,
+        enlace_tienda: 'https://ralfandco.myshopify.com/products/luxeweave-pro',
+        cluster_canales: {
+          youtube_shorts: { handle: '@LuxeWeavePro', canal_url: 'https://www.youtube.com/channel/UCRRdRYmzxGYX8brSojes9wg', estado: 'activo', seguidores: 0, reproducciones_totales: 0, videos_publicados: 0, ultimo_post: null },
+          instagram_reels: { handle: '@luxeweavepro.us', canal_url: 'https://www.instagram.com/luxeweavepro.us', estado: 'activo', seguidores: 0, reproducciones_totales: 0, videos_publicados: 0, ultimo_post: null },
+          facebook_reels: { handle: 'LuxeWeave Pro', canal_url: 'https://www.facebook.com/LuxeWeavePro', estado: 'activo', seguidores: 0, reproducciones_totales: 0, videos_publicados: 0, ultimo_post: null }
+        },
+        credenciales_aisladas: {
+          correo_gestion: 'anderssonfranco78+luxeweave@gmail.com',
+          perfil_antidetect: 'Profile-Dolphin-LuxeWeave-06',
+          proxy_asignado: 'us-ga-res-06.proxy-pool.net:8080',
+          sim_mcc: '310 (AT&T USA)',
+          burner_device: 'Burner-Pixel5a-ATT-06',
+          n8n_credential_ref: 'n8n_cred_luxeweave_meta_v3'
+        },
+        metricas_resumen: {
+          videos_hoy: 0, vistas_hoy: 0, clics_tienda_hoy: 0, vistas_ultimos_7_dias: 0,
+          tasa_conversion_bio_pct: 0.0, dias_sin_publicar: 0, account_health_score: 95.0, health_status: 'optimo', alertas_activas: []
+        },
+        ganchos_conversion: {
+          gancho_1_curiosidad: {
+            nombre: 'Curiosidad Disruptiva (El Suéter de $150 Rescatado)',
+            voz_cliente: 'Don\'t throw away your favorite winter sweater or couch cushions just because they\'re covered in fuzz balls!',
+            voz_creador: 'Watch one slow pass with the LuxeWeave Pro: the 6-leaf stainless steel cyclone blade shaves off every single pill while the 304 honeycomb mesh protects the yarn underneath.',
+            sfx: 'SFX_SHAVER_BUZZ_CLEAN', texto_3d: 'NEW IN 5 SECONDS'
+          },
+          gancho_2_agitacion: {
+            nombre: 'Agitación de Dolor Real (Sofá con Bolitas de Pelusa)',
+            voz_cliente: 'My linen couch looked 10 years old because of friction pilling from pets and blankets.',
+            voz_creador: 'Turn on level 3 on the smart LED display and glide across the cushion—it vacuums the shaved lint straight into the chamber so your sofa looks showroom-new.',
+            sfx: 'SFX_VACUUM_SWEEP', texto_3d: 'RESTORE YOUR COUCH'
+          },
+          gancho_3_contrariano: {
+            nombre: 'Ángulo Contrariano (Los Raspadores Manuales Rompen la Tela)',
+            voz_cliente: 'Stop using manual metal lint scrapers on cashmere, wool, or knit sweaters!',
+            voz_creador: 'Manual combs snag threads and rip holes. LuxeWeave\'s precision bionic honeycomb guard only lets loose fuzz enter the blade chamber.',
+            sfx: 'SFX_ALERT_CHIME', texto_3d: 'FABRIC-SAFE MESH'
+          },
+          gancho_4_transformacion: {
+            nombre: 'Transformación Inmediata (Mitad y Mitad en Vivo)',
+            voz_cliente: 'Left side: 3 years of pilling. Right side: 10 seconds with LuxeWeave Pro.',
+            voz_creador: 'Digital battery percentage display, USB fast charging, and Pearl White Rose-Gold finish.',
+            sfx: 'SFX_SPARKLE_CHIME', texto_3d: 'SHOWROOM FINISH'
+          }
+        },
+        status: 'activo',
+        warmup_day: 5,
+        created_at: '2026-10-29T12:00:00Z'
+      },
+      {
+        id: 'solarfirefly-pro',
+        nombre: 'SolarFirefly Pro™',
+        nicho: 'Jardín & Iluminación Exterior',
+        producto_asociado: {
+          nombre_completo: 'SolarFirefly Pro™ — 10-LED Swaying Solar Firefly Garden Stake Light',
+          product_image: '',
+          categoria: 'Garden & Outdoor Lighting',
+          descripcion: '10-LED swaying solar firefly garden stake light in Warm Golden White with flexible wind-responsive stems, IP65 all-weather waterproof rating, and automatic 8-12h dusk-to-dawn illumination.',
+          precio_sugerido_usd: 29.99,
+          costo_proveedor_usd: 5.29,
+          costo_envio_usd: 1.99,
+          costo_puesto_usd: 7.28,
+          beneficio_neto_usd: 19.78,
+          margen_neto_pct: 65.96,
+          markup_multiplier: 4.12,
+          proveedor_url: 'https://www.aliexpress.us/item/3256805511371035.html',
+          linea_logistica: 'AliExpress Selection Standard / USPS (~8 días hábiles a EE. UU. · 991 uds en DSers)',
+          paises_objetivo: ['US', 'CA', 'UK', 'AU']
+        },
+        score_hunter: 97.0,
+        enlace_tienda: 'https://ralfandco.myshopify.com/products/solarfirefly-pro',
+        cluster_canales: {
+          youtube_shorts: { handle: '@SolarFireflyPro', canal_url: 'https://www.youtube.com/channel/UC-kN-Qu83CZytUFgZLrrAXg', estado: 'activo', seguidores: 0, reproducciones_totales: 0, videos_publicados: 0, ultimo_post: null },
+          instagram_reels: { handle: '@solarfireflypro.us', canal_url: 'https://www.instagram.com/solarfireflypro.us', estado: 'activo', seguidores: 0, reproducciones_totales: 0, videos_publicados: 0, ultimo_post: null },
+          facebook_reels: { handle: 'SolarFirefly Pro', canal_url: 'https://www.facebook.com/SolarFireflyPro', estado: 'activo', seguidores: 0, reproducciones_totales: 0, videos_publicados: 0, ultimo_post: null }
+        },
+        credenciales_aisladas: {
+          correo_gestion: 'anderssonfranco78+solarfirefly@gmail.com',
+          perfil_antidetect: 'Profile-Dolphin-SolarFirefly-07',
+          proxy_asignado: 'us-nc-res-07.proxy-pool.net:8080',
+          sim_mcc: '310 (Verizon USA)',
+          burner_device: 'Burner-MotoG-Verizon-07',
+          n8n_credential_ref: 'n8n_cred_solarfirefly_meta_v3'
+        },
+        metricas_resumen: {
+          videos_hoy: 0, vistas_hoy: 0, clics_tienda_hoy: 0, vistas_ultimos_7_dias: 0,
+          tasa_conversion_bio_pct: 0.0, dias_sin_publicar: 0, account_health_score: 95.0, health_status: 'optimo', alertas_activas: []
+        },
+        ganchos_conversion: {
+          gancho_1_curiosidad: {
+            nombre: 'Curiosidad Disruptiva (Luciérnagas Reales en el Jardín)',
+            voz_cliente: 'My neighbors keep stopping on the sidewalk to ask how we got real glowing fireflies floating in our flowerbeds!',
+            voz_creador: 'Each stake has 10 warm-golden LEDs mounted on ultra-flexible stems that sway and dance with the slightest evening breeze—zero wires, 100% solar.',
+            sfx: 'SFX_NIGHT_BREEZE_CHIME', texto_3d: 'SWAYS IN THE WIND'
+          },
+          gancho_2_agitacion: {
+            nombre: 'Agitación de Dolor Real (Cotizaciones de $1,200 en Paisajismo)',
+            voz_cliente: 'Landscape companies wanted $1,200 to trench low-voltage lighting wires across our patio.',
+            voz_creador: 'You can stake SolarFirefly Pro into any planter or walkway in 10 seconds. It charges all day in the sun and turns on automatically at dusk for 10 hours.',
+            sfx: 'SFX_SPARKLE_CHIME', texto_3d: 'ZERO WIRING'
+          },
+          gancho_3_contrariano: {
+            nombre: 'Ángulo Contrariano (Las Estacas Solares Rígidas Parecen Pistas de Aterrizaje)',
+            voz_cliente: 'Why do cheap rigid solar stakes make your yard look like an airport runway instead of a cozy patio?',
+            voz_creador: 'Harsh blue-white static spikes ruin backyard ambiance. Warm 2700K golden spheres swaying in the breeze create an instant luxury resort vibe.',
+            sfx: 'SFX_SOFT_WHOOSH', texto_3d: 'WARM GOLDEN GLOW'
+          },
+          gancho_4_transformacion: {
+            nombre: 'Transformación Inmediata (Prueba IP65 Bajo Tormenta)',
+            voz_cliente: 'Rain, sprinklers, or snow—let\'s see if these solar firefly globes survive a direct hose blast.',
+            voz_creador: 'IP65 sealed solar panel and weatherproof ABS stems keep glowing all night in any season.',
+            sfx: 'SFX_WATER_SPLASH_DING', texto_3d: 'IP65 WATERPROOF'
+          }
+        },
+        status: 'activo',
+        warmup_day: 5,
+        created_at: '2026-10-29T12:00:00Z'
+      },
+      {
+        id: 'magneglide-pro',
+        nombre: 'MagneGlide Pro™',
+        nicho: 'Limpieza del Hogar & Cristales',
+        producto_asociado: {
+          nombre_completo: 'MagneGlide Pro™ — Double-Sided Magnetic Window Cleaner with Safety Rope',
+          product_image: '',
+          categoria: 'Home Cleaning & Tools',
+          descripcion: 'Double-sided triangular magnetic window cleaner with NdFeB magnets, natural latex squeegee blades, replaceable absorbent cotton fiber pads, and built-in anti-fall wrist safety tether.',
+          precio_sugerido_usd: 49.99,
+          costo_proveedor_usd: 18.85,
+          costo_envio_usd: 3.28,
+          costo_puesto_usd: 22.13,
+          beneficio_neto_usd: 21.81,
+          margen_neto_pct: 43.63,
+          markup_multiplier: 2.26,
+          proveedor_url: 'https://www.aliexpress.us/item/3256808888648441.html',
+          linea_logistica: 'AliExpress Standard Shipping / USPS (~8 días hábiles a EE. UU. · 6,930 uds en DSers)',
+          paises_objetivo: ['US', 'CA', 'UK', 'AU']
+        },
+        score_hunter: 97.0,
+        enlace_tienda: 'https://ralfandco.myshopify.com/products/magneglide-pro',
+        cluster_canales: {
+          youtube_shorts: { handle: '@MagneGlidePro', canal_url: 'https://www.youtube.com/channel/UCICPMzg81twqEPieCNcbAtw', estado: 'activo', seguidores: 0, reproducciones_totales: 0, videos_publicados: 0, ultimo_post: null },
+          instagram_reels: { handle: '@magneglidepro.us', canal_url: 'https://www.instagram.com/magneglidepro.us', estado: 'activo', seguidores: 0, reproducciones_totales: 0, videos_publicados: 0, ultimo_post: null },
+          facebook_reels: { handle: 'MagneGlide Pro', canal_url: 'https://www.facebook.com/MagneGlidePro', estado: 'activo', seguidores: 0, reproducciones_totales: 0, videos_publicados: 0, ultimo_post: null }
+        },
+        credenciales_aisladas: {
+          correo_gestion: 'anderssonfranco78+magneglide@gmail.com',
+          perfil_antidetect: 'Profile-Dolphin-MagneGlide-08',
+          proxy_asignado: 'us-wa-res-08.proxy-pool.net:8080',
+          sim_mcc: '310 (T-Mobile USA)',
+          burner_device: 'Burner-Pixel6-Mint-08',
+          n8n_credential_ref: 'n8n_cred_magneglide_meta_v3'
+        },
+        metricas_resumen: {
+          videos_hoy: 0, vistas_hoy: 0, clics_tienda_hoy: 0, vistas_ultimos_7_dias: 0,
+          tasa_conversion_bio_pct: 0.0, dias_sin_publicar: 0, account_health_score: 95.0, health_status: 'optimo', alertas_activas: []
+        },
+        ganchos_conversion: {
+          gancho_1_curiosidad: {
+            nombre: 'Curiosidad Disruptiva (Limpiar por Fuera desde Adentro)',
+            voz_cliente: 'How do you clean the outside of a second-story apartment window without leaning out or climbing a ladder?',
+            voz_creador: 'Lock the NdFeB magnetic halves on both sides of the glass, strap the safety rope to your wrist, and glide—both sides wash and squeegee dry simultaneously!',
+            sfx: 'SFX_MAGNET_SNAP_SQUEEGEE', texto_3d: 'CLEAN BOTH SIDES'
+          },
+          gancho_2_agitacion: {
+            nombre: 'Agitación de Dolor Real (Peligro de Escaleras y Costo de Limpiadores)',
+            voz_cliente: 'Window cleaning services quoted me $250 just to wash our upstairs exterior windows after a rainstorm.',
+            voz_creador: 'MagneGlide Pro reaches every tight corner with its bionic triangular shape while you stand safely inside your living room.',
+            sfx: 'SFX_SPARKLE_CHIME', texto_3d: 'NO LADDERS NEEDED'
+          },
+          gancho_3_contrariano: {
+            nombre: 'Ángulo Contrariano (Por Qué los Limpiadores Cuadrados Dejan Esquinas Sucias)',
+            voz_cliente: 'Round and square magnetic wipers always leave a dirty ring in the 90-degree corners of your window frame.',
+            voz_creador: 'The sharp triangular nose glides flush into every corner while the natural latex blade leaves zero water streaks.',
+            sfx: 'SFX_SWIPE_CLEAN', texto_3d: 'TRIANGLE PRECISION'
+          },
+          gancho_4_transformacion: {
+            nombre: 'Transformación Inmediata (Cristal Invisible en 1 Pasada)',
+            voz_cliente: 'Six months of rain spots on our balcony glass vs one S-curve pass with MagneGlide Pro.',
+            voz_creador: 'Includes replaceable cotton pads and built-in 2-meter wrist safety tether.',
+            sfx: 'SFX_GLASS_PING', texto_3d: 'STREAK-FREE GLASS'
+          }
+        },
+        status: 'activo',
+        warmup_day: 5,
+        created_at: '2026-10-29T12:00:00Z'
+      },
+      {
+        id: 'rapiddice-pro',
+        nombre: 'RapidDice Pro™',
+        nicho: 'Cocina & Meal Prep Rápido',
+        producto_asociado: {
+          nombre_completo: 'RapidDice Pro™ — 16-in-1 Stainless Steel Vegetable Chopper & Mandoline Slicer',
+          product_image: '',
+          categoria: 'Kitchen & Meal Prep',
+          descripcion: '16-piece multifunctional vegetable chopper, press dicer, and mandoline slicer with 7 interchangeable 420 stainless steel blades, BPA-free catch container, inner colander basket, and safety hand guard.',
+          precio_sugerido_usd: 49.99,
+          costo_proveedor_usd: 20.62,
+          costo_envio_usd: 1.99,
+          costo_puesto_usd: 22.61,
+          beneficio_neto_usd: 21.26,
+          margen_neto_pct: 42.53,
+          markup_multiplier: 2.21,
+          proveedor_url: 'https://www.aliexpress.us/item/3256812837954949.html',
+          linea_logistica: 'AliExpress Selection Standard / USPS (~7–8 días hábiles a EE. UU. · 1,552 uds en DSers)',
+          paises_objetivo: ['US', 'CA', 'UK', 'AU']
+        },
+        score_hunter: 97.0,
+        enlace_tienda: 'https://ralfandco.myshopify.com/products/rapiddice-pro',
+        cluster_canales: {
+          youtube_shorts: { handle: '@RapidDicePro', canal_url: 'https://www.youtube.com/channel/UCOO4rPnacKFzcEgsCILY9XQ', estado: 'activo', seguidores: 0, reproducciones_totales: 0, videos_publicados: 0, ultimo_post: null },
+          instagram_reels: { handle: '@rapiddicepro.us', canal_url: 'https://www.instagram.com/rapiddicepro.us', estado: 'activo', seguidores: 0, reproducciones_totales: 0, videos_publicados: 0, ultimo_post: null },
+          facebook_reels: { handle: 'RapidDice Pro', canal_url: 'https://www.facebook.com/RapidDicePro', estado: 'activo', seguidores: 0, reproducciones_totales: 0, videos_publicados: 0, ultimo_post: null }
+        },
+        credenciales_aisladas: {
+          correo_gestion: 'anderssonfranco78+rapiddice@gmail.com',
+          perfil_antidetect: 'Profile-Dolphin-RapidDice-09',
+          proxy_asignado: 'us-oh-res-09.proxy-pool.net:8080',
+          sim_mcc: '310 (AT&T USA)',
+          burner_device: 'Burner-Pixel6a-ATT-09',
+          n8n_credential_ref: 'n8n_cred_rapiddice_meta_v3'
+        },
+        metricas_resumen: {
+          videos_hoy: 0, vistas_hoy: 0, clics_tienda_hoy: 0, vistas_ultimos_7_dias: 0,
+          tasa_conversion_bio_pct: 0.0, dias_sin_publicar: 0, account_health_score: 95.0, health_status: 'optimo', alertas_activas: []
+        },
+        ganchos_conversion: {
+          gancho_1_curiosidad: {
+            nombre: 'Curiosidad Disruptiva (Cebolla Entera en 1 Segundo sin Lágrimas)',
+            voz_cliente: 'Why are you still crying over a cutting board for 10 minutes just to dice one onion?',
+            voz_creador: 'Place half an onion on the 420 surgical stainless-steel grid, press the lid once, and boom—100 restaurant-perfect cubes drop straight into the sealed container with zero tears.',
+            sfx: 'SFX_CRISP_CHOP_SLAM', texto_3d: '1-SECOND DICE'
+          },
+          gancho_2_agitacion: {
+            nombre: 'Agitación de Dolor Real (20 Minutos Picando Verduras cada Noche)',
+            voz_cliente: 'Healthy meal prep isn\'t hard because of cooking—it\'s exhausting because chopping vegetables takes 30 minutes and dirties four bowls.',
+            voz_creador: 'RapidDice Pro slices, dices, juliennes, grates, and rinses inside its built-in colander basket in under 60 seconds.',
+            sfx: 'SFX_RAPID_SLICE', texto_3d: 'MEAL PREP IN 60S'
+          },
+          gancho_3_contrariano: {
+            nombre: 'Ángulo Contrariano (Las Cuchillas Baratas Aplastan el Tomate)',
+            voz_cliente: 'Cheap plastic choppers smash soft tomatoes into mush instead of dicing them.',
+            voz_creador: 'Watch our razor-sharp 420 stainless steel blades slice cleanly through a ripe tomato in a single press without bruising.',
+            sfx: 'SFX_CLEAN_BLADE_SLICE', texto_3d: '420 STAINLESS STEEL'
+          },
+          gancho_4_transformacion: {
+            nombre: 'Transformación Inmediata (Salsa Fresca o Ensalada en 15 Segundos)',
+            voz_cliente: 'Tomato, onion, jalapeño, and cucumber—let\'s time a full bowl of fresh pico de gallo.',
+            voz_creador: 'Four presses, 12 seconds flat, and zero knife skills required. 16-piece BPA-free kit with safety hand guard.',
+            sfx: 'SFX_BASS_DROP_DING', texto_3d: '16-IN-1 DELUXE KIT'
+          }
+        },
+        status: 'activo',
+        warmup_day: 5,
+        created_at: '2026-10-29T12:00:00Z'
       }
     ]
   };
@@ -938,17 +1291,17 @@
   };
 
   function normalizeBusiness(b) {
-    // Asegura que SteamFur Pro tenga los costos verificados en DSers Choice ($4.73 + $3.54 = $8.27) y la tienda real ralfandco.myshopify.com
+    // Asegura que SteamFur Pro tenga los costos verificados en DSers Choice ($3.45 + $1.99 = $5.44) y la tienda real ralfandco.myshopify.com
     if (b.id === 'steamfur-pro' && b.producto_asociado) {
-      if (b.producto_asociado.costo_puesto_usd === 3.5) {
-        b.producto_asociado.costo_proveedor_usd = 4.73;
-        b.producto_asociado.costo_envio_usd = 3.54;
-        b.producto_asociado.costo_puesto_usd = 8.27;
-        b.producto_asociado.beneficio_neto_usd = 18.64;
-        b.producto_asociado.margen_neto_pct = 62.15;
-        b.producto_asociado.markup_multiplier = 3.63;
+      if (b.producto_asociado.costo_puesto_usd === 3.5 || b.producto_asociado.costo_puesto_usd === 8.27) {
+        b.producto_asociado.costo_proveedor_usd = 3.45;
+        b.producto_asociado.costo_envio_usd = 1.99;
+        b.producto_asociado.costo_puesto_usd = 5.44;
+        b.producto_asociado.beneficio_neto_usd = 21.47;
+        b.producto_asociado.margen_neto_pct = 71.59;
+        b.producto_asociado.markup_multiplier = 5.51;
         b.producto_asociado.proveedor_url = 'https://www.aliexpress.com/item/1005007791672610.html';
-        b.producto_asociado.linea_logistica = 'AliExpress Choice (7–11 días a EE. UU. · 602 uds verificadas en DSers)';
+        b.producto_asociado.linea_logistica = 'AliExpress Selection Standard (10–16 días a EE. UU. · 7,124 uds en DSers · Tracking activo)';
       }
       if (!b.enlace_tienda || b.enlace_tienda.indexOf('trysteamfur.com') >= 0) {
         b.enlace_tienda = 'https://ralfandco.myshopify.com/products/steamfur-pro';
@@ -1085,7 +1438,7 @@
     'aeroforce-x3': 'assets/images/aeroforce.webp'
   };
   function bizImg(b) {
-    return (b && b.producto_asociado && b.producto_asociado.image_url) || BIZ_IMAGES[b && b.id] || '';
+    return (b && b.producto_asociado && (b.producto_asociado.product_image || b.producto_asociado.image_url)) || BIZ_IMAGES[b && b.id] || '';
   }
 
   function syncHunterLinks() {

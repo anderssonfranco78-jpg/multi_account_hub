@@ -68,15 +68,15 @@ INITIAL_BUSINESSES: List[Dict[str, Any]] = [
             "categoria": "Pet Supplies & Home Care",
             "descripcion": "Conical silicone pet brush with integrated cold ion ultrasonic mist that neutralizes static and allows peeling off shed pet hair in a single solid sheet in 2 seconds.",
             "precio_sugerido_usd": 29.99,
-            "costo_proveedor_usd": 4.73,
-            "costo_envio_usd": 3.54,
-            "costo_puesto_usd": 8.27,
-            "beneficio_neto_usd": 18.64,
-            "margen_neto_pct": 62.15,
-            "markup_multiplier": 3.63,
+            "costo_proveedor_usd": 3.45,
+            "costo_envio_usd": 1.99,
+            "costo_puesto_usd": 5.44,
+            "beneficio_neto_usd": 21.47,
+            "margen_neto_pct": 71.59,
+            "markup_multiplier": 5.51,
             "proveedor_url": "https://www.aliexpress.com/item/1005007791672610.html",
             "sourcing_cj_url": "https://cjdropshipping.com/list-detail.html?search=steamy%20pet%20brush",
-            "linea_logistica": "AliExpress Choice (7–11 días a EE. UU. · 602 uds verificadas en DSers)",
+            "linea_logistica": "AliExpress Selection Standard (10–16 días a EE. UU. · 7,124 uds en DSers · Tracking activo)",
             "paises_objetivo": [
                 "US",
                 "CA",
@@ -1410,12 +1410,89 @@ class HubEngine:
             return copy.deepcopy(data["businesses"])
 
     # -------------------------------------------------------------
-    # Helper: refresh_metrics
+    # Helper: _probe_public_channel & refresh_metrics
     # -------------------------------------------------------------
+    @staticmethod
+    def _probe_public_channel(platform: str, ch_info: Dict[str, Any], timeout: float = 3.5) -> Dict[str, Any]:
+        """
+        Resiliently probes a public channel URL (YouTube RSS/HTML, Instagram/Facebook meta tags)
+        with a short timeout and non-blocking fallback.
+        """
+        import re
+        import urllib.request
+        import xml.etree.ElementTree as ET
+
+        url = str(ch_info.get("canal_url") or "")
+        if not url.startswith("http") or "example.com" in url:
+            return {}
+        headers = {
+            "User-Agent": (
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+            ),
+            "Accept-Language": "en-US,en;q=0.9",
+        }
+        out: Dict[str, Any] = {}
+        try:
+            if platform == "youtube_shorts":
+                channel_id = None
+                m = re.search(r"/channel/(UC[a-zA-Z0-9_-]{16,30})", url)
+                if m:
+                    channel_id = m.group(1)
+                else:
+                    req = urllib.request.Request(url, headers=headers)
+                    with urllib.request.urlopen(req, timeout=timeout) as resp:
+                        html = resp.read(250_000).decode("utf-8", errors="ignore")
+                    cm = re.search(r'"externalId"\s*:\s*"(UC[a-zA-Z0-9_-]{16,30})"', html)
+                    if cm:
+                        channel_id = cm.group(1)
+                if channel_id:
+                    rss_url = f"https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}"
+                    req_rss = urllib.request.Request(rss_url, headers=headers)
+                    with urllib.request.urlopen(req_rss, timeout=timeout) as resp_rss:
+                        xml_text = resp_rss.read(250_000).decode("utf-8", errors="ignore")
+                    if "<feed" in xml_text:
+                        root = ET.fromstring(xml_text)
+                        ns = {"atom": "http://www.w3.org/2005/Atom", "media": "http://search.yahoo.com/mrss/"}
+                        entries = root.findall("atom:entry", ns)
+                        views = 0
+                        latest = None
+                        for entry in entries:
+                            pub_el = entry.find("atom:published", ns)
+                            if pub_el is not None and pub_el.text and latest is None:
+                                latest = pub_el.text.strip()[:10]
+                            st_el = entry.find(".//media:statistics", ns)
+                            if st_el is not None and st_el.attrib.get("views"):
+                                with contextlib.suppress(ValueError):
+                                    views += int(st_el.attrib["views"])
+                        out["videos_publicados"] = len(entries)
+                        out["reproducciones_totales"] = views
+                        if latest:
+                            out["ultimo_post"] = latest
+            elif platform in ("instagram_reels", "facebook_reels"):
+                req = urllib.request.Request(url, headers=headers)
+                with urllib.request.urlopen(req, timeout=timeout) as resp:
+                    html = resp.read(200_000).decode("utf-8", errors="ignore")
+                m_desc = re.search(
+                    r'<meta\s+(?:property|name)=["\'](?:og:description|description)["\']\s+content=["\']([^"\']+)["\']',
+                    html,
+                    re.IGNORECASE,
+                )
+                if m_desc:
+                    desc = m_desc.group(1)
+                    f_m = re.search(r"([\d,]+)\s+Followers", desc, re.IGNORECASE)
+                    if f_m:
+                        with contextlib.suppress(ValueError):
+                            out["seguidores"] = int(f_m.group(1).replace(",", ""))
+        except Exception:
+            pass
+        return out
+
     def refresh_metrics(
         self,
         target_id: Optional[str] = None,
         business_id: Optional[str] = None,
+        probe_live: bool = False,
     ) -> Union[Dict[str, Any], List[Dict[str, Any]]]:
         """
         Refreshes follower, view, and post metrics for a specific business or all active businesses.
@@ -1428,6 +1505,8 @@ class HubEngine:
         Updates last check timestamps ('ultimo_sondeo', 'refreshed_at'), recomputes
         Account Health Score, and persists atomically to storage.
         """
+        import concurrent.futures
+
         eff_id = target_id if target_id is not None else business_id
         with self.storage.lock:
             data = self.storage.load()
@@ -1449,10 +1528,11 @@ class HubEngine:
                 targets = [b for b in data.get("businesses", []) if b.get("status") == "activo"]
 
             now_iso = datetime.now(timezone.utc).isoformat()
+            canonical_keys = ["youtube_shorts", "instagram_reels", "facebook_reels"]
 
+            probe_jobs: List[Tuple[Dict[str, Any], str]] = []
             for target in targets:
                 channels = target.setdefault("cluster_canales", {})
-                canonical_keys = ["youtube_shorts", "instagram_reels", "facebook_reels"]
                 for ch_key in canonical_keys:
                     ch_info = channels.setdefault(ch_key, {
                         "handle": f"@{target.get('id', 'business')}_{ch_key}",
@@ -1468,7 +1548,26 @@ class HubEngine:
                         ch_info.setdefault("reproducciones_totales", 0)
                         ch_info.setdefault("videos_publicados", 0)
                         ch_info["ultimo_sondeo"] = now_iso
+                        if probe_live:
+                            probe_jobs.append((ch_info, ch_key))
 
+            if probe_live and probe_jobs:
+                with concurrent.futures.ThreadPoolExecutor(max_workers=9) as pool:
+                    fut_map = {
+                        pool.submit(self._probe_public_channel, ch_key, ch_info): ch_info
+                        for (ch_info, ch_key) in probe_jobs
+                    }
+                    for fut in concurrent.futures.as_completed(fut_map):
+                        ch_info = fut_map[fut]
+                        with contextlib.suppress(Exception):
+                            live_res = fut.result()
+                            for k in ("seguidores", "reproducciones_totales", "videos_publicados"):
+                                if isinstance(live_res.get(k), int):
+                                    ch_info[k] = max(int(ch_info.get(k) or 0), live_res[k])
+                            if live_res.get("ultimo_post"):
+                                ch_info["ultimo_post"] = live_res["ultimo_post"]
+
+            for target in targets:
                 # Recompute health score
                 score_res = self.scorer.calculate_score(target)
                 summary = target.setdefault("metricas_resumen", {})
@@ -1520,6 +1619,13 @@ def build_cli_parser() -> argparse.ArgumentParser:
         action="store_true",
         default=False,
         help="Target all active businesses (used with refresh command)",
+    )
+    parser.add_argument(
+        "--probe-live",
+        dest="probe_live",
+        action="store_true",
+        default=False,
+        help="Probe live public URLs of all active channels (YouTube RSS, Instagram, Facebook)",
     )
 
     action_group = parser.add_mutually_exclusive_group()
@@ -1626,9 +1732,10 @@ def cli_main(argv: Optional[List[str]] = None) -> int:
             return 1
 
     if args.command == "refresh" or args.refresh:
+        probe_flag = bool(getattr(args, "probe_live", False))
         try:
             if target_id and not getattr(args, "refresh_all", False):
-                refreshed = engine.refresh_metrics(target_id)
+                refreshed = engine.refresh_metrics(target_id, probe_live=probe_flag)
                 chans = refreshed.get("cluster_canales", {})
                 yt_subs = chans.get("youtube_shorts", {}).get("seguidores", 0)
                 ig_foll = chans.get("instagram_reels", {}).get("seguidores", 0)
@@ -1643,7 +1750,7 @@ def cli_main(argv: Optional[List[str]] = None) -> int:
                 print(f"     Health Score    : {score:.1f}/100 [{status_health}]")
                 return 0
             else:
-                refreshed_list = engine.refresh_metrics(None)
+                refreshed_list = engine.refresh_metrics(None, probe_live=probe_flag)
                 print(f"[OK] Refreshed metrics for {len(refreshed_list)} active business(es).")
                 for b in refreshed_list:
                     score = b.get("metricas_resumen", {}).get("account_health_score", 0.0)

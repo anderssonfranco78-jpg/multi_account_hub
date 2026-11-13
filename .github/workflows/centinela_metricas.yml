@@ -37,7 +37,7 @@ jobs:
 
       - name: 4. Ejecutar Sonda Centinela de Métricas Vivas
         run: |
-          python hub_engine.py refresh --all
+          python hub_engine.py refresh --all --probe-live
 
       - name: 5. Blindaje Constitucional de Inmutabilidad (§ 7)
         run: |
