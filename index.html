@@ -1435,10 +1435,15 @@
     'steamfur-pro': 'assets/images/steamfur.webp',
     'prosmile-ultrasonic': 'assets/images/prosmile.webp',
     'spinerelief-pro': 'assets/images/spinerelief.webp',
-    'aeroforce-x3': 'assets/images/aeroforce.webp'
+    'aeroforce-x3': 'assets/images/aeroforce.webp',
+    'babyhalo-pro': 'assets/images/babyhalo.webp',
+    'luxeweave-pro': 'assets/images/luxeweave.webp',
+    'solarfirefly-pro': 'assets/images/solarfirefly.webp',
+    'magneglide-pro': 'assets/images/magneglide.webp',
+    'rapiddice-pro': 'assets/images/rapiddice.webp'
   };
   function bizImg(b) {
-    return (b && b.producto_asociado && (b.producto_asociado.product_image || b.producto_asociado.image_url)) || BIZ_IMAGES[b && b.id] || '';
+    return BIZ_IMAGES[b && b.id] || (b && b.producto_asociado && (b.producto_asociado.product_image || b.producto_asociado.image_url)) || '';
   }
 
   function syncHunterLinks() {

@@ -501,7 +501,7 @@
       "nicho": "Bebés & Maternidad Segura",
       "producto_asociado": {
         "nombre_completo": "BabyHalo Pro™ — Whisper-Quiet USB Baby Nail Trimmer with Night LED",
-        "product_image": "",
+        "product_image": "assets/images/babyhalo.webp",
         "categoria": "Baby Care & Parenting",
         "descripcion": "Whisper-quiet 3-speed USB rechargeable baby nail trimmer with soft cushioned grinding pads and built-in front night LED light for pinch-free newborn, infant, toddler, and adult nail care.",
         "precio_sugerido_usd": 39.99,
@@ -624,7 +624,7 @@
       "nicho": "Hogar & Cuidado de Prendas",
       "producto_asociado": {
         "nombre_completo": "LuxeWeave Pro™ — Smart LED Digital Electric Fabric Shaver & Lint Remover",
-        "product_image": "",
+        "product_image": "assets/images/luxeweave.webp",
         "categoria": "Home & Garment Care",
         "descripcion": "Smart LED digital electric fabric shaver and lint remover in Pearl White & Rose Gold with 304 stainless-steel honeycomb guard, 5W rotary motor, and 5V USB charging.",
         "precio_sugerido_usd": 39.99,
@@ -747,7 +747,7 @@
       "nicho": "Jardín & Iluminación Exterior",
       "producto_asociado": {
         "nombre_completo": "SolarFirefly Pro™ — 10-LED Swaying Solar Firefly Garden Stake Light",
-        "product_image": "",
+        "product_image": "assets/images/solarfirefly.webp",
         "categoria": "Garden & Outdoor Lighting",
         "descripcion": "10-LED swaying solar firefly garden stake light in Warm Golden White with flexible wind-responsive stems, IP65 all-weather waterproof rating, and automatic 8-12h dusk-to-dawn illumination.",
         "precio_sugerido_usd": 29.99,
@@ -870,7 +870,7 @@
       "nicho": "Limpieza del Hogar & Cristales",
       "producto_asociado": {
         "nombre_completo": "MagneGlide Pro™ — Double-Sided Magnetic Window Cleaner with Safety Rope",
-        "product_image": "",
+        "product_image": "assets/images/magneglide.webp",
         "categoria": "Home Cleaning & Tools",
         "descripcion": "Double-sided triangular magnetic window cleaner with NdFeB magnets, natural latex squeegee blades, replaceable absorbent cotton fiber pads, and built-in anti-fall wrist safety tether.",
         "precio_sugerido_usd": 49.99,
@@ -993,7 +993,7 @@
       "nicho": "Cocina & Meal Prep Rápido",
       "producto_asociado": {
         "nombre_completo": "RapidDice Pro™ — 16-in-1 Stainless Steel Vegetable Chopper & Mandoline Slicer",
-        "product_image": "",
+        "product_image": "assets/images/rapiddice.webp",
         "categoria": "Kitchen & Meal Prep",
         "descripcion": "16-piece multifunctional vegetable chopper, press dicer, and mandoline slicer with 7 interchangeable 420 stainless steel blades, BPA-free catch container, inner colander basket, and safety hand guard.",
         "precio_sugerido_usd": 49.99,
