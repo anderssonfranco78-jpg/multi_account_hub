@@ -1,0 +1,295 @@
+{
+  "id": "ralf-and-co-bot-dm-9-productos",
+  "name": "Ralf & Co. — Bot Gratuito Comentario-a-DM + Inbox IA (9 Productos Meta)",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "path": "ralf-co-meta-bot",
+        "httpMethod": "GET",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "node-webhook-meta-get",
+      "name": "Webhook Meta GET (Verificación)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [120, 140],
+      "notes": "Responde al hub.challenge oficial cuando registras https://andersson-n8n.duckdns.org/webhook/ralf-co-meta-bot en Meta for Developers."
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ ($json.query['hub.verify_token'] === ($env.META_WEBHOOK_VERIFY_TOKEN || 'ralfandco_verify_2026')) ? ($json.query['hub.challenge'] || '') : 'Forbidden' }}",
+        "options": {
+          "responseCode": "={{ ($json.query['hub.verify_token'] === ($env.META_WEBHOOK_VERIFY_TOKEN || 'ralfandco_verify_2026')) ? 200 : 403 }}"
+        }
+      },
+      "id": "node-respond-meta-verify",
+      "name": "Responder Challenge Meta",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [380, 140]
+    },
+    {
+      "parameters": {
+        "path": "ralf-co-meta-bot",
+        "httpMethod": "POST",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "node-webhook-meta-post",
+      "name": "Webhook Meta POST (Comentarios y DMs)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [120, 380],
+      "notes": "Responde 200 OK de inmediato a Meta para que el Wait de pausa humana no cause timeout."
+    },
+    {
+      "parameters": {
+        "language": "javaScript",
+        "jsCode": "// Parser + Router Oficial de los 9 Productos de Ralf & Co.\n// Soporta webhooks de Instagram (comments, messages) y Facebook (feed comments, messaging).\n\nconst CATALOGO = {\n  steamfur: {\n    key: 'STEAMFUR',\n    name: 'SteamFur Pro™',\n    url: 'https://ralfandco.myshopify.com/products/steamfur-pro',\n    price: '$29.99',\n    fb_page_id: '61594892791830',\n    ig_user_id: '', // Completar con IG Business User ID real al conectar token\n    keywords: ['steam', 'cat', 'dog', 'brush', 'fur', 'hair', 'link', 'price', 'shop', 'info', 'buy', 'where', 'how much'],\n    quick_dm: 'Hey Pet Lover! 🐾✨ Here is your 50% OFF link for the SteamFur Pro™ 3-in-1 Ultrasonic Mist Brush ($29.99 + Free U.S. Shipping): https://ralfandco.myshopify.com/products/steamfur-pro',\n    facts: '3-in-1 Ultrasonic Cool-Mist Pet Brush ($29.99, Free US Shipping 7-12 business days, 30-Day Guarantee). Works on cats and dogs (short & long hair), reduces static and peels loose fur in one piece.'\n  },\n  ultrasmile: {\n    key: 'ULTRASMILE',\n    name: 'UltraSmile Pro™',\n    url: 'https://ralfandco.myshopify.com/products/prosmile-ultrasonic',\n    price: '$34.99',\n    fb_page_id: '61578028379184',\n    ig_user_id: '',\n    keywords: ['smile', 'teeth', 'dental', 'plaque', 'tartar', 'link', 'price', 'shop', 'info', 'buy', 'where', 'how much'],\n    quick_dm: 'Hey there! 🦷✨ Here is your direct link to grab the UltraSmile Pro™ 37kHz Ultrasonic Scaler for $25 OFF ($34.99 + Free U.S. Shipping): https://ralfandco.myshopify.com/products/prosmile-ultrasonic',\n    facts: '37kHz Smart Ultrasonic Plaque & Tartar Remover ($34.99 Standard / $44.99 Pro Kit, Free US Shipping 7-12 business days, 30-Day Guarantee). Smart Gum Protection Chip only vibrates on hard enamel/tartar, never on soft gums.'\n  },\n  spinerelief: {\n    key: 'SPINERELIEF',\n    name: 'SpineRelief Pro™',\n    url: 'https://ralfandco.myshopify.com/products/spinerelief-pro',\n    price: '$54.99',\n    fb_page_id: '61586431073880',\n    ig_user_id: '',\n    keywords: ['spine', 'back', 'belt', 'relief', 'pain', 'lumbar', 'link', 'price', 'shop', 'info', 'buy', 'where', 'how much'],\n    quick_dm: 'Hey! 🦴✨ Here is your direct link to get the SpineRelief Pro™ Air-Traction Lumbar Belt for $35 OFF ($54.99 + Free U.S. Shipping): https://ralfandco.myshopify.com/products/spinerelief-pro',\n    facts: 'Clinical Air-Traction Lumbar Decompression Belt ($54.99, Free US Shipping 7-12 business days, 30-Day Guarantee). 100% pneumatic air columns, cordless, fits 29\" to 49\" waists with included extension belt.'\n  },\n  aeroforce: {\n    key: 'AEROFORCE',\n    name: 'AeroForce X3™',\n    url: 'https://ralfandco.myshopify.com/products/aeroforce-x3',\n    price: '$59.99',\n    fb_page_id: '61588450750070',\n    ig_user_id: '',\n    keywords: ['turbo', 'fan', 'blower', 'dust', 'car', 'aero', 'link', 'price', 'shop', 'info', 'buy', 'where', 'how much'],\n    quick_dm: 'Hey! 🌪️⚡ Here is your direct link to grab the AeroForce X3™ 130,000 RPM Cordless Jet Blower for $40 OFF ($59.99 + Free U.S. Shipping): https://ralfandco.myshopify.com/products/aeroforce-x3',\n    facts: '130,000 RPM Brushless Cordless Mini Turbo Jet Blower ($59.99, Free US Shipping 10-15 business days, 30-Day Guarantee). Magnetic nozzles, USB-C rechargeable, great for PCs, keyboards, and car drying.'\n  },\n  babyhalo: {\n    key: 'BABYHALO',\n    name: 'BabyHalo Pro™',\n    url: 'https://ralfandco.myshopify.com/products/babyhalo-pro',\n    price: '$39.99',\n    fb_page_id: '61587324041782',\n    ig_user_id: '',\n    keywords: ['baby', 'nail', 'trimmer', 'kid', 'led', 'link', 'price', 'shop', 'info', 'buy', 'where', 'how much'],\n    quick_dm: 'Hi Mom & Dad! 👶💗 Here is your direct link to get the BabyHalo Pro™ Whisper-Quiet LED Baby Nail Trimmer for $30 OFF ($39.99 + Free U.S. Shipping): https://ralfandco.myshopify.com/products/babyhalo-pro',\n    facts: 'Whisper-Quiet Electric Baby Nail Trimmer with Soft Night LED ($39.99, Free US Shipping, 30-Day Guarantee). Gentle cushioned pads safe for newborns to adults.'\n  },\n  luxeweave: {\n    key: 'LUXEWEAVE',\n    name: 'LuxeWeave Pro™',\n    url: 'https://ralfandco.myshopify.com/products/luxeweave-pro',\n    price: '$39.99',\n    fb_page_id: '61587202784880',\n    ig_user_id: '',\n    keywords: ['luxe', 'smooth', 'lint', 'fabric', 'sweater', 'shaver', 'link', 'price', 'shop', 'info', 'buy', 'where', 'how much'],\n    quick_dm: 'Hey there! 🧶✨ Here is your direct link to get the LuxeWeave Pro™ 6-Blade Digital Fabric Shaver for $30 OFF ($39.99 + Free U.S. Shipping): https://ralfandco.myshopify.com/products/luxeweave-pro',\n    facts: '6-Blade Digital USB-C Fabric Shaver & Lint Remover ($39.99, Free US Shipping, 30-Day Guarantee). Restores sweaters, coats, and couches without snagging.'\n  },\n  solarfirefly: {\n    key: 'SOLARFIREFLY',\n    name: 'SolarFirefly Pro™',\n    url: 'https://ralfandco.myshopify.com/products/solarfirefly-pro',\n    price: '$29.99',\n    fb_page_id: '61587113030676',\n    ig_user_id: '',\n    keywords: ['solar', 'garden', 'light', 'firefly', 'yard', 'link', 'price', 'shop', 'info', 'buy', 'where', 'how much'],\n    quick_dm: 'Hey Garden Lover! 🌿✨ Here is your 50% OFF link for the SolarFirefly Pro™ Swaying Solar Garden Lights ($29.99 + Free U.S. Shipping): https://ralfandco.myshopify.com/products/solarfirefly-pro',\n    facts: 'Swaying Solar Firefly Garden Lights IP65 Waterproof ($29.99, Free US Shipping, 30-Day Guarantee). Auto dusk-to-dawn, zero wiring.'\n  },\n  magneglide: {\n    key: 'MAGNEGLIDE',\n    name: 'MagneGlide Pro™',\n    url: 'https://ralfandco.myshopify.com/products/magneglide-pro',\n    price: '$49.99',\n    fb_page_id: '', // Verificar FB Page ID real de MagneGlide Pro antes de activar\n    ig_user_id: '',\n    keywords: ['glide', 'clean', 'window', 'glass', 'magnet', 'link', 'price', 'shop', 'info', 'buy', 'where', 'how much'],\n    quick_dm: 'Hey! 🪟✨ Here is your direct link to grab the MagneGlide Pro™ Double-Sided Magnetic Window Cleaner ($49.99 + Free U.S. Shipping): https://ralfandco.myshopify.com/products/magneglide-pro',\n    facts: 'Double-Sided Magnetic Window Cleaner with Safety Rope ($49.99+, Free US Shipping, 30-Day Guarantee). Cleans both sides of high glass safely from inside.'\n  },\n  rapiddice: {\n    key: 'RAPIDDICE',\n    name: 'RapidDice Pro™',\n    url: 'https://ralfandco.myshopify.com/products/rapiddice-pro',\n    price: '$49.99',\n    fb_page_id: '61587091847291',\n    ig_user_id: '',\n    keywords: ['chop', 'dice', 'kitchen', 'veggie', 'food', 'slicer', 'link', 'price', 'shop', 'info', 'buy', 'where', 'how much'],\n    quick_dm: 'Hey Chef! 🥗✨ Here is your direct link to get the RapidDice Pro™ 16-in-1 Stainless Veggie Chopper for $30 OFF ($49.99 + Free U.S. Shipping): https://ralfandco.myshopify.com/products/rapiddice-pro',\n    facts: '16-in-1 Stainless Steel Veggie Chopper & Mandoline ($49.99, Free US Shipping, 30-Day Guarantee). Effortless uniform cubes in 1 push.'\n  }\n};\n\nconst payload = $input.first()?.json?.body || $input.first()?.json || {};\nconst objectType = payload.object || 'unknown';\nconst entries = Array.isArray(payload.entry) ? payload.entry : [];\nconst results = [];\n\nfunction findProduct(accountId, textLower) {\n  for (const prod of Object.values(CATALOGO)) {\n    if (accountId && (prod.fb_page_id === String(accountId) || prod.ig_user_id === String(accountId))) {\n      return prod;\n    }\n  }\n  for (const prod of Object.values(CATALOGO)) {\n    if (prod.keywords.some(k => k !== 'link' && k !== 'price' && k !== 'shop' && k !== 'info' && k !== 'buy' && k !== 'where' && k !== 'how much' && textLower.includes(k))) {\n      return prod;\n    }\n  }\n  return null;\n}\n\nfor (const entry of entries) {\n  const accountId = String(entry.id || '');\n\n  // 1) Eventos tipo changes (IG comments / FB feed comments)\n  if (Array.isArray(entry.changes)) {\n    for (const ch of entry.changes) {\n      const v = ch.value || {};\n      if (objectType === 'instagram' && ch.field === 'comments') {\n        const senderId = String(v.from?.id || '');\n        if (!v.id || senderId === accountId) continue; // Ignorar nuestros propios comentarios\n        const text = String(v.text || '').trim();\n        const textLower = text.toLowerCase();\n        const prod = findProduct(accountId, textLower);\n        if (!prod) continue;\n        const isKeywordHit = prod.keywords.some(k => textLower.includes(k));\n        results.push({\n          json: {\n            channel: 'ig_comment',\n            account_id: accountId,\n            ig_user_id: prod.ig_user_id || accountId,\n            fb_page_id: prod.fb_page_id,\n            comment_id: String(v.id),\n            sender_id: senderId,\n            sender_username: v.from?.username || '',\n            user_text: text,\n            needs_ai: !isKeywordHit && text.length > 3,\n            product_key: prod.key,\n            product_name: prod.name,\n            product_url: prod.url,\n            product_facts: prod.facts,\n            reply_text: prod.quick_dm\n          }\n        });\n      } else if (objectType === 'page' && ch.field === 'feed' && v.item === 'comment' && v.verb === 'add') {\n        const senderId = String(v.from?.id || '');\n        if (!v.comment_id || senderId === accountId) continue;\n        const text = String(v.message || '').trim();\n        const textLower = text.toLowerCase();\n        const prod = findProduct(accountId, textLower);\n        if (!prod) continue;\n        const isKeywordHit = prod.keywords.some(k => textLower.includes(k));\n        results.push({\n          json: {\n            channel: 'fb_comment',\n            account_id: accountId,\n            fb_page_id: prod.fb_page_id || accountId,\n            ig_user_id: prod.ig_user_id,\n            comment_id: String(v.comment_id),\n            sender_id: senderId,\n            sender_username: v.from?.name || '',\n            user_text: text,\n            needs_ai: !isKeywordHit && text.length > 3,\n            product_key: prod.key,\n            product_name: prod.name,\n            product_url: prod.url,\n            product_facts: prod.facts,\n            reply_text: prod.quick_dm\n          }\n        });\n      }\n    }\n  }\n\n  // 2) Eventos tipo messaging (IG DM / FB Messenger)\n  if (Array.isArray(entry.messaging)) {\n    for (const msgEv of entry.messaging) {\n      if (msgEv.message?.is_echo || !msgEv.message?.text) continue;\n      const senderId = String(msgEv.sender?.id || '');\n      if (!senderId || senderId === accountId) continue;\n      const text = String(msgEv.message.text || '').trim();\n      const textLower = text.toLowerCase();\n      const prod = findProduct(accountId, textLower);\n      if (!prod) continue;\n      const isSimpleLink = prod.keywords.some(k => textLower.includes(k)) && text.split(' ').length <= 4;\n      results.push({\n        json: {\n          channel: objectType === 'instagram' ? 'ig_dm' : 'fb_dm',\n          account_id: accountId,\n          fb_page_id: prod.fb_page_id || accountId,\n          ig_user_id: prod.ig_user_id || accountId,\n          comment_id: '',\n          sender_id: senderId,\n          sender_username: '',\n          user_text: text,\n          needs_ai: !isSimpleLink,\n          product_key: prod.key,\n          product_name: prod.name,\n          product_url: prod.url,\n          product_facts: prod.facts,\n          reply_text: prod.quick_dm\n        }\n      });\n    }\n  }\n}\n\nreturn results;"
+      },
+      "id": "node-parse-route-9",
+      "name": "Parser y Router (9 Productos)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [380, 380],
+      "notes": "Detecta comentarios/DMs en IG y FB, ignora comentarios propios, identifica el producto entre los 9 y decide si enviar link rápido ($0) o consultar a Gemini."
+    },
+    {
+      "parameters": {
+        "amount": 20,
+        "unit": "seconds"
+      },
+      "id": "node-wait-human-delay",
+      "name": "Pausa Humana (20s — Configurable)",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [640, 380],
+      "notes": "Espera corta recomendada (15-30s) para que el usuario siga con el teléfono en la mano; puedes cambiarlo a 60s o 120s si prefieres."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.needs_ai }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "node-if-needs-ai",
+      "name": "¿Es Pregunta Abierta (Usar Gemini)?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [880, 380]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key={{ $env.GEMINI_API_KEY }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ contents: [{ parts: [{ text: `You are the friendly US customer support assistant for ${$json.product_name} by Ralf & Co. Answer the user's comment/DM in natural, warm US English in MAX 2 short sentences, and ALWAYS include the exact store link at the end: ${$json.product_url}\\n\\nProduct Facts: ${$json.product_facts}\\nStore Policies: Free Tracked U.S. Shipping (7-12 business days), 30-Day Happiness Guarantee, secure checkout via card/PayPal.\\n\\nUser message: \"${$json.user_text}\"` }] }] }) }}",
+        "options": {}
+      },
+      "id": "node-gemini-reply",
+      "name": "Gemini (Responder Pregunta en Inglés)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1140, 260],
+      "notes": "Usa $env.GEMINI_API_KEY para responder dudas reales en inglés con el enlace exacto del producto."
+    },
+    {
+      "parameters": {
+        "language": "javaScript",
+        "jsCode": "const origItems = $('¿Es Pregunta Abierta (Usar Gemini)?').all();\nconst aiItems = $input.all();\nreturn aiItems.map((item, i) => {\n  const orig = origItems[i]?.json || origItems[0]?.json || {};\n  const aiText = item?.json?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();\n  return {\n    json: {\n      ...orig,\n      reply_text: aiText && aiText.length > 10 ? aiText : orig.reply_text\n    }\n  };\n});"
+      },
+      "id": "node-merge-gemini-text",
+      "name": "Preparar Texto Final IA",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1380, 260]
+    },
+    {
+      "parameters": {
+        "dataType": "string",
+        "value1": "={{ $json.channel }}",
+        "rules": {
+          "rules": [
+            { "value2": "ig_comment", "operation": "equal" },
+            { "value2": "ig_dm", "operation": "equal" },
+            { "value2": "fb_comment", "operation": "equal" },
+            { "value2": "fb_dm", "operation": "equal" }
+          ]
+        }
+      },
+      "id": "node-switch-channel",
+      "name": "Enrutar por Canal Meta",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 2,
+      "position": [1640, 380]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v21.0/{{ $json.ig_user_id }}/messages",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env['META_TOKEN_' + $json.product_key] || $env.META_GRAPH_ACCESS_TOKEN }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ recipient: { comment_id: $json.comment_id }, message: { text: $json.reply_text } }) }}",
+        "options": {}
+      },
+      "id": "node-send-ig-comment-dm",
+      "name": "IG Private Reply (Comment-to-DM)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1940, 140]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v21.0/{{ $json.ig_user_id }}/messages",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env['META_TOKEN_' + $json.product_key] || $env.META_GRAPH_ACCESS_TOKEN }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ recipient: { id: $json.sender_id }, message: { text: $json.reply_text } }) }}",
+        "options": {}
+      },
+      "id": "node-send-ig-dm",
+      "name": "IG Responder Inbox DM",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1940, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v21.0/{{ $json.comment_id }}/private_replies",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env['META_TOKEN_' + $json.product_key] || $env.META_GRAPH_ACCESS_TOKEN }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ message: $json.reply_text }) }}",
+        "options": {}
+      },
+      "id": "node-send-fb-comment-dm",
+      "name": "FB Private Reply (Comment-to-DM)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1940, 460]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v21.0/{{ $json.fb_page_id }}/messages",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env['META_TOKEN_' + $json.product_key] || $env.META_GRAPH_ACCESS_TOKEN }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ recipient: { id: $json.sender_id }, message: { text: $json.reply_text } }) }}",
+        "options": {}
+      },
+      "id": "node-send-fb-dm",
+      "name": "FB Messenger Inbox DM",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1940, 620]
+    }
+  ],
+  "connections": {
+    "Webhook Meta GET (Verificación)": {
+      "main": [[{ "node": "Responder Challenge Meta", "type": "main", "index": 0 }]]
+    },
+    "Webhook Meta POST (Comentarios y DMs)": {
+      "main": [[{ "node": "Parser y Router (9 Productos)", "type": "main", "index": 0 }]]
+    },
+    "Parser y Router (9 Productos)": {
+      "main": [[{ "node": "Pausa Humana (20s — Configurable)", "type": "main", "index": 0 }]]
+    },
+    "Pausa Humana (20s — Configurable)": {
+      "main": [[{ "node": "¿Es Pregunta Abierta (Usar Gemini)?", "type": "main", "index": 0 }]]
+    },
+    "¿Es Pregunta Abierta (Usar Gemini)?": {
+      "main": [
+        [{ "node": "Gemini (Responder Pregunta en Inglés)", "type": "main", "index": 0 }],
+        [{ "node": "Enrutar por Canal Meta", "type": "main", "index": 0 }]
+      ]
+    },
+    "Gemini (Responder Pregunta en Inglés)": {
+      "main": [[{ "node": "Preparar Texto Final IA", "type": "main", "index": 0 }]]
+    },
+    "Preparar Texto Final IA": {
+      "main": [[{ "node": "Enrutar por Canal Meta", "type": "main", "index": 0 }]]
+    },
+    "Enrutar por Canal Meta": {
+      "main": [
+        [{ "node": "IG Private Reply (Comment-to-DM)", "type": "main", "index": 0 }],
+        [{ "node": "IG Responder Inbox DM", "type": "main", "index": 0 }],
+        [{ "node": "FB Private Reply (Comment-to-DM)", "type": "main", "index": 0 }],
+        [{ "node": "FB Messenger Inbox DM", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/New_York"
+  }
+}
