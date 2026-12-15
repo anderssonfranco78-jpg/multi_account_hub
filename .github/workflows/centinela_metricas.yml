@@ -36,6 +36,20 @@ jobs:
           python -m unittest discover tests
 
       - name: 4. Ejecutar Sonda Centinela de Métricas Vivas
+        # Sin secrets: fallback público limpio (YouTube RSS; IG/FB marcados 'bloqueado_por_meta_sin_login').
+        # Con META_GRAPH_ACCESS_TOKEN (o META_TOKEN_<PRODUCTO>): vistas y alcance reales de IG/FB Reels vía Graph API.
+        env:
+          META_GRAPH_ACCESS_TOKEN: ${{ secrets.META_GRAPH_ACCESS_TOKEN }}
+          META_TOKEN_STEAMFUR: ${{ secrets.META_TOKEN_STEAMFUR }}
+          META_TOKEN_PROSMILE: ${{ secrets.META_TOKEN_PROSMILE }}
+          META_TOKEN_SPINERELIEF: ${{ secrets.META_TOKEN_SPINERELIEF }}
+          META_TOKEN_AEROFORCE: ${{ secrets.META_TOKEN_AEROFORCE }}
+          META_TOKEN_BABYHALO: ${{ secrets.META_TOKEN_BABYHALO }}
+          META_TOKEN_LUXEWEAVE: ${{ secrets.META_TOKEN_LUXEWEAVE }}
+          META_TOKEN_SOLARFIREFLY: ${{ secrets.META_TOKEN_SOLARFIREFLY }}
+          META_TOKEN_MAGNEGLIDE: ${{ secrets.META_TOKEN_MAGNEGLIDE }}
+          META_TOKEN_RAPIDDICE: ${{ secrets.META_TOKEN_RAPIDDICE }}
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
         run: |
           python hub_engine.py refresh --all --probe-live
 
@@ -61,11 +75,13 @@ jobs:
           if p.exists():
               d = json.loads(p.read_text(encoding="utf-8"))
               print(f"### 🛡️ Multi-Account Hub Centinela — `{d.get('updated_at', '—')}`")
-              print("| Negocio | Estado | Salud (0-100) | Vistas Hoy | Videos Hoy |")
-              print("|---|---|---|---|---|")
+              print("| Negocio | Estado | Salud (0-100) | Vistas Hoy | Videos Hoy | Fuente YT / IG / FB |")
+              print("|---|---|---|---|---|---|")
               for b in d.get("businesses", []):
                   m = b.get("metricas_resumen", {})
-                  print(f"| **{b.get('nombre')}** | `{b.get('status')}` | **{m.get('account_health_score', '—')}** (`{m.get('health_status', '—')}`) | {m.get('vistas_hoy', 0)} | {m.get('videos_hoy', 0)} |")
+                  c = b.get("cluster_canales", {})
+                  src = " / ".join(str(c.get(k, {}).get("fuente_metricas", "—")) for k in ("youtube_shorts", "instagram_reels", "facebook_reels"))
+                  print(f"| **{b.get('nombre')}** | `{b.get('status')}` | **{m.get('account_health_score', '—')}** (`{m.get('health_status', '—')}`) | {m.get('vistas_hoy', 0)} | {m.get('videos_hoy', 0)} | `{src}` |")
           EOF
 
       - name: 8. Commit y Push Seguro (Exclusivo data/negocios.json)

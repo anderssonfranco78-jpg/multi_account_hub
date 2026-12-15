@@ -42,8 +42,8 @@ YouTube no permite mensajes privados. En los Shorts:
 
 ## 4. Antes de activarlo (lo que falta y solo puedes hacer tú)
 
-1. **IDs de Instagram:** en el nodo *Parser Anti-Baneo v2*, llenar `ig_user_id` de cada producto (hoy están vacíos, así que **Instagram no responde todavía**; Facebook sí, con los `fb_page_id` ya cargados).
-2. **MagneGlide Pro:** falta su `fb_page_id` (está vacío en el catálogo).
+1. ✅ **IDs de Meta cargados (2026-12-15):** los 9 productos ya tienen `fb_page_id` e `ig_user_id` reales de Meta Business Suite en el *Parser Anti-Baneo v2* y en `data/negocios.json` (`meta_ids`).
+2. ✅ MagneGlide Pro ya tiene su `fb_page_id`.
 3. **Tokens de Meta** en las variables de entorno de n8n: `META_TOKEN_<PRODUCTO>` (ej. `META_TOKEN_SPINERELIEF`) o uno general `META_GRAPH_ACCESS_TOKEN`, con permisos `instagram_manage_comments`, `instagram_manage_messages`, `pages_manage_engagement`, `pages_messaging`, `pages_read_engagement`.
 4. `META_WEBHOOK_VERIFY_TOKEN` propio (no dejar el de ejemplo) y `GEMINI_API_KEY`.
 5. En la app de Meta, suscribir el webhook a `comments` + `messages` (Instagram) y `feed` + `messages` (Página).

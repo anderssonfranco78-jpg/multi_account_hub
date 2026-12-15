@@ -1518,6 +1518,138 @@ class HubEngine:
             out["fuente_metricas"] = "bloqueado_por_meta_sin_login"
         return out
 
+    # -------------------------------------------------------------
+    # Official Meta Graph API (Instagram Reels + Facebook Reels)
+    # -------------------------------------------------------------
+    META_GRAPH_VERSION = "v21.0"
+    META_MAX_REELS = 25
+
+    @staticmethod
+    def _meta_token_for(business: Dict[str, Any]) -> str:
+        """Per-product token (env named in credenciales_aisladas.api_keys_refs.meta_graph_env),
+        else the shared META_GRAPH_ACCESS_TOKEN. Empty string = no token (clean fallback)."""
+        refs = ((business.get("credenciales_aisladas") or {}).get("api_keys_refs") or {})
+        env_name = str(refs.get("meta_graph_env") or "").strip()
+        if env_name and os.environ.get(env_name, "").strip():
+            return os.environ[env_name].strip()
+        return os.environ.get("META_GRAPH_ACCESS_TOKEN", "").strip()
+
+    @classmethod
+    def _graph_get(cls, path: str, params: Dict[str, Any], token: str, timeout: float = 15.0) -> Dict[str, Any]:
+        """GET to graph.facebook.com. Token travels in the Authorization header, never in the URL."""
+        import urllib.parse
+        import urllib.request
+        url = f"https://graph.facebook.com/{cls.META_GRAPH_VERSION}/{path.lstrip('/')}"
+        if params:
+            url += "?" + urllib.parse.urlencode(params)
+        req = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}"})
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return json.loads(resp.read().decode("utf-8", errors="ignore"))
+
+    @staticmethod
+    def _insight_values(payload: Dict[str, Any]) -> Dict[str, int]:
+        out: Dict[str, int] = {}
+        for item in (payload or {}).get("data", []) or []:
+            name = item.get("name")
+            vals = item.get("values") or []
+            val = item.get("total_value", {}).get("value") if isinstance(item.get("total_value"), dict) else None
+            if val is None and vals:
+                val = vals[-1].get("value")
+            if name and isinstance(val, (int, float)):
+                out[name] = int(val)
+        return out
+
+    @classmethod
+    def _probe_meta_graph(cls, platform: str, ch_info: Dict[str, Any], token: str) -> Dict[str, Any]:
+        """
+        Real views/reach for Instagram Reels (ig_user_id) and Facebook Reels (fb_page_id)
+        through the official Graph API. Returns {} when there is no token or no id;
+        on API errors returns {"meta_error": "..."} so the caller keeps the public fallback.
+        """
+        if not token:
+            return {}
+        out: Dict[str, Any] = {}
+        detalle: List[Dict[str, Any]] = []
+        try:
+            if platform == "instagram_reels":
+                ig_id = str(ch_info.get("ig_user_id") or "").strip()
+                if not ig_id:
+                    return {}
+                prof = cls._graph_get(ig_id, {"fields": "followers_count,media_count,username"}, token)
+                out["seguidores"] = int(prof.get("followers_count") or 0)
+                media = cls._graph_get(f"{ig_id}/media", {
+                    "fields": "id,media_type,media_product_type,timestamp",
+                    "limit": cls.META_MAX_REELS,
+                }, token)
+                views = reach = 0
+                reels = [m for m in media.get("data", []) or []
+                         if m.get("media_product_type") == "REELS" or m.get("media_type") == "VIDEO"]
+                for m in reels:
+                    vals: Dict[str, int] = {}
+                    for metrics in ("views,reach", "reach"):  # 'views' replaced 'plays' in 2025
+                        try:
+                            vals = cls._insight_values(cls._graph_get(f"{m['id']}/insights", {"metric": metrics}, token))
+                            break
+                        except Exception:
+                            continue
+                    views += vals.get("views", 0)
+                    reach += vals.get("reach", 0)
+                    detalle.append({"publicado": m.get("timestamp", ""), "vistas": vals.get("views", vals.get("reach", 0))})
+                out["videos_publicados"] = len(reels)
+                out["reproducciones_totales"] = views or reach
+                out["alcance_total"] = reach
+            elif platform == "facebook_reels":
+                page_id = str(ch_info.get("fb_page_id") or "").strip()
+                if not page_id:
+                    return {}
+                page = cls._graph_get(page_id, {"fields": "followers_count,fan_count,access_token"}, token)
+                page_token = page.get("access_token") or token  # system-user token -> page token
+                out["seguidores"] = int(page.get("followers_count") or page.get("fan_count") or 0)
+                reels_resp = cls._graph_get(f"{page_id}/video_reels", {
+                    "fields": "id,created_time", "limit": cls.META_MAX_REELS,
+                }, page_token)
+                reels = reels_resp.get("data", []) or []
+                views = reach = 0
+                for r in reels:
+                    vals = {}
+                    with contextlib.suppress(Exception):
+                        vals = cls._insight_values(cls._graph_get(f"{r['id']}/video_insights", {
+                            "metric": "blue_reels_play_count,post_impressions_unique",
+                        }, page_token))
+                    views += vals.get("blue_reels_play_count", 0)
+                    reach += vals.get("post_impressions_unique", 0)
+                    detalle.append({"publicado": r.get("created_time", ""), "vistas": vals.get("blue_reels_play_count", 0)})
+                out["videos_publicados"] = len(reels)
+                out["reproducciones_totales"] = views
+                out["alcance_total"] = reach
+            else:
+                return {}
+        except Exception as exc:
+            msg = ""
+            with contextlib.suppress(Exception):
+                body = json.loads(exc.read().decode("utf-8", errors="ignore"))  # type: ignore[attr-defined]
+                msg = str(body.get("error", {}).get("message", ""))[:160]
+            return {"meta_error": msg or type(exc).__name__}
+        dates = sorted((d["publicado"] for d in detalle if d.get("publicado")), reverse=True)
+        if dates:
+            out["ultimo_post"] = dates[0][:10]
+        out["_videos_detalle"] = detalle
+        out["fuente_metricas"] = "meta_graph_api"
+        return out
+
+    @classmethod
+    def _probe_channel(cls, platform: str, ch_info: Dict[str, Any], meta_token: str = "") -> Dict[str, Any]:
+        """Meta Graph API first (when token + id exist), public probe as clean fallback."""
+        if platform in ("instagram_reels", "facebook_reels") and meta_token:
+            res = cls._probe_meta_graph(platform, ch_info, meta_token)
+            if res and "meta_error" not in res:
+                return res
+            fallback = cls._probe_public_channel(platform, ch_info)
+            if res.get("meta_error"):
+                fallback["meta_error"] = res["meta_error"]
+            return fallback
+        return cls._probe_public_channel(platform, ch_info)
+
     @staticmethod
     def _today_sv() -> str:
         """Current calendar date in El Salvador (UTC-6, no DST)."""
@@ -1639,8 +1771,10 @@ class HubEngine:
             now_iso = datetime.now(timezone.utc).isoformat()
             canonical_keys = ["youtube_shorts", "instagram_reels", "facebook_reels"]
 
-            probe_jobs: List[Tuple[Dict[str, Any], str]] = []
+            probe_jobs: List[Tuple[Dict[str, Any], str, str]] = []
             for target in targets:
+                meta_token = self._meta_token_for(target) if probe_live else ""
+                meta_ids = target.get("meta_ids") or {}
                 channels = target.setdefault("cluster_canales", {})
                 for ch_key in canonical_keys:
                     ch_info = channels.setdefault(ch_key, {
@@ -1657,14 +1791,18 @@ class HubEngine:
                         ch_info.setdefault("reproducciones_totales", 0)
                         ch_info.setdefault("videos_publicados", 0)
                         ch_info["ultimo_sondeo"] = now_iso
+                        if ch_key == "instagram_reels" and meta_ids.get("ig_user_id"):
+                            ch_info.setdefault("ig_user_id", meta_ids["ig_user_id"])
+                        if ch_key == "facebook_reels" and meta_ids.get("fb_page_id"):
+                            ch_info.setdefault("fb_page_id", meta_ids["fb_page_id"])
                         if probe_live:
-                            probe_jobs.append((ch_info, ch_key))
+                            probe_jobs.append((ch_info, ch_key, meta_token))
 
             if probe_live and probe_jobs:
                 with concurrent.futures.ThreadPoolExecutor(max_workers=9) as pool:
                     fut_map = {
-                        pool.submit(self._probe_public_channel, ch_key, ch_info): ch_info
-                        for (ch_info, ch_key) in probe_jobs
+                        pool.submit(self._probe_channel, ch_key, ch_info, tok): ch_info
+                        for (ch_info, ch_key, tok) in probe_jobs
                     }
                     for fut in concurrent.futures.as_completed(fut_map):
                         ch_info = fut_map[fut]
@@ -1673,6 +1811,12 @@ class HubEngine:
                             ch_info["_detalle_tmp"] = live_res.get("_videos_detalle", [])
                             if live_res.get("fuente_metricas"):
                                 ch_info["fuente_metricas"] = live_res["fuente_metricas"]
+                            if live_res.get("meta_error"):
+                                ch_info["meta_error"] = live_res["meta_error"]
+                            else:
+                                ch_info.pop("meta_error", None)
+                            if isinstance(live_res.get("alcance_total"), int):
+                                ch_info["alcance_total"] = live_res["alcance_total"]
                             for k in ("seguidores", "reproducciones_totales", "videos_publicados"):
                                 if isinstance(live_res.get(k), int):
                                     ch_info[k] = max(int(ch_info.get(k) or 0), live_res[k])

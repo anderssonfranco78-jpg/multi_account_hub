@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "updated_at": "2026-12-15T20:51:39.987868+00:00",
+  "updated_at": "2026-12-15T21:31:22.897685+00:00",
   "total_businesses": 9,
   "businesses": [
     {
@@ -37,10 +37,10 @@
           "canal_url": "https://www.youtube.com/channel/UCpJo7z99cTA1DFC36nK0Zng",
           "estado": "activo",
           "seguidores": 0,
-          "reproducciones_totales": 3,
+          "reproducciones_totales": 12,
           "videos_publicados": 1,
           "ultimo_post": "2026-12-15",
-          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
+          "ultimo_sondeo": "2026-12-15T21:31:21.920347+00:00",
           "fuente_metricas": "youtube_rss_publico"
         },
         "instagram_reels": {
@@ -51,19 +51,21 @@
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
-          "fuente_metricas": "bloqueado_por_meta_sin_login"
+          "ultimo_sondeo": "2026-12-15T21:31:21.920347+00:00",
+          "fuente_metricas": "bloqueado_por_meta_sin_login",
+          "ig_user_id": "17841426080611526"
         },
         "facebook_reels": {
           "handle": "SteamFur Pro",
-          "canal_url": "https://www.facebook.com/profile.php?id=61594892791830",
+          "canal_url": "https://www.facebook.com/1347536081770971",
           "estado": "activo",
           "seguidores": 0,
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
-          "fuente_metricas": "bloqueado_por_meta_sin_login"
+          "ultimo_sondeo": "2026-12-15T21:31:21.920347+00:00",
+          "fuente_metricas": "bloqueado_por_meta_sin_login",
+          "fb_page_id": "1347536081770971"
         }
       },
       "credenciales_aisladas": {
@@ -80,23 +82,23 @@
       },
       "metricas_resumen": {
         "videos_hoy": 1,
-        "vistas_hoy": 3,
+        "vistas_hoy": 12,
         "clics_tienda_hoy": 0,
-        "vistas_ultimos_7_dias": 3,
+        "vistas_ultimos_7_dias": 12,
         "tasa_conversion_bio_pct": 0.0,
         "dias_sin_publicar": 0,
         "account_health_score": 35.0,
         "health_status": "critico",
-        "vistas_totales": 3,
+        "vistas_totales": 12,
         "videos_totales": 1
       },
       "historial_metricas": [
         {
           "fecha": "2026-12-15",
           "fuente": "centinela_sonda",
-          "vistas": 3,
+          "vistas": 12,
           "videos_publicados": 1,
-          "vistas_totales_acum": 3,
+          "vistas_totales_acum": 12,
           "videos_totales_acum": 1
         }
       ],
@@ -136,9 +138,15 @@
       ],
       "status": "activo",
       "created_at": "2026-09-20T12:00:00Z",
-      "updated_at": "2026-12-15T20:51:38.546562+00:00",
-      "refreshed_at": "2026-12-15T20:51:38.546562+00:00",
-      "warmup_day": 5
+      "updated_at": "2026-12-15T21:31:21.920347+00:00",
+      "refreshed_at": "2026-12-15T21:31:21.920347+00:00",
+      "warmup_day": 5,
+      "meta_ids": {
+        "business_id": "1445006250859200",
+        "fb_page_id": "1347536081770971",
+        "ig_user_id": "17841426080611526",
+        "ig_handle": "@steamfurpro"
+      }
     },
     {
       "id": "prosmile-ultrasonic",
@@ -177,7 +185,7 @@
           "reproducciones_totales": 7,
           "videos_publicados": 1,
           "ultimo_post": "2026-12-15",
-          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
+          "ultimo_sondeo": "2026-12-15T21:31:21.920347+00:00",
           "fuente_metricas": "youtube_rss_publico"
         },
         "instagram_reels": {
@@ -188,19 +196,21 @@
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
-          "fuente_metricas": "bloqueado_por_meta_sin_login"
+          "ultimo_sondeo": "2026-12-15T21:31:21.920347+00:00",
+          "fuente_metricas": "bloqueado_por_meta_sin_login",
+          "ig_user_id": "17841425928504903"
         },
         "facebook_reels": {
           "handle": "UltraSmile Pro",
-          "canal_url": "https://www.facebook.com/UltraSmilePro",
+          "canal_url": "https://www.facebook.com/1500320079822815",
           "estado": "activo",
           "seguidores": 0,
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
-          "fuente_metricas": "bloqueado_por_meta_sin_login"
+          "ultimo_sondeo": "2026-12-15T21:31:21.920347+00:00",
+          "fuente_metricas": "bloqueado_por_meta_sin_login",
+          "fb_page_id": "1500320079822815"
         }
       },
       "credenciales_aisladas": {
@@ -273,9 +283,15 @@
       ],
       "status": "activo",
       "created_at": "2026-09-21T12:00:00Z",
-      "updated_at": "2026-12-15T20:51:38.546562+00:00",
-      "refreshed_at": "2026-12-15T20:51:38.546562+00:00",
-      "warmup_day": 5
+      "updated_at": "2026-12-15T21:31:21.920347+00:00",
+      "refreshed_at": "2026-12-15T21:31:21.920347+00:00",
+      "warmup_day": 5,
+      "meta_ids": {
+        "business_id": "2229391277924598",
+        "fb_page_id": "1500320079822815",
+        "ig_user_id": "17841425928504903",
+        "ig_handle": "@ultrasmilepro.us"
+      }
     },
     {
       "id": "spinerelief-pro",
@@ -311,10 +327,10 @@
           "canal_url": "https://www.youtube.com/channel/UCe9UbsuzMXT6hzonYsTd7HA",
           "estado": "activo",
           "seguidores": 0,
-          "reproducciones_totales": 5,
+          "reproducciones_totales": 12,
           "videos_publicados": 1,
           "ultimo_post": "2026-12-15",
-          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
+          "ultimo_sondeo": "2026-12-15T21:31:21.920347+00:00",
           "fuente_metricas": "youtube_rss_publico"
         },
         "instagram_reels": {
@@ -325,19 +341,21 @@
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
-          "fuente_metricas": "bloqueado_por_meta_sin_login"
+          "ultimo_sondeo": "2026-12-15T21:31:21.920347+00:00",
+          "fuente_metricas": "bloqueado_por_meta_sin_login",
+          "ig_user_id": "17841456435452383"
         },
         "facebook_reels": {
           "handle": "SpineRelief Pro",
-          "canal_url": "https://www.facebook.com/SpineReliefPro",
+          "canal_url": "https://www.facebook.com/1369649699575793",
           "estado": "activo",
           "seguidores": 0,
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
-          "fuente_metricas": "bloqueado_por_meta_sin_login"
+          "ultimo_sondeo": "2026-12-15T21:31:21.920347+00:00",
+          "fuente_metricas": "bloqueado_por_meta_sin_login",
+          "fb_page_id": "1369649699575793"
         }
       },
       "credenciales_aisladas": {
@@ -354,23 +372,23 @@
       },
       "metricas_resumen": {
         "videos_hoy": 1,
-        "vistas_hoy": 1,
+        "vistas_hoy": 12,
         "clics_tienda_hoy": 0,
-        "vistas_ultimos_7_dias": 1,
+        "vistas_ultimos_7_dias": 12,
         "tasa_conversion_bio_pct": 0.0,
         "dias_sin_publicar": 0,
         "account_health_score": 35.0,
         "health_status": "critico",
-        "vistas_totales": 5,
+        "vistas_totales": 12,
         "videos_totales": 1
       },
       "historial_metricas": [
         {
           "fecha": "2026-12-15",
           "fuente": "centinela_sonda",
-          "vistas": 1,
+          "vistas": 12,
           "videos_publicados": 1,
-          "vistas_totales_acum": 5,
+          "vistas_totales_acum": 12,
           "videos_totales_acum": 1
         }
       ],
@@ -410,9 +428,15 @@
       ],
       "status": "activo",
       "created_at": "2026-09-22T12:00:00Z",
-      "updated_at": "2026-12-15T20:51:38.546562+00:00",
-      "refreshed_at": "2026-12-15T20:51:38.546562+00:00",
-      "warmup_day": 5
+      "updated_at": "2026-12-15T21:31:21.920347+00:00",
+      "refreshed_at": "2026-12-15T21:31:21.920347+00:00",
+      "warmup_day": 5,
+      "meta_ids": {
+        "business_id": "1469452427906285",
+        "fb_page_id": "1369649699575793",
+        "ig_user_id": "17841456435452383",
+        "ig_handle": "@spinereliefpro.us"
+      }
     },
     {
       "id": "aeroforce-x3",
@@ -451,7 +475,7 @@
           "reproducciones_totales": 22,
           "videos_publicados": 1,
           "ultimo_post": "2026-12-15",
-          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
+          "ultimo_sondeo": "2026-12-15T21:31:21.920347+00:00",
           "fuente_metricas": "youtube_rss_publico"
         },
         "instagram_reels": {
@@ -462,19 +486,21 @@
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
-          "fuente_metricas": "bloqueado_por_meta_sin_login"
+          "ultimo_sondeo": "2026-12-15T21:31:21.920347+00:00",
+          "fuente_metricas": "bloqueado_por_meta_sin_login",
+          "ig_user_id": "17841447503956316"
         },
         "facebook_reels": {
           "handle": "AeroForce X3",
-          "canal_url": "https://www.facebook.com/AeroForceX3",
+          "canal_url": "https://www.facebook.com/1450285508166880",
           "estado": "activo",
           "seguidores": 0,
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
-          "fuente_metricas": "bloqueado_por_meta_sin_login"
+          "ultimo_sondeo": "2026-12-15T21:31:21.920347+00:00",
+          "fuente_metricas": "bloqueado_por_meta_sin_login",
+          "fb_page_id": "1450285508166880"
         }
       },
       "credenciales_aisladas": {
@@ -547,9 +573,15 @@
       ],
       "status": "activo",
       "created_at": "2026-09-23T12:00:00Z",
-      "updated_at": "2026-12-15T20:51:38.546562+00:00",
-      "refreshed_at": "2026-12-15T20:51:38.546562+00:00",
-      "warmup_day": 5
+      "updated_at": "2026-12-15T21:31:21.920347+00:00",
+      "refreshed_at": "2026-12-15T21:31:21.920347+00:00",
+      "warmup_day": 5,
+      "meta_ids": {
+        "business_id": "29035002036192994",
+        "fb_page_id": "1450285508166880",
+        "ig_user_id": "17841447503956316",
+        "ig_handle": "@aeroforcex3.us"
+      }
     },
     {
       "id": "babyhalo-pro",
@@ -585,10 +617,10 @@
           "canal_url": "https://www.youtube.com/channel/UCVfZXbrQkf0LQjyj0FLx1OA",
           "estado": "activo",
           "seguidores": 0,
-          "reproducciones_totales": 436,
+          "reproducciones_totales": 501,
           "videos_publicados": 1,
           "ultimo_post": "2026-12-15",
-          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
+          "ultimo_sondeo": "2026-12-15T21:31:21.920347+00:00",
           "fuente_metricas": "youtube_rss_publico"
         },
         "instagram_reels": {
@@ -599,19 +631,21 @@
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
-          "fuente_metricas": "bloqueado_por_meta_sin_login"
+          "ultimo_sondeo": "2026-12-15T21:31:21.920347+00:00",
+          "fuente_metricas": "bloqueado_por_meta_sin_login",
+          "ig_user_id": "17841450916880117"
         },
         "facebook_reels": {
           "handle": "BabyHalo Pro",
-          "canal_url": "https://www.facebook.com/BabyHaloPro",
+          "canal_url": "https://www.facebook.com/1396830446854710",
           "estado": "activo",
           "seguidores": 0,
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
-          "fuente_metricas": "bloqueado_por_meta_sin_login"
+          "ultimo_sondeo": "2026-12-15T21:31:21.920347+00:00",
+          "fuente_metricas": "bloqueado_por_meta_sin_login",
+          "fb_page_id": "1396830446854710"
         }
       },
       "credenciales_aisladas": {
@@ -628,23 +662,23 @@
       },
       "metricas_resumen": {
         "videos_hoy": 1,
-        "vistas_hoy": 436,
+        "vistas_hoy": 501,
         "clics_tienda_hoy": 0,
-        "vistas_ultimos_7_dias": 436,
+        "vistas_ultimos_7_dias": 501,
         "tasa_conversion_bio_pct": 0.0,
         "dias_sin_publicar": 0,
         "account_health_score": 61.0,
         "health_status": "alerta",
-        "vistas_totales": 436,
+        "vistas_totales": 501,
         "videos_totales": 1
       },
       "historial_metricas": [
         {
           "fecha": "2026-12-15",
           "fuente": "centinela_sonda",
-          "vistas": 436,
+          "vistas": 501,
           "videos_publicados": 1,
-          "vistas_totales_acum": 436,
+          "vistas_totales_acum": 501,
           "videos_totales_acum": 1
         }
       ],
@@ -684,9 +718,15 @@
       ],
       "status": "activo",
       "created_at": "2026-10-29T12:00:00Z",
-      "updated_at": "2026-12-15T20:51:38.546562+00:00",
-      "refreshed_at": "2026-12-15T20:51:38.546562+00:00",
-      "warmup_day": 5
+      "updated_at": "2026-12-15T21:31:21.920347+00:00",
+      "refreshed_at": "2026-12-15T21:31:21.920347+00:00",
+      "warmup_day": 5,
+      "meta_ids": {
+        "business_id": "1708819907581259",
+        "fb_page_id": "1396830446854710",
+        "ig_user_id": "17841450916880117",
+        "ig_handle": "@babyhalopro.us"
+      }
     },
     {
       "id": "luxeweave-pro",
@@ -725,7 +765,7 @@
           "reproducciones_totales": 4,
           "videos_publicados": 1,
           "ultimo_post": "2026-12-15",
-          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
+          "ultimo_sondeo": "2026-12-15T21:31:21.920347+00:00",
           "fuente_metricas": "youtube_rss_publico"
         },
         "instagram_reels": {
@@ -736,19 +776,21 @@
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
-          "fuente_metricas": "bloqueado_por_meta_sin_login"
+          "ultimo_sondeo": "2026-12-15T21:31:21.920347+00:00",
+          "fuente_metricas": "bloqueado_por_meta_sin_login",
+          "ig_user_id": "17841457232654481"
         },
         "facebook_reels": {
           "handle": "LuxeWeave Pro",
-          "canal_url": "https://www.facebook.com/LuxeWeavePro",
+          "canal_url": "https://www.facebook.com/1317542811453478",
           "estado": "activo",
           "seguidores": 0,
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
-          "fuente_metricas": "bloqueado_por_meta_sin_login"
+          "ultimo_sondeo": "2026-12-15T21:31:21.920347+00:00",
+          "fuente_metricas": "bloqueado_por_meta_sin_login",
+          "fb_page_id": "1317542811453478"
         }
       },
       "credenciales_aisladas": {
@@ -821,9 +863,15 @@
       ],
       "status": "activo",
       "created_at": "2026-10-29T12:00:00Z",
-      "updated_at": "2026-12-15T20:51:38.546562+00:00",
-      "refreshed_at": "2026-12-15T20:51:38.546562+00:00",
-      "warmup_day": 5
+      "updated_at": "2026-12-15T21:31:21.920347+00:00",
+      "refreshed_at": "2026-12-15T21:31:21.920347+00:00",
+      "warmup_day": 5,
+      "meta_ids": {
+        "business_id": "1132045479544332",
+        "fb_page_id": "1317542811453478",
+        "ig_user_id": "17841457232654481",
+        "ig_handle": "@luxeweavepro.us"
+      }
     },
     {
       "id": "solarfirefly-pro",
@@ -862,7 +910,7 @@
           "reproducciones_totales": 20,
           "videos_publicados": 1,
           "ultimo_post": "2026-12-15",
-          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
+          "ultimo_sondeo": "2026-12-15T21:31:21.920347+00:00",
           "fuente_metricas": "youtube_rss_publico"
         },
         "instagram_reels": {
@@ -873,19 +921,21 @@
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
-          "fuente_metricas": "bloqueado_por_meta_sin_login"
+          "ultimo_sondeo": "2026-12-15T21:31:21.920347+00:00",
+          "fuente_metricas": "bloqueado_por_meta_sin_login",
+          "ig_user_id": "17841452158030105"
         },
         "facebook_reels": {
           "handle": "SolarFirefly Pro",
-          "canal_url": "https://www.facebook.com/SolarFireflyPro",
+          "canal_url": "https://www.facebook.com/1505848785937181",
           "estado": "activo",
           "seguidores": 0,
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
-          "fuente_metricas": "bloqueado_por_meta_sin_login"
+          "ultimo_sondeo": "2026-12-15T21:31:21.920347+00:00",
+          "fuente_metricas": "bloqueado_por_meta_sin_login",
+          "fb_page_id": "1505848785937181"
         }
       },
       "credenciales_aisladas": {
@@ -958,9 +1008,15 @@
       ],
       "status": "activo",
       "created_at": "2026-10-29T12:00:00Z",
-      "updated_at": "2026-12-15T20:51:38.546562+00:00",
-      "refreshed_at": "2026-12-15T20:51:38.546562+00:00",
-      "warmup_day": 5
+      "updated_at": "2026-12-15T21:31:21.920347+00:00",
+      "refreshed_at": "2026-12-15T21:31:21.920347+00:00",
+      "warmup_day": 5,
+      "meta_ids": {
+        "business_id": "1780212226392777",
+        "fb_page_id": "1505848785937181",
+        "ig_user_id": "17841452158030105",
+        "ig_handle": "@solarfireflypro.us"
+      }
     },
     {
       "id": "magneglide-pro",
@@ -999,7 +1055,7 @@
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
+          "ultimo_sondeo": "2026-12-15T21:31:21.920347+00:00",
           "fuente_metricas": "youtube_rss_publico"
         },
         "instagram_reels": {
@@ -1010,19 +1066,21 @@
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
-          "fuente_metricas": "bloqueado_por_meta_sin_login"
+          "ultimo_sondeo": "2026-12-15T21:31:21.920347+00:00",
+          "fuente_metricas": "bloqueado_por_meta_sin_login",
+          "ig_user_id": "17841417602795955"
         },
         "facebook_reels": {
           "handle": "MagneGlide Pro",
-          "canal_url": "https://www.facebook.com/MagneGlidePro",
+          "canal_url": "https://www.facebook.com/1479923461867527",
           "estado": "activo",
           "seguidores": 0,
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
-          "fuente_metricas": "bloqueado_por_meta_sin_login"
+          "ultimo_sondeo": "2026-12-15T21:31:21.920347+00:00",
+          "fuente_metricas": "bloqueado_por_meta_sin_login",
+          "fb_page_id": "1479923461867527"
         }
       },
       "credenciales_aisladas": {
@@ -1095,9 +1153,15 @@
       ],
       "status": "activo",
       "created_at": "2026-10-29T12:00:00Z",
-      "updated_at": "2026-12-15T20:51:38.546562+00:00",
-      "refreshed_at": "2026-12-15T20:51:38.546562+00:00",
-      "warmup_day": 5
+      "updated_at": "2026-12-15T21:31:21.920347+00:00",
+      "refreshed_at": "2026-12-15T21:31:21.920347+00:00",
+      "warmup_day": 5,
+      "meta_ids": {
+        "business_id": "1106216415554196",
+        "fb_page_id": "1479923461867527",
+        "ig_user_id": "17841417602795955",
+        "ig_handle": "@magneglidepro.us"
+      }
     },
     {
       "id": "rapiddice-pro",
@@ -1136,7 +1200,7 @@
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
+          "ultimo_sondeo": "2026-12-15T21:31:21.920347+00:00",
           "fuente_metricas": "youtube_rss_publico"
         },
         "instagram_reels": {
@@ -1147,19 +1211,21 @@
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
-          "fuente_metricas": "bloqueado_por_meta_sin_login"
+          "ultimo_sondeo": "2026-12-15T21:31:21.920347+00:00",
+          "fuente_metricas": "bloqueado_por_meta_sin_login",
+          "ig_user_id": "17841456356479059"
         },
         "facebook_reels": {
           "handle": "RapidDice Pro",
-          "canal_url": "https://www.facebook.com/RapidDicePro",
+          "canal_url": "https://www.facebook.com/1340404629166559",
           "estado": "activo",
           "seguidores": 0,
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
-          "fuente_metricas": "bloqueado_por_meta_sin_login"
+          "ultimo_sondeo": "2026-12-15T21:31:21.920347+00:00",
+          "fuente_metricas": "bloqueado_por_meta_sin_login",
+          "fb_page_id": "1340404629166559"
         }
       },
       "credenciales_aisladas": {
@@ -1232,9 +1298,15 @@
       ],
       "status": "activo",
       "created_at": "2026-10-29T12:00:00Z",
-      "updated_at": "2026-12-15T20:51:38.546562+00:00",
-      "refreshed_at": "2026-12-15T20:51:38.546562+00:00",
-      "warmup_day": 5
+      "updated_at": "2026-12-15T21:31:21.920347+00:00",
+      "refreshed_at": "2026-12-15T21:31:21.920347+00:00",
+      "warmup_day": 5,
+      "meta_ids": {
+        "business_id": "2877258589327695",
+        "fb_page_id": "1340404629166559",
+        "ig_user_id": "17841456356479059",
+        "ig_handle": "@rapiddicepro.us"
+      }
     }
   ]
 }
