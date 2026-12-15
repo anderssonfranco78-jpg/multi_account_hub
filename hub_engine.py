@@ -1547,6 +1547,14 @@ class HubEngine:
             return json.loads(resp.read().decode("utf-8", errors="ignore"))
 
     @staticmethod
+    def _graph_error_text(exc: Exception) -> str:
+        msg = ""
+        with contextlib.suppress(Exception):
+            body = json.loads(exc.read().decode("utf-8", errors="ignore"))  # type: ignore[attr-defined]
+            msg = str(body.get("error", {}).get("message", ""))[:160]
+        return msg or type(exc).__name__
+
+    @staticmethod
     def _insight_values(payload: Dict[str, Any]) -> Dict[str, int]:
         out: Dict[str, int] = {}
         for item in (payload or {}).get("data", []) or []:
@@ -1610,26 +1618,37 @@ class HubEngine:
                 }, page_token)
                 reels = reels_resp.get("data", []) or []
                 views = reach = 0
+                avisos: List[str] = []
+
+                def _one_metric(video_id: str, names: Tuple[str, ...]) -> Optional[int]:
+                    # One metric per call: if Meta rejects one name, the others still work.
+                    fails: List[str] = []
+                    for name in names:
+                        try:
+                            vals = cls._insight_values(cls._graph_get(f"{video_id}/video_insights", {"metric": name}, page_token))
+                            if name in vals:
+                                return vals[name]
+                            fails.append(f"{name}: sin dato")
+                        except Exception as exc:  # keep the reason visible instead of a silent 0
+                            fails.append(f"{name}: {cls._graph_error_text(exc)}")
+                    avisos.extend(fails)  # only when every alternative failed
+                    return None
+
                 for r in reels:
-                    vals = {}
-                    with contextlib.suppress(Exception):
-                        vals = cls._insight_values(cls._graph_get(f"{r['id']}/video_insights", {
-                            "metric": "blue_reels_play_count,post_impressions_unique",
-                        }, page_token))
-                    views += vals.get("blue_reels_play_count", 0)
-                    reach += vals.get("post_impressions_unique", 0)
-                    detalle.append({"publicado": r.get("created_time", ""), "vistas": vals.get("blue_reels_play_count", 0)})
+                    plays = _one_metric(r["id"], ("blue_reels_play_count", "fb_reels_total_plays", "total_video_views"))
+                    r_reach = _one_metric(r["id"], ("post_impressions_unique", "total_video_impressions_unique"))
+                    views += plays or 0
+                    reach += r_reach or 0
+                    detalle.append({"publicado": r.get("created_time", ""), "vistas": plays or 0})
+                if avisos:
+                    out["meta_aviso"] = "; ".join(dict.fromkeys(avisos))[:300]
                 out["videos_publicados"] = len(reels)
                 out["reproducciones_totales"] = views
                 out["alcance_total"] = reach
             else:
                 return {}
         except Exception as exc:
-            msg = ""
-            with contextlib.suppress(Exception):
-                body = json.loads(exc.read().decode("utf-8", errors="ignore"))  # type: ignore[attr-defined]
-                msg = str(body.get("error", {}).get("message", ""))[:160]
-            return {"meta_error": msg or type(exc).__name__}
+            return {"meta_error": cls._graph_error_text(exc)}
         dates = sorted((d["publicado"] for d in detalle if d.get("publicado")), reverse=True)
         if dates:
             out["ultimo_post"] = dates[0][:10]
@@ -1815,6 +1834,10 @@ class HubEngine:
                                 ch_info["meta_error"] = live_res["meta_error"]
                             else:
                                 ch_info.pop("meta_error", None)
+                            if live_res.get("meta_aviso"):
+                                ch_info["meta_aviso"] = live_res["meta_aviso"]
+                            else:
+                                ch_info.pop("meta_aviso", None)
                             if isinstance(live_res.get("alcance_total"), int):
                                 ch_info["alcance_total"] = live_res["alcance_total"]
                             for k in ("seguidores", "reproducciones_totales", "videos_publicados"):
