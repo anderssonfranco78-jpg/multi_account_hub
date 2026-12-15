@@ -53,7 +53,7 @@ class TestMetaGraphProbe(unittest.TestCase):
         self.assertEqual(res["seguidores"], 40)
         self.assertEqual(res["videos_publicados"], 2)
         self.assertEqual(res["reproducciones_totales"], 600)
-        self.assertEqual(res["alcance_total"], 500)
+        self.assertNotIn("alcance_total", res)  # Meta has no valid reach metric for Reels
 
     def test_no_token_uses_public_fallback_without_calling_graph(self):
         with mock.patch.object(HubEngine, "_graph_get") as g, \

@@ -1636,15 +1636,14 @@ class HubEngine:
 
                 for r in reels:
                     plays = _one_metric(r["id"], ("blue_reels_play_count", "fb_reels_total_plays", "total_video_views"))
-                    r_reach = _one_metric(r["id"], ("post_impressions_unique", "total_video_impressions_unique"))
+                    # Reels reach: Meta rejects post_impressions_unique / total_video_impressions_unique
+                    # for Reels (#100, verified 2026-12-15), so FB only reports plays.
                     views += plays or 0
-                    reach += r_reach or 0
                     detalle.append({"publicado": r.get("created_time", ""), "vistas": plays or 0})
                 if avisos:
                     out["meta_aviso"] = "; ".join(dict.fromkeys(avisos))[:300]
                 out["videos_publicados"] = len(reels)
                 out["reproducciones_totales"] = views
-                out["alcance_total"] = reach
             else:
                 return {}
         except Exception as exc:
