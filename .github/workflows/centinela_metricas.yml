@@ -52,6 +52,7 @@ jobs:
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
         run: |
           python hub_engine.py refresh --all --probe-live
+          python scripts/bandeja_comentarios.py
 
       - name: 5. Blindaje Constitucional de Inmutabilidad (§ 7)
         run: |
@@ -88,12 +89,12 @@ jobs:
         run: |
           git config user.name "Centinela Bot [GitHub Actions]"
           git config user.email "actions@github.com"
-          git add data/negocios.json
+          git add data/negocios.json data/comentarios_pendientes.json
           if git diff --staged --quiet; then
             echo "No metric changes detected in data/negocios.json. Working tree clean."
           else
             git commit -m "chore(centinela): sincro metricas vivas [skip ci]"
-            git pull --rebase --autostash -X theirs origin master || (git rebase --abort || true; git fetch origin master && git reset --soft origin/master && git checkout origin/master -- index.html hub_engine.py && git add data/negocios.json && git commit -m "chore(centinela): sincro metricas vivas [skip ci]")
+            git pull --rebase --autostash -X theirs origin master || (git rebase --abort || true; git fetch origin master && git reset --soft origin/master && git checkout origin/master -- index.html hub_engine.py && git add data/negocios.json data/comentarios_pendientes.json && git commit -m "chore(centinela): sincro metricas vivas [skip ci]")
             git push origin master
           fi
 

@@ -1,0 +1,13 @@
+{
+  "updated_at": "2026-12-15T23:22:34.274942+00:00",
+  "has_meta_token": false,
+  "resumen": {
+    "total": 0,
+    "preguntas_reales": 0,
+    "quejas_hate": 0,
+    "bot_link": 0
+  },
+  "preguntas_reales": [],
+  "quejas_hate": [],
+  "bot_link": []
+}
