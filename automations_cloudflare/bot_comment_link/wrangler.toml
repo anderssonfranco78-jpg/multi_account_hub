@@ -1,0 +1,12 @@
+# Cloudflare Workers (plan gratis): 100,000 peticiones/día, KV 1,000 escrituras/día (~330 DMs/día en total).
+name = "ralf-co-bot"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+
+[[kv_namespaces]]
+binding = "BOT_KV"
+# Pega aquí el id que imprime: npx wrangler kv namespace create BOT_KV
+id = "PEGAR_ID_DE_KV"
+
+[observability]
+enabled = true

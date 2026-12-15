@@ -96,3 +96,10 @@ jobs:
             git pull --rebase --autostash -X theirs origin master || (git rebase --abort || true; git fetch origin master && git reset --soft origin/master && git checkout origin/master -- index.html hub_engine.py && git add data/negocios.json && git commit -m "chore(centinela): sincro metricas vivas [skip ci]")
             git push origin master
           fi
+
+      - name: 9. Publicar métricas reales (limpias) en el panel público del Hunter
+        if: success()
+        env:
+          HUNTER_REPO_TOKEN: ${{ secrets.HUNTER_REPO_TOKEN }}
+        run: |
+          python scripts/publicar_snapshot_hunter.py

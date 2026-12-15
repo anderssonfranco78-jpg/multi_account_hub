@@ -1,0 +1,10 @@
+{
+  "name": "ralf-co-bot",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/bot.test.js",
+    "deploy": "npx wrangler deploy",
+    "logs": "npx wrangler tail"
+  }
+}

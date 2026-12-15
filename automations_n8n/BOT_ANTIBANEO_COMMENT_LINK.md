@@ -4,6 +4,7 @@ Estrategia para videos cortos de 10 s: el video pide comentar **LINK**, el bot m
 
 - Flujo n8n nuevo: `automations_n8n/flujo_bot_dm_ralf_and_co_v2_antibaneo.json` (se importa **apagado**).
 - El flujo anterior `flujo_bot_dm_ralf_and_co.json` queda intacto como respaldo.
+- **Versión 24/7 gratis con la PC apagada (recomendada):** `automations_cloudflare/bot_comment_link/` (Cloudflare Worker, mismas reglas). Pasos en su `README_DESPLIEGUE.md`.
 
 ## 1. Cómo funciona (paso a paso)
 
