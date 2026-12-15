@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "updated_at": "2026-12-15T13:46:38.101226+00:00",
+  "updated_at": "2026-12-15T20:51:39.987868+00:00",
   "total_businesses": 9,
   "businesses": [
     {
@@ -37,10 +37,11 @@
           "canal_url": "https://www.youtube.com/channel/UCpJo7z99cTA1DFC36nK0Zng",
           "estado": "activo",
           "seguidores": 0,
-          "reproducciones_totales": 0,
-          "videos_publicados": 0,
-          "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-15T13:46:36.433150+00:00"
+          "reproducciones_totales": 3,
+          "videos_publicados": 1,
+          "ultimo_post": "2026-12-15",
+          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
+          "fuente_metricas": "youtube_rss_publico"
         },
         "instagram_reels": {
           "handle": "@steamfurpro",
@@ -50,7 +51,8 @@
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-15T13:46:36.433150+00:00"
+          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
+          "fuente_metricas": "bloqueado_por_meta_sin_login"
         },
         "facebook_reels": {
           "handle": "SteamFur Pro",
@@ -60,7 +62,8 @@
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-15T13:46:36.433150+00:00"
+          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
+          "fuente_metricas": "bloqueado_por_meta_sin_login"
         }
       },
       "credenciales_aisladas": {
@@ -76,16 +79,27 @@
         }
       },
       "metricas_resumen": {
-        "videos_hoy": 0,
-        "vistas_hoy": 0,
+        "videos_hoy": 1,
+        "vistas_hoy": 3,
         "clics_tienda_hoy": 0,
-        "vistas_ultimos_7_dias": 0,
+        "vistas_ultimos_7_dias": 3,
         "tasa_conversion_bio_pct": 0.0,
         "dias_sin_publicar": 0,
-        "account_health_score": 95.0,
-        "health_status": "optimo"
+        "account_health_score": 35.0,
+        "health_status": "critico",
+        "vistas_totales": 3,
+        "videos_totales": 1
       },
-      "historial_metricas": [],
+      "historial_metricas": [
+        {
+          "fecha": "2026-12-15",
+          "fuente": "centinela_sonda",
+          "vistas": 3,
+          "videos_publicados": 1,
+          "vistas_totales_acum": 3,
+          "videos_totales_acum": 1
+        }
+      ],
       "ganchos_conversion": {
         "gancho_1_curiosidad": {
           "nombre": "Curiosidad Disruptiva (El Secreto de Peluquería)",
@@ -122,8 +136,8 @@
       ],
       "status": "activo",
       "created_at": "2026-09-20T12:00:00Z",
-      "updated_at": "2026-12-15T13:46:36.433150+00:00",
-      "refreshed_at": "2026-12-15T13:46:36.433150+00:00",
+      "updated_at": "2026-12-15T20:51:38.546562+00:00",
+      "refreshed_at": "2026-12-15T20:51:38.546562+00:00",
       "warmup_day": 5
     },
     {
@@ -160,10 +174,11 @@
           "canal_url": "https://www.youtube.com/channel/UCZFEEyOLQf2s9k-TAvz60jA",
           "estado": "activo",
           "seguidores": 0,
-          "reproducciones_totales": 0,
-          "videos_publicados": 0,
-          "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-15T13:46:36.433150+00:00"
+          "reproducciones_totales": 7,
+          "videos_publicados": 1,
+          "ultimo_post": "2026-12-15",
+          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
+          "fuente_metricas": "youtube_rss_publico"
         },
         "instagram_reels": {
           "handle": "@ultrasmilepro.us",
@@ -173,7 +188,8 @@
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-15T13:46:36.433150+00:00"
+          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
+          "fuente_metricas": "bloqueado_por_meta_sin_login"
         },
         "facebook_reels": {
           "handle": "UltraSmile Pro",
@@ -183,7 +199,8 @@
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-15T13:46:36.433150+00:00"
+          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
+          "fuente_metricas": "bloqueado_por_meta_sin_login"
         }
       },
       "credenciales_aisladas": {
@@ -199,16 +216,27 @@
         }
       },
       "metricas_resumen": {
-        "videos_hoy": 0,
-        "vistas_hoy": 0,
+        "videos_hoy": 1,
+        "vistas_hoy": 7,
         "clics_tienda_hoy": 0,
-        "vistas_ultimos_7_dias": 0,
+        "vistas_ultimos_7_dias": 7,
         "tasa_conversion_bio_pct": 0.0,
         "dias_sin_publicar": 0,
-        "account_health_score": 95.0,
-        "health_status": "optimo"
+        "account_health_score": 35.0,
+        "health_status": "critico",
+        "vistas_totales": 7,
+        "videos_totales": 1
       },
-      "historial_metricas": [],
+      "historial_metricas": [
+        {
+          "fecha": "2026-12-15",
+          "fuente": "centinela_sonda",
+          "vistas": 7,
+          "videos_publicados": 1,
+          "vistas_totales_acum": 7,
+          "videos_totales_acum": 1
+        }
+      ],
       "ganchos_conversion": {
         "gancho_1_curiosidad": {
           "nombre": "Curiosidad Disruptiva (La Prueba de la Encía)",
@@ -245,8 +273,8 @@
       ],
       "status": "activo",
       "created_at": "2026-09-21T12:00:00Z",
-      "updated_at": "2026-12-15T13:46:36.433150+00:00",
-      "refreshed_at": "2026-12-15T13:46:36.433150+00:00",
+      "updated_at": "2026-12-15T20:51:38.546562+00:00",
+      "refreshed_at": "2026-12-15T20:51:38.546562+00:00",
       "warmup_day": 5
     },
     {
@@ -283,10 +311,11 @@
           "canal_url": "https://www.youtube.com/channel/UCe9UbsuzMXT6hzonYsTd7HA",
           "estado": "activo",
           "seguidores": 0,
-          "reproducciones_totales": 0,
-          "videos_publicados": 0,
-          "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-15T13:46:36.433150+00:00"
+          "reproducciones_totales": 5,
+          "videos_publicados": 1,
+          "ultimo_post": "2026-12-15",
+          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
+          "fuente_metricas": "youtube_rss_publico"
         },
         "instagram_reels": {
           "handle": "@spinereliefpro.us",
@@ -296,7 +325,8 @@
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-15T13:46:36.433150+00:00"
+          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
+          "fuente_metricas": "bloqueado_por_meta_sin_login"
         },
         "facebook_reels": {
           "handle": "SpineRelief Pro",
@@ -306,7 +336,8 @@
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-15T13:46:36.433150+00:00"
+          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
+          "fuente_metricas": "bloqueado_por_meta_sin_login"
         }
       },
       "credenciales_aisladas": {
@@ -322,16 +353,27 @@
         }
       },
       "metricas_resumen": {
-        "videos_hoy": 0,
-        "vistas_hoy": 0,
+        "videos_hoy": 1,
+        "vistas_hoy": 1,
         "clics_tienda_hoy": 0,
-        "vistas_ultimos_7_dias": 0,
+        "vistas_ultimos_7_dias": 1,
         "tasa_conversion_bio_pct": 0.0,
         "dias_sin_publicar": 0,
-        "account_health_score": 95.0,
-        "health_status": "optimo"
+        "account_health_score": 35.0,
+        "health_status": "critico",
+        "vistas_totales": 5,
+        "videos_totales": 1
       },
-      "historial_metricas": [],
+      "historial_metricas": [
+        {
+          "fecha": "2026-12-15",
+          "fuente": "centinela_sonda",
+          "vistas": 1,
+          "videos_publicados": 1,
+          "vistas_totales_acum": 5,
+          "videos_totales_acum": 1
+        }
+      ],
       "ganchos_conversion": {
         "gancho_1_curiosidad": {
           "nombre": "Curiosidad Disruptiva (El Espacio L4-L5)",
@@ -368,8 +410,8 @@
       ],
       "status": "activo",
       "created_at": "2026-09-22T12:00:00Z",
-      "updated_at": "2026-12-15T13:46:36.433150+00:00",
-      "refreshed_at": "2026-12-15T13:46:36.433150+00:00",
+      "updated_at": "2026-12-15T20:51:38.546562+00:00",
+      "refreshed_at": "2026-12-15T20:51:38.546562+00:00",
       "warmup_day": 5
     },
     {
@@ -403,13 +445,14 @@
       "cluster_canales": {
         "youtube_shorts": {
           "handle": "@AeroForceX3",
-          "canal_url": "https://www.youtube.com/channel/UC0vXatb5eT3gH4kZ2nF8w9Q",
+          "canal_url": "https://www.youtube.com/channel/UCs7T_-pfKu6TNnX1meA_ngQ",
           "estado": "activo",
           "seguidores": 0,
-          "reproducciones_totales": 0,
-          "videos_publicados": 0,
-          "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-15T13:46:36.433150+00:00"
+          "reproducciones_totales": 22,
+          "videos_publicados": 1,
+          "ultimo_post": "2026-12-15",
+          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
+          "fuente_metricas": "youtube_rss_publico"
         },
         "instagram_reels": {
           "handle": "@aeroforcex3.us",
@@ -419,7 +462,8 @@
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-15T13:46:36.433150+00:00"
+          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
+          "fuente_metricas": "bloqueado_por_meta_sin_login"
         },
         "facebook_reels": {
           "handle": "AeroForce X3",
@@ -429,7 +473,8 @@
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-15T13:46:36.433150+00:00"
+          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
+          "fuente_metricas": "bloqueado_por_meta_sin_login"
         }
       },
       "credenciales_aisladas": {
@@ -445,16 +490,27 @@
         }
       },
       "metricas_resumen": {
-        "videos_hoy": 0,
-        "vistas_hoy": 0,
+        "videos_hoy": 1,
+        "vistas_hoy": 22,
         "clics_tienda_hoy": 0,
-        "vistas_ultimos_7_dias": 0,
+        "vistas_ultimos_7_dias": 22,
         "tasa_conversion_bio_pct": 0.0,
         "dias_sin_publicar": 0,
-        "account_health_score": 95.0,
-        "health_status": "optimo"
+        "account_health_score": 35.0,
+        "health_status": "critico",
+        "vistas_totales": 22,
+        "videos_totales": 1
       },
-      "historial_metricas": [],
+      "historial_metricas": [
+        {
+          "fecha": "2026-12-15",
+          "fuente": "centinela_sonda",
+          "vistas": 22,
+          "videos_publicados": 1,
+          "vistas_totales_acum": 22,
+          "videos_totales_acum": 1
+        }
+      ],
       "ganchos_conversion": {
         "gancho_1_curiosidad": {
           "nombre": "Curiosidad Disruptiva (La Balanza de Cocina)",
@@ -491,8 +547,8 @@
       ],
       "status": "activo",
       "created_at": "2026-09-23T12:00:00Z",
-      "updated_at": "2026-12-15T13:46:36.433150+00:00",
-      "refreshed_at": "2026-12-15T13:46:36.433150+00:00",
+      "updated_at": "2026-12-15T20:51:38.546562+00:00",
+      "refreshed_at": "2026-12-15T20:51:38.546562+00:00",
       "warmup_day": 5
     },
     {
@@ -526,13 +582,14 @@
       "cluster_canales": {
         "youtube_shorts": {
           "handle": "@BabyHaloPro",
-          "canal_url": "https://www.youtube.com/@BabyHaloPro",
+          "canal_url": "https://www.youtube.com/channel/UCVfZXbrQkf0LQjyj0FLx1OA",
           "estado": "activo",
           "seguidores": 0,
-          "reproducciones_totales": 0,
-          "videos_publicados": 0,
-          "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-15T13:46:36.433150+00:00"
+          "reproducciones_totales": 436,
+          "videos_publicados": 1,
+          "ultimo_post": "2026-12-15",
+          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
+          "fuente_metricas": "youtube_rss_publico"
         },
         "instagram_reels": {
           "handle": "@babyhalopro.us",
@@ -542,7 +599,8 @@
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-15T13:46:36.433150+00:00"
+          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
+          "fuente_metricas": "bloqueado_por_meta_sin_login"
         },
         "facebook_reels": {
           "handle": "BabyHalo Pro",
@@ -552,7 +610,8 @@
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-15T13:46:36.433150+00:00"
+          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
+          "fuente_metricas": "bloqueado_por_meta_sin_login"
         }
       },
       "credenciales_aisladas": {
@@ -568,16 +627,27 @@
         }
       },
       "metricas_resumen": {
-        "videos_hoy": 0,
-        "vistas_hoy": 0,
+        "videos_hoy": 1,
+        "vistas_hoy": 436,
         "clics_tienda_hoy": 0,
-        "vistas_ultimos_7_dias": 0,
+        "vistas_ultimos_7_dias": 436,
         "tasa_conversion_bio_pct": 0.0,
         "dias_sin_publicar": 0,
-        "account_health_score": 95.0,
-        "health_status": "optimo"
+        "account_health_score": 61.0,
+        "health_status": "alerta",
+        "vistas_totales": 436,
+        "videos_totales": 1
       },
-      "historial_metricas": [],
+      "historial_metricas": [
+        {
+          "fecha": "2026-12-15",
+          "fuente": "centinela_sonda",
+          "vistas": 436,
+          "videos_publicados": 1,
+          "vistas_totales_acum": 436,
+          "videos_totales_acum": 1
+        }
+      ],
       "ganchos_conversion": {
         "gancho_1_curiosidad": {
           "nombre": "Curiosidad Disruptiva (La Prueba de la Yema del Dedo)",
@@ -614,8 +684,8 @@
       ],
       "status": "activo",
       "created_at": "2026-10-29T12:00:00Z",
-      "updated_at": "2026-12-15T13:46:36.433150+00:00",
-      "refreshed_at": "2026-12-15T13:46:36.433150+00:00",
+      "updated_at": "2026-12-15T20:51:38.546562+00:00",
+      "refreshed_at": "2026-12-15T20:51:38.546562+00:00",
       "warmup_day": 5
     },
     {
@@ -652,10 +722,11 @@
           "canal_url": "https://www.youtube.com/channel/UCRRdRYmzxGYX8brSojes9wg",
           "estado": "activo",
           "seguidores": 0,
-          "reproducciones_totales": 0,
-          "videos_publicados": 0,
-          "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-15T13:46:36.433150+00:00"
+          "reproducciones_totales": 4,
+          "videos_publicados": 1,
+          "ultimo_post": "2026-12-15",
+          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
+          "fuente_metricas": "youtube_rss_publico"
         },
         "instagram_reels": {
           "handle": "@luxeweavepro.us",
@@ -665,7 +736,8 @@
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-15T13:46:36.433150+00:00"
+          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
+          "fuente_metricas": "bloqueado_por_meta_sin_login"
         },
         "facebook_reels": {
           "handle": "LuxeWeave Pro",
@@ -675,7 +747,8 @@
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-15T13:46:36.433150+00:00"
+          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
+          "fuente_metricas": "bloqueado_por_meta_sin_login"
         }
       },
       "credenciales_aisladas": {
@@ -691,16 +764,27 @@
         }
       },
       "metricas_resumen": {
-        "videos_hoy": 0,
-        "vistas_hoy": 0,
+        "videos_hoy": 1,
+        "vistas_hoy": 4,
         "clics_tienda_hoy": 0,
-        "vistas_ultimos_7_dias": 0,
+        "vistas_ultimos_7_dias": 4,
         "tasa_conversion_bio_pct": 0.0,
         "dias_sin_publicar": 0,
-        "account_health_score": 95.0,
-        "health_status": "optimo"
+        "account_health_score": 35.0,
+        "health_status": "critico",
+        "vistas_totales": 4,
+        "videos_totales": 1
       },
-      "historial_metricas": [],
+      "historial_metricas": [
+        {
+          "fecha": "2026-12-15",
+          "fuente": "centinela_sonda",
+          "vistas": 4,
+          "videos_publicados": 1,
+          "vistas_totales_acum": 4,
+          "videos_totales_acum": 1
+        }
+      ],
       "ganchos_conversion": {
         "gancho_1_curiosidad": {
           "nombre": "Curiosidad Disruptiva (El Suéter de $150 Rescatado)",
@@ -737,8 +821,8 @@
       ],
       "status": "activo",
       "created_at": "2026-10-29T12:00:00Z",
-      "updated_at": "2026-12-15T13:46:36.433150+00:00",
-      "refreshed_at": "2026-12-15T13:46:36.433150+00:00",
+      "updated_at": "2026-12-15T20:51:38.546562+00:00",
+      "refreshed_at": "2026-12-15T20:51:38.546562+00:00",
       "warmup_day": 5
     },
     {
@@ -775,10 +859,11 @@
           "canal_url": "https://www.youtube.com/channel/UC-kN-Qu83CZytUFgZLrrAXg",
           "estado": "activo",
           "seguidores": 0,
-          "reproducciones_totales": 0,
-          "videos_publicados": 0,
-          "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-15T13:46:36.433150+00:00"
+          "reproducciones_totales": 20,
+          "videos_publicados": 1,
+          "ultimo_post": "2026-12-15",
+          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
+          "fuente_metricas": "youtube_rss_publico"
         },
         "instagram_reels": {
           "handle": "@solarfireflypro.us",
@@ -788,7 +873,8 @@
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-15T13:46:36.433150+00:00"
+          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
+          "fuente_metricas": "bloqueado_por_meta_sin_login"
         },
         "facebook_reels": {
           "handle": "SolarFirefly Pro",
@@ -798,7 +884,8 @@
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-15T13:46:36.433150+00:00"
+          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
+          "fuente_metricas": "bloqueado_por_meta_sin_login"
         }
       },
       "credenciales_aisladas": {
@@ -814,16 +901,27 @@
         }
       },
       "metricas_resumen": {
-        "videos_hoy": 0,
-        "vistas_hoy": 0,
+        "videos_hoy": 1,
+        "vistas_hoy": 20,
         "clics_tienda_hoy": 0,
-        "vistas_ultimos_7_dias": 0,
+        "vistas_ultimos_7_dias": 20,
         "tasa_conversion_bio_pct": 0.0,
         "dias_sin_publicar": 0,
-        "account_health_score": 95.0,
-        "health_status": "optimo"
+        "account_health_score": 35.0,
+        "health_status": "critico",
+        "vistas_totales": 20,
+        "videos_totales": 1
       },
-      "historial_metricas": [],
+      "historial_metricas": [
+        {
+          "fecha": "2026-12-15",
+          "fuente": "centinela_sonda",
+          "vistas": 20,
+          "videos_publicados": 1,
+          "vistas_totales_acum": 20,
+          "videos_totales_acum": 1
+        }
+      ],
       "ganchos_conversion": {
         "gancho_1_curiosidad": {
           "nombre": "Curiosidad Disruptiva (Luciérnagas Reales en el Jardín)",
@@ -860,8 +958,8 @@
       ],
       "status": "activo",
       "created_at": "2026-10-29T12:00:00Z",
-      "updated_at": "2026-12-15T13:46:36.433150+00:00",
-      "refreshed_at": "2026-12-15T13:46:36.433150+00:00",
+      "updated_at": "2026-12-15T20:51:38.546562+00:00",
+      "refreshed_at": "2026-12-15T20:51:38.546562+00:00",
       "warmup_day": 5
     },
     {
@@ -901,7 +999,8 @@
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-15T13:46:36.433150+00:00"
+          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
+          "fuente_metricas": "youtube_rss_publico"
         },
         "instagram_reels": {
           "handle": "@magneglidepro.us",
@@ -911,7 +1010,8 @@
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-15T13:46:36.433150+00:00"
+          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
+          "fuente_metricas": "bloqueado_por_meta_sin_login"
         },
         "facebook_reels": {
           "handle": "MagneGlide Pro",
@@ -921,7 +1021,8 @@
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-15T13:46:36.433150+00:00"
+          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
+          "fuente_metricas": "bloqueado_por_meta_sin_login"
         }
       },
       "credenciales_aisladas": {
@@ -943,10 +1044,21 @@
         "vistas_ultimos_7_dias": 0,
         "tasa_conversion_bio_pct": 0.0,
         "dias_sin_publicar": 0,
-        "account_health_score": 95.0,
-        "health_status": "optimo"
+        "account_health_score": 37.5,
+        "health_status": "critico",
+        "vistas_totales": 0,
+        "videos_totales": 0
       },
-      "historial_metricas": [],
+      "historial_metricas": [
+        {
+          "fecha": "2026-12-15",
+          "fuente": "centinela_sonda",
+          "vistas": 0,
+          "videos_publicados": 0,
+          "vistas_totales_acum": 0,
+          "videos_totales_acum": 0
+        }
+      ],
       "ganchos_conversion": {
         "gancho_1_curiosidad": {
           "nombre": "Curiosidad Disruptiva (Limpiar por Fuera desde Adentro)",
@@ -983,8 +1095,8 @@
       ],
       "status": "activo",
       "created_at": "2026-10-29T12:00:00Z",
-      "updated_at": "2026-12-15T13:46:36.433150+00:00",
-      "refreshed_at": "2026-12-15T13:46:36.433150+00:00",
+      "updated_at": "2026-12-15T20:51:38.546562+00:00",
+      "refreshed_at": "2026-12-15T20:51:38.546562+00:00",
       "warmup_day": 5
     },
     {
@@ -1024,7 +1136,8 @@
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-15T13:46:36.433150+00:00"
+          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
+          "fuente_metricas": "youtube_rss_publico"
         },
         "instagram_reels": {
           "handle": "@rapiddicepro.us",
@@ -1034,7 +1147,8 @@
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-15T13:46:36.433150+00:00"
+          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
+          "fuente_metricas": "bloqueado_por_meta_sin_login"
         },
         "facebook_reels": {
           "handle": "RapidDice Pro",
@@ -1044,7 +1158,8 @@
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-15T13:46:36.433150+00:00"
+          "ultimo_sondeo": "2026-12-15T20:51:38.546562+00:00",
+          "fuente_metricas": "bloqueado_por_meta_sin_login"
         }
       },
       "credenciales_aisladas": {
@@ -1066,10 +1181,21 @@
         "vistas_ultimos_7_dias": 0,
         "tasa_conversion_bio_pct": 0.0,
         "dias_sin_publicar": 0,
-        "account_health_score": 95.0,
-        "health_status": "optimo"
+        "account_health_score": 37.5,
+        "health_status": "critico",
+        "vistas_totales": 0,
+        "videos_totales": 0
       },
-      "historial_metricas": [],
+      "historial_metricas": [
+        {
+          "fecha": "2026-12-15",
+          "fuente": "centinela_sonda",
+          "vistas": 0,
+          "videos_publicados": 0,
+          "vistas_totales_acum": 0,
+          "videos_totales_acum": 0
+        }
+      ],
       "ganchos_conversion": {
         "gancho_1_curiosidad": {
           "nombre": "Curiosidad Disruptiva (Cebolla Entera en 1 Segundo sin Lágrimas)",
@@ -1106,8 +1232,8 @@
       ],
       "status": "activo",
       "created_at": "2026-10-29T12:00:00Z",
-      "updated_at": "2026-12-15T13:46:36.433150+00:00",
-      "refreshed_at": "2026-12-15T13:46:36.433150+00:00",
+      "updated_at": "2026-12-15T20:51:38.546562+00:00",
+      "refreshed_at": "2026-12-15T20:51:38.546562+00:00",
       "warmup_day": 5
     }
   ]

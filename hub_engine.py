@@ -1413,7 +1413,7 @@ class HubEngine:
     # Helper: _probe_public_channel & refresh_metrics
     # -------------------------------------------------------------
     @staticmethod
-    def _probe_public_channel(platform: str, ch_info: Dict[str, Any], timeout: float = 3.5) -> Dict[str, Any]:
+    def _probe_public_channel(platform: str, ch_info: Dict[str, Any], timeout: float = 10.0) -> Dict[str, Any]:
         """
         Resiliently probes a public channel URL (YouTube RSS/HTML, Instagram/Facebook meta tags)
         with a short timeout and non-blocking fallback.
@@ -1442,7 +1442,7 @@ class HubEngine:
                 else:
                     req = urllib.request.Request(url, headers=headers)
                     with urllib.request.urlopen(req, timeout=timeout) as resp:
-                        html = resp.read(250_000).decode("utf-8", errors="ignore")
+                        html = resp.read(2_000_000).decode("utf-8", errors="ignore")
                     cm = re.search(r'"externalId"\s*:\s*"(UC[a-zA-Z0-9_-]{16,30})"', html)
                     if cm:
                         channel_id = cm.group(1)
@@ -1457,18 +1457,44 @@ class HubEngine:
                         entries = root.findall("atom:entry", ns)
                         views = 0
                         latest = None
+                        detalle: List[Dict[str, Any]] = []
                         for entry in entries:
                             pub_el = entry.find("atom:published", ns)
-                            if pub_el is not None and pub_el.text and latest is None:
-                                latest = pub_el.text.strip()[:10]
+                            pub_txt = pub_el.text.strip() if (pub_el is not None and pub_el.text) else None
+                            if pub_txt and latest is None:
+                                latest = pub_txt[:10]
+                            v_views = 0
                             st_el = entry.find(".//media:statistics", ns)
                             if st_el is not None and st_el.attrib.get("views"):
                                 with contextlib.suppress(ValueError):
-                                    views += int(st_el.attrib["views"])
+                                    v_views = int(st_el.attrib["views"])
+                            views += v_views
+                            if pub_txt:
+                                detalle.append({"publicado": pub_txt, "vistas": v_views})
                         out["videos_publicados"] = len(entries)
                         out["reproducciones_totales"] = views
+                        out["_videos_detalle"] = detalle
+                        out["fuente_metricas"] = "youtube_rss_publico"
                         if latest:
                             out["ultimo_post"] = latest
+                    # Optional official YouTube Data API v3 (free key in env YT_API_KEY):
+                    # exact channel totals (subs, views, videos) beyond the RSS 15-video window.
+                    api_key = os.environ.get("YT_API_KEY", "").strip()
+                    if api_key:
+                        with contextlib.suppress(Exception):
+                            api_url = (
+                                "https://www.googleapis.com/youtube/v3/channels"
+                                f"?part=statistics&id={channel_id}&key={api_key}"
+                            )
+                            with urllib.request.urlopen(api_url, timeout=timeout) as resp_api:
+                                api_data = json.loads(resp_api.read().decode("utf-8", errors="ignore"))
+                            stats = (api_data.get("items") or [{}])[0].get("statistics", {})
+                            if stats:
+                                if not stats.get("hiddenSubscriberCount"):
+                                    out["seguidores"] = int(stats.get("subscriberCount", 0))
+                                out["reproducciones_totales"] = max(views, int(stats.get("viewCount", 0)))
+                                out["videos_publicados"] = max(len(out.get("_videos_detalle", [])), int(stats.get("videoCount", 0)))
+                                out["fuente_metricas"] = "youtube_data_api_v3"
             elif platform in ("instagram_reels", "facebook_reels"):
                 req = urllib.request.Request(url, headers=headers)
                 with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -1484,9 +1510,92 @@ class HubEngine:
                     if f_m:
                         with contextlib.suppress(ValueError):
                             out["seguidores"] = int(f_m.group(1).replace(",", ""))
+                            out["fuente_metricas"] = "meta_og_publico"
         except Exception:
             pass
+        if platform in ("instagram_reels", "facebook_reels") and "fuente_metricas" not in out:
+            # Meta hides public counters behind login for anonymous visitors: never invent numbers.
+            out["fuente_metricas"] = "bloqueado_por_meta_sin_login"
         return out
+
+    @staticmethod
+    def _today_sv() -> str:
+        """Current calendar date in El Salvador (UTC-6, no DST)."""
+        from datetime import timedelta
+        return (datetime.now(timezone.utc) - timedelta(hours=6)).strftime("%Y-%m-%d")
+
+    @staticmethod
+    def _to_sv_date(iso_str: str) -> Optional[str]:
+        from datetime import timedelta
+        dt = parse_iso_datetime(iso_str)
+        if dt is None:
+            return None
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return (dt.astimezone(timezone.utc) - timedelta(hours=6)).strftime("%Y-%m-%d")
+
+    def _apply_live_summary(self, target: Dict[str, Any], detalle_videos: List[Dict[str, Any]]) -> None:
+        """
+        Turns probed public channel totals into the real daily summary:
+        vistas_hoy / videos_hoy (delta vs. yesterday's snapshot), 7-day views and
+        days without posting. Upserts ONE snapshot per El Salvador date in historial_metricas.
+        """
+        from datetime import date as _date
+        today = self._today_sv()
+        channels = target.get("cluster_canales", {}) or {}
+        triad = [channels.get(k) for k in ("youtube_shorts", "instagram_reels", "facebook_reels")]
+        triad = [c for c in triad if isinstance(c, dict)]
+        total_views = sum(int(c.get("reproducciones_totales") or 0) for c in triad)
+        total_videos = sum(int(c.get("videos_publicados") or 0) for c in triad)
+
+        history = target.setdefault("historial_metricas", [])
+        baseline = None
+        for e in reversed(history):
+            if isinstance(e, dict) and e.get("fecha", "") < today and "vistas_totales_acum" in e:
+                baseline = e
+                break
+
+        today_videos = [v for v in detalle_videos if self._to_sv_date(v.get("publicado", "")) == today]
+        if baseline is not None:
+            vistas_hoy = max(0, total_views - int(baseline.get("vistas_totales_acum") or 0))
+            videos_hoy = max(len(today_videos), total_videos - int(baseline.get("videos_totales_acum") or 0))
+        else:
+            vistas_hoy = sum(int(v.get("vistas") or 0) for v in today_videos)
+            videos_hoy = len(today_videos)
+
+        entry = None
+        for e in history:
+            if isinstance(e, dict) and e.get("fecha") == today and e.get("fuente") == "centinela_sonda":
+                entry = e
+                break
+        if entry is None:
+            entry = {"fecha": today, "fuente": "centinela_sonda"}
+            history.append(entry)
+        entry.update({
+            "vistas": vistas_hoy,
+            "videos_publicados": videos_hoy,
+            "vistas_totales_acum": total_views,
+            "videos_totales_acum": total_videos,
+        })
+        # Keep the file light: last 60 daily snapshots.
+        if len(history) > 60:
+            del history[:-60]
+
+        resumen = target.setdefault("metricas_resumen", {})
+        resumen["vistas_hoy"] = vistas_hoy
+        resumen["videos_hoy"] = videos_hoy
+        resumen["vistas_ultimos_7_dias"] = sum(
+            int(e.get("vistas") or 0) for e in history[-7:] if isinstance(e, dict)
+        )
+        resumen["vistas_totales"] = total_views
+        resumen["videos_totales"] = total_videos
+        posts = [c.get("ultimo_post") for c in triad if c.get("ultimo_post")]
+        last_dates = [d for d in (self._to_sv_date(str(p)) if "T" in str(p) else str(p)[:10] for p in posts) if d]
+        if last_dates:
+            with contextlib.suppress(ValueError):
+                resumen["dias_sin_publicar"] = max(
+                    0, (_date.fromisoformat(today) - _date.fromisoformat(max(last_dates))).days
+                )
 
     def refresh_metrics(
         self,
@@ -1561,11 +1670,23 @@ class HubEngine:
                         ch_info = fut_map[fut]
                         with contextlib.suppress(Exception):
                             live_res = fut.result()
+                            ch_info["_detalle_tmp"] = live_res.get("_videos_detalle", [])
+                            if live_res.get("fuente_metricas"):
+                                ch_info["fuente_metricas"] = live_res["fuente_metricas"]
                             for k in ("seguidores", "reproducciones_totales", "videos_publicados"):
                                 if isinstance(live_res.get(k), int):
                                     ch_info[k] = max(int(ch_info.get(k) or 0), live_res[k])
                             if live_res.get("ultimo_post"):
                                 ch_info["ultimo_post"] = live_res["ultimo_post"]
+
+            if probe_live:
+                for target in targets:
+                    detalle: List[Dict[str, Any]] = []
+                    for ch in (target.get("cluster_canales") or {}).values():
+                        if isinstance(ch, dict):
+                            detalle.extend(ch.pop("_detalle_tmp", []) or [])
+                    with contextlib.suppress(Exception):
+                        self._apply_live_summary(target, detalle)
 
             for target in targets:
                 # Recompute health score
