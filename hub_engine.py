@@ -1960,8 +1960,32 @@ def build_cli_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def load_local_env(path: Optional[str] = None) -> int:
+    """
+    Loads KEY=VALUE lines from multi_account_hub/.env (git-ignored, PC only) into os.environ
+    without overriding variables that already exist (GitHub Actions secrets win).
+    Same token names as the GitHub secrets: META_GRAPH_ACCESS_TOKEN, META_TOKEN_<PRODUCTO>, YT_API_KEY.
+    """
+    env_path = path or os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env")
+    loaded = 0
+    if not os.path.exists(env_path):
+        return 0
+    with open(env_path, "r", encoding="utf-8-sig") as fh:
+        for raw in fh:
+            line = raw.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, val = line.split("=", 1)
+            key, val = key.strip(), val.strip().strip('"').strip("'")
+            if key and val and not os.environ.get(key):
+                os.environ[key] = val
+                loaded += 1
+    return loaded
+
+
 def cli_main(argv: Optional[List[str]] = None) -> int:
     """CLI entrypoint."""
+    load_local_env()
     parser = build_cli_parser()
     args = parser.parse_args(argv)
 

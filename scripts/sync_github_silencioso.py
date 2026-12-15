@@ -44,6 +44,65 @@ def git(*args: str, timeout: int = 120) -> subprocess.CompletedProcess:
     )
 
 
+GAP_HOURS = 6
+
+
+def _has_meta_token() -> bool:
+    env = ROOT / ".env"
+    if not env.exists():
+        return False
+    return any(l.strip().startswith(("META_GRAPH_ACCESS_TOKEN=", "META_TOKEN_")) and l.split("=", 1)[1].strip()
+               for l in env.read_text(encoding="utf-8-sig").splitlines() if "=" in l)
+
+
+def gap_fill() -> None:
+    """
+    Mismo programa en PC y GitHub: si el Centinela de GitHub lleva > 6 h sin actualizar
+    (GitHub a veces salta corridas) y esta PC tiene el token en .env, la PC corre la misma
+    sonda (YouTube + Meta Graph API) y sube data/negocios.json. Si choca, gana GitHub.
+    """
+    import json
+    from datetime import timezone
+    try:
+        data = json.loads((ROOT / "data" / "negocios.json").read_text(encoding="utf-8"))
+        ts = datetime.fromisoformat(str(data.get("updated_at", "")).replace("Z", "+00:00"))
+        if ts.tzinfo is None:
+            ts = ts.replace(tzinfo=timezone.utc)
+        age_h = (datetime.now(timezone.utc) - ts).total_seconds() / 3600
+    except Exception as exc:
+        log(f"gap_fill: no pude leer updated_at ({exc!r})")
+        return
+    if age_h < GAP_HOURS:
+        return
+    if not _has_meta_token():
+        log(f"gap_fill: datos con {age_h:.1f} h pero falta .env con META_GRAPH_ACCESS_TOKEN; solo espejo")
+        return
+    py = Path(sys.executable)
+    if py.name.lower() == "pythonw.exe":
+        py = py.with_name("python.exe")  # captures output; still hidden via CREATE_NO_WINDOW
+    run = subprocess.run([str(py), str(ROOT / "hub_engine.py"), "refresh", "--all", "--probe-live"], cwd=ROOT,
+                         capture_output=True, text=True, encoding="utf-8", errors="replace",
+                         timeout=600, creationflags=NO_WINDOW)
+    if run.returncode != 0:
+        log(f"gap_fill: la sonda fallo rc={run.returncode}: {run.stdout[-200:]}")
+        return
+    git("add", "data/negocios.json")
+    if git("diff", "--staged", "--quiet").returncode == 0:
+        return
+    git("commit", "-m", "chore(centinela-pc): sonda PC cubre hueco de GitHub [skip ci]")
+    pull = git("pull", "--rebase", "--autostash", "origin", BRANCH)
+    if pull.returncode != 0:
+        # Solo se deshace el commit de la sonda y solo negocios.json: nada más de la carpeta se toca.
+        git("rebase", "--abort")
+        git("reset", "--mixed", "HEAD~1")
+        git("checkout", "--", "data/negocios.json")
+        git("pull", "--rebase", "--autostash", "origin", BRANCH)
+        log("gap_fill: GitHub actualizo al mismo tiempo; se queda la version de GitHub")
+        return
+    push = git("push", "origin", BRANCH)
+    log(f"gap_fill: datos tenian {age_h:.1f} h; PC corrio la sonda y subio (push rc={push.returncode})")
+
+
 def main() -> int:
     try:
         if git("rev-parse", "--is-inside-work-tree").returncode != 0:
@@ -67,6 +126,8 @@ def main() -> int:
                 log(f"Choque con GitHub: copia local guardada en {backup.name}")
             git("checkout", "--", "data/negocios.json")
             pull = git("pull", "--rebase", "--autostash", "origin", BRANCH)
+
+        gap_fill()
 
         behind = git("rev-list", "--count", f"HEAD..origin/{BRANCH}").stdout.strip()
         ahead = git("rev-list", "--count", f"origin/{BRANCH}..HEAD").stdout.strip()

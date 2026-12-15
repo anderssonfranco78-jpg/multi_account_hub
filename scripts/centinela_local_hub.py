@@ -81,7 +81,7 @@ class HubRunner:
         code = 1
         try:
             proc = subprocess.Popen(
-                [sys.executable, "-u", str(ROOT / "hub_engine.py"), "refresh", "--all"],
+                [sys.executable, "-u", str(ROOT / "hub_engine.py"), "refresh", "--all", "--probe-live"],
                 cwd=str(ROOT),
                 stdout=subprocess.PIPE,
                 stderr=subprocess.STDOUT,
