@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "updated_at": "2026-12-17T12:40:06.692847+00:00",
+  "updated_at": "2026-12-17T13:51:04.423711+00:00",
   "total_businesses": 9,
   "businesses": [
     {
@@ -37,10 +37,10 @@
           "canal_url": "https://www.youtube.com/channel/UCpJo7z99cTA1DFC36nK0Zng",
           "estado": "activo",
           "seguidores": 0,
-          "reproducciones_totales": 1383,
+          "reproducciones_totales": 1391,
           "videos_publicados": 2,
           "ultimo_post": "2026-12-17",
-          "ultimo_sondeo": "2026-12-17T12:40:02.510748+00:00",
+          "ultimo_sondeo": "2026-12-17T13:51:00.943608+00:00",
           "fuente_metricas": "youtube_rss_publico"
         },
         "instagram_reels": {
@@ -51,7 +51,7 @@
           "reproducciones_totales": 122,
           "videos_publicados": 2,
           "ultimo_post": "2026-12-17",
-          "ultimo_sondeo": "2026-12-17T12:40:02.510748+00:00",
+          "ultimo_sondeo": "2026-12-17T13:51:00.943608+00:00",
           "fuente_metricas": "meta_graph_api",
           "ig_user_id": "17841426080611526",
           "alcance_total": 108
@@ -64,7 +64,7 @@
           "reproducciones_totales": 195,
           "videos_publicados": 2,
           "ultimo_post": "2026-12-17",
-          "ultimo_sondeo": "2026-12-17T12:40:02.510748+00:00",
+          "ultimo_sondeo": "2026-12-17T13:51:00.943608+00:00",
           "fuente_metricas": "meta_graph_api",
           "fb_page_id": "1347536081770971",
           "alcance_total": 0
@@ -84,14 +84,14 @@
       },
       "metricas_resumen": {
         "videos_hoy": 0,
-        "vistas_hoy": 979,
+        "vistas_hoy": 987,
         "clics_tienda_hoy": 0,
-        "vistas_ultimos_7_dias": 1679,
+        "vistas_ultimos_7_dias": 1687,
         "tasa_conversion_bio_pct": 0.0,
         "dias_sin_publicar": 0,
         "account_health_score": 86.7,
         "health_status": "optimo",
-        "vistas_totales": 1700,
+        "vistas_totales": 1708,
         "videos_totales": 6
       },
       "historial_metricas": [
@@ -114,9 +114,9 @@
         {
           "fecha": "2026-12-17",
           "fuente": "centinela_sonda",
-          "vistas": 979,
+          "vistas": 987,
           "videos_publicados": 0,
-          "vistas_totales_acum": 1700,
+          "vistas_totales_acum": 1708,
           "videos_totales_acum": 6
         }
       ],
@@ -156,8 +156,8 @@
       ],
       "status": "activo",
       "created_at": "2026-09-20T12:00:00Z",
-      "updated_at": "2026-12-17T12:40:02.510748+00:00",
-      "refreshed_at": "2026-12-17T12:40:02.510748+00:00",
+      "updated_at": "2026-12-17T13:51:00.943608+00:00",
+      "refreshed_at": "2026-12-17T13:51:00.943608+00:00",
       "warmup_day": 5,
       "meta_ids": {
         "business_id": "1445006250859200",
@@ -203,7 +203,7 @@
           "reproducciones_totales": 62,
           "videos_publicados": 2,
           "ultimo_post": "2026-12-17",
-          "ultimo_sondeo": "2026-12-17T12:40:02.510748+00:00",
+          "ultimo_sondeo": "2026-12-17T13:51:00.943608+00:00",
           "fuente_metricas": "youtube_rss_publico"
         },
         "instagram_reels": {
@@ -214,7 +214,7 @@
           "reproducciones_totales": 6,
           "videos_publicados": 2,
           "ultimo_post": "2026-12-17",
-          "ultimo_sondeo": "2026-12-17T12:40:02.510748+00:00",
+          "ultimo_sondeo": "2026-12-17T13:51:00.943608+00:00",
           "fuente_metricas": "meta_graph_api",
           "ig_user_id": "17841425928504903",
           "alcance_total": 6
@@ -227,7 +227,7 @@
           "reproducciones_totales": 3,
           "videos_publicados": 2,
           "ultimo_post": "2026-12-17",
-          "ultimo_sondeo": "2026-12-17T12:40:02.510748+00:00",
+          "ultimo_sondeo": "2026-12-17T13:51:00.943608+00:00",
           "fuente_metricas": "meta_graph_api",
           "fb_page_id": "1500320079822815",
           "alcance_total": 0
@@ -319,8 +319,8 @@
       ],
       "status": "activo",
       "created_at": "2026-09-21T12:00:00Z",
-      "updated_at": "2026-12-17T12:40:02.510748+00:00",
-      "refreshed_at": "2026-12-17T12:40:02.510748+00:00",
+      "updated_at": "2026-12-17T13:51:00.943608+00:00",
+      "refreshed_at": "2026-12-17T13:51:00.943608+00:00",
       "warmup_day": 5,
       "meta_ids": {
         "business_id": "2229391277924598",
@@ -363,10 +363,10 @@
           "canal_url": "https://www.youtube.com/channel/UCe9UbsuzMXT6hzonYsTd7HA",
           "estado": "activo",
           "seguidores": 0,
-          "reproducciones_totales": 60,
+          "reproducciones_totales": 71,
           "videos_publicados": 2,
           "ultimo_post": "2026-12-17",
-          "ultimo_sondeo": "2026-12-17T12:40:02.510748+00:00",
+          "ultimo_sondeo": "2026-12-17T13:51:00.943608+00:00",
           "fuente_metricas": "youtube_rss_publico"
         },
         "instagram_reels": {
@@ -374,13 +374,13 @@
           "canal_url": "https://www.instagram.com/spinereliefpro.us",
           "estado": "activo",
           "seguidores": 0,
-          "reproducciones_totales": 122,
+          "reproducciones_totales": 123,
           "videos_publicados": 2,
           "ultimo_post": "2026-12-17",
-          "ultimo_sondeo": "2026-12-17T12:40:02.510748+00:00",
+          "ultimo_sondeo": "2026-12-17T13:51:00.943608+00:00",
           "fuente_metricas": "meta_graph_api",
           "ig_user_id": "17841456435452383",
-          "alcance_total": 103
+          "alcance_total": 104
         },
         "facebook_reels": {
           "handle": "SpineRelief Pro",
@@ -390,7 +390,7 @@
           "reproducciones_totales": 52,
           "videos_publicados": 2,
           "ultimo_post": "2026-12-17",
-          "ultimo_sondeo": "2026-12-17T12:40:02.510748+00:00",
+          "ultimo_sondeo": "2026-12-17T13:51:00.943608+00:00",
           "fuente_metricas": "meta_graph_api",
           "fb_page_id": "1369649699575793",
           "alcance_total": 0
@@ -410,14 +410,14 @@
       },
       "metricas_resumen": {
         "videos_hoy": 0,
-        "vistas_hoy": 26,
+        "vistas_hoy": 38,
         "clics_tienda_hoy": 0,
-        "vistas_ultimos_7_dias": 214,
+        "vistas_ultimos_7_dias": 226,
         "tasa_conversion_bio_pct": 0.0,
         "dias_sin_publicar": 0,
-        "account_health_score": 61.7,
+        "account_health_score": 62.2,
         "health_status": "alerta",
-        "vistas_totales": 234,
+        "vistas_totales": 246,
         "videos_totales": 6
       },
       "historial_metricas": [
@@ -440,9 +440,9 @@
         {
           "fecha": "2026-12-17",
           "fuente": "centinela_sonda",
-          "vistas": 26,
+          "vistas": 38,
           "videos_publicados": 0,
-          "vistas_totales_acum": 234,
+          "vistas_totales_acum": 246,
           "videos_totales_acum": 6
         }
       ],
@@ -482,8 +482,8 @@
       ],
       "status": "activo",
       "created_at": "2026-09-22T12:00:00Z",
-      "updated_at": "2026-12-17T12:40:02.510748+00:00",
-      "refreshed_at": "2026-12-17T12:40:02.510748+00:00",
+      "updated_at": "2026-12-17T13:51:00.943608+00:00",
+      "refreshed_at": "2026-12-17T13:51:00.943608+00:00",
       "warmup_day": 5,
       "meta_ids": {
         "business_id": "1469452427906285",
@@ -529,7 +529,7 @@
           "reproducciones_totales": 161,
           "videos_publicados": 2,
           "ultimo_post": "2026-12-17",
-          "ultimo_sondeo": "2026-12-17T12:40:02.510748+00:00",
+          "ultimo_sondeo": "2026-12-17T13:51:00.943608+00:00",
           "fuente_metricas": "youtube_rss_publico"
         },
         "instagram_reels": {
@@ -540,7 +540,7 @@
           "reproducciones_totales": 25,
           "videos_publicados": 2,
           "ultimo_post": "2026-12-17",
-          "ultimo_sondeo": "2026-12-17T12:40:02.510748+00:00",
+          "ultimo_sondeo": "2026-12-17T13:51:00.943608+00:00",
           "fuente_metricas": "meta_graph_api",
           "ig_user_id": "17841447503956316",
           "alcance_total": 24
@@ -553,7 +553,7 @@
           "reproducciones_totales": 0,
           "videos_publicados": 2,
           "ultimo_post": "2026-12-17",
-          "ultimo_sondeo": "2026-12-17T12:40:02.510748+00:00",
+          "ultimo_sondeo": "2026-12-17T13:51:00.943608+00:00",
           "fuente_metricas": "meta_graph_api",
           "fb_page_id": "1450285508166880",
           "alcance_total": 0
@@ -645,8 +645,8 @@
       ],
       "status": "activo",
       "created_at": "2026-09-23T12:00:00Z",
-      "updated_at": "2026-12-17T12:40:02.510748+00:00",
-      "refreshed_at": "2026-12-17T12:40:02.510748+00:00",
+      "updated_at": "2026-12-17T13:51:00.943608+00:00",
+      "refreshed_at": "2026-12-17T13:51:00.943608+00:00",
       "warmup_day": 5,
       "meta_ids": {
         "business_id": "29035002036192994",
@@ -689,10 +689,10 @@
           "canal_url": "https://www.youtube.com/channel/UCVfZXbrQkf0LQjyj0FLx1OA",
           "estado": "activo",
           "seguidores": 0,
-          "reproducciones_totales": 2376,
+          "reproducciones_totales": 2384,
           "videos_publicados": 2,
           "ultimo_post": "2026-12-17",
-          "ultimo_sondeo": "2026-12-17T12:40:02.510748+00:00",
+          "ultimo_sondeo": "2026-12-17T13:51:00.943608+00:00",
           "fuente_metricas": "youtube_rss_publico"
         },
         "instagram_reels": {
@@ -700,10 +700,10 @@
           "canal_url": "https://www.instagram.com/babyhalopro.us",
           "estado": "activo",
           "seguidores": 0,
-          "reproducciones_totales": 331,
+          "reproducciones_totales": 333,
           "videos_publicados": 3,
           "ultimo_post": "2026-12-17",
-          "ultimo_sondeo": "2026-12-17T12:40:02.510748+00:00",
+          "ultimo_sondeo": "2026-12-17T13:51:00.943608+00:00",
           "fuente_metricas": "meta_graph_api",
           "ig_user_id": "17841450916880117",
           "alcance_total": 304
@@ -713,10 +713,10 @@
           "canal_url": "https://www.facebook.com/1396830446854710",
           "estado": "activo",
           "seguidores": 1,
-          "reproducciones_totales": 29,
+          "reproducciones_totales": 30,
           "videos_publicados": 2,
           "ultimo_post": "2026-12-17",
-          "ultimo_sondeo": "2026-12-17T12:40:02.510748+00:00",
+          "ultimo_sondeo": "2026-12-17T13:51:00.943608+00:00",
           "fuente_metricas": "meta_graph_api",
           "fb_page_id": "1396830446854710",
           "alcance_total": 0
@@ -736,14 +736,14 @@
       },
       "metricas_resumen": {
         "videos_hoy": 0,
-        "vistas_hoy": 472,
+        "vistas_hoy": 483,
         "clics_tienda_hoy": 0,
-        "vistas_ultimos_7_dias": 1576,
+        "vistas_ultimos_7_dias": 1587,
         "tasa_conversion_bio_pct": 0.0,
         "dias_sin_publicar": 0,
         "account_health_score": 92.5,
         "health_status": "optimo",
-        "vistas_totales": 2736,
+        "vistas_totales": 2747,
         "videos_totales": 7
       },
       "historial_metricas": [
@@ -766,9 +766,9 @@
         {
           "fecha": "2026-12-17",
           "fuente": "centinela_sonda",
-          "vistas": 472,
+          "vistas": 483,
           "videos_publicados": 0,
-          "vistas_totales_acum": 2736,
+          "vistas_totales_acum": 2747,
           "videos_totales_acum": 7
         }
       ],
@@ -808,8 +808,8 @@
       ],
       "status": "activo",
       "created_at": "2026-10-29T12:00:00Z",
-      "updated_at": "2026-12-17T12:40:02.510748+00:00",
-      "refreshed_at": "2026-12-17T12:40:02.510748+00:00",
+      "updated_at": "2026-12-17T13:51:00.943608+00:00",
+      "refreshed_at": "2026-12-17T13:51:00.943608+00:00",
       "warmup_day": 5,
       "meta_ids": {
         "business_id": "1708819907581259",
@@ -855,7 +855,7 @@
           "reproducciones_totales": 31,
           "videos_publicados": 2,
           "ultimo_post": "2026-12-17",
-          "ultimo_sondeo": "2026-12-17T12:40:02.510748+00:00",
+          "ultimo_sondeo": "2026-12-17T13:51:00.943608+00:00",
           "fuente_metricas": "youtube_rss_publico"
         },
         "instagram_reels": {
@@ -866,7 +866,7 @@
           "reproducciones_totales": 120,
           "videos_publicados": 2,
           "ultimo_post": "2026-12-17",
-          "ultimo_sondeo": "2026-12-17T12:40:02.510748+00:00",
+          "ultimo_sondeo": "2026-12-17T13:51:00.943608+00:00",
           "fuente_metricas": "meta_graph_api",
           "ig_user_id": "17841457232654481",
           "alcance_total": 104
@@ -879,7 +879,7 @@
           "reproducciones_totales": 52,
           "videos_publicados": 2,
           "ultimo_post": "2026-12-17",
-          "ultimo_sondeo": "2026-12-17T12:40:02.510748+00:00",
+          "ultimo_sondeo": "2026-12-17T13:51:00.943608+00:00",
           "fuente_metricas": "meta_graph_api",
           "fb_page_id": "1317542811453478",
           "alcance_total": 0
@@ -971,8 +971,8 @@
       ],
       "status": "activo",
       "created_at": "2026-10-29T12:00:00Z",
-      "updated_at": "2026-12-17T12:40:02.510748+00:00",
-      "refreshed_at": "2026-12-17T12:40:02.510748+00:00",
+      "updated_at": "2026-12-17T13:51:00.943608+00:00",
+      "refreshed_at": "2026-12-17T13:51:00.943608+00:00",
       "warmup_day": 5,
       "meta_ids": {
         "business_id": "1132045479544332",
@@ -1018,7 +1018,7 @@
           "reproducciones_totales": 164,
           "videos_publicados": 2,
           "ultimo_post": "2026-12-17",
-          "ultimo_sondeo": "2026-12-17T12:40:02.510748+00:00",
+          "ultimo_sondeo": "2026-12-17T13:51:00.943608+00:00",
           "fuente_metricas": "youtube_rss_publico"
         },
         "instagram_reels": {
@@ -1029,7 +1029,7 @@
           "reproducciones_totales": 152,
           "videos_publicados": 2,
           "ultimo_post": "2026-12-17",
-          "ultimo_sondeo": "2026-12-17T12:40:02.510748+00:00",
+          "ultimo_sondeo": "2026-12-17T13:51:00.943608+00:00",
           "fuente_metricas": "meta_graph_api",
           "ig_user_id": "17841452158030105",
           "alcance_total": 136
@@ -1042,7 +1042,7 @@
           "reproducciones_totales": 8,
           "videos_publicados": 2,
           "ultimo_post": "2026-12-17",
-          "ultimo_sondeo": "2026-12-17T12:40:02.510748+00:00",
+          "ultimo_sondeo": "2026-12-17T13:51:00.943608+00:00",
           "fuente_metricas": "meta_graph_api",
           "fb_page_id": "1505848785937181",
           "alcance_total": 0
@@ -1134,8 +1134,8 @@
       ],
       "status": "activo",
       "created_at": "2026-10-29T12:00:00Z",
-      "updated_at": "2026-12-17T12:40:02.510748+00:00",
-      "refreshed_at": "2026-12-17T12:40:02.510748+00:00",
+      "updated_at": "2026-12-17T13:51:00.943608+00:00",
+      "refreshed_at": "2026-12-17T13:51:00.943608+00:00",
       "warmup_day": 5,
       "meta_ids": {
         "business_id": "1780212226392777",
@@ -1181,7 +1181,7 @@
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-17T12:40:02.510748+00:00",
+          "ultimo_sondeo": "2026-12-17T13:51:00.943608+00:00",
           "fuente_metricas": "youtube_rss_publico"
         },
         "instagram_reels": {
@@ -1192,7 +1192,7 @@
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-17T12:40:02.510748+00:00",
+          "ultimo_sondeo": "2026-12-17T13:51:00.943608+00:00",
           "fuente_metricas": "meta_graph_api",
           "ig_user_id": "17841417602795955",
           "alcance_total": 0
@@ -1205,7 +1205,7 @@
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-17T12:40:02.510748+00:00",
+          "ultimo_sondeo": "2026-12-17T13:51:00.943608+00:00",
           "fuente_metricas": "meta_graph_api",
           "fb_page_id": "1479923461867527",
           "alcance_total": 0
@@ -1297,8 +1297,8 @@
       ],
       "status": "activo",
       "created_at": "2026-10-29T12:00:00Z",
-      "updated_at": "2026-12-17T12:40:02.510748+00:00",
-      "refreshed_at": "2026-12-17T12:40:02.510748+00:00",
+      "updated_at": "2026-12-17T13:51:00.943608+00:00",
+      "refreshed_at": "2026-12-17T13:51:00.943608+00:00",
       "warmup_day": 5,
       "meta_ids": {
         "business_id": "1106216415554196",
@@ -1344,7 +1344,7 @@
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-17T12:40:02.510748+00:00",
+          "ultimo_sondeo": "2026-12-17T13:51:00.943608+00:00",
           "fuente_metricas": "youtube_rss_publico"
         },
         "instagram_reels": {
@@ -1355,7 +1355,7 @@
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-17T12:40:02.510748+00:00",
+          "ultimo_sondeo": "2026-12-17T13:51:00.943608+00:00",
           "fuente_metricas": "meta_graph_api",
           "ig_user_id": "17841456356479059",
           "alcance_total": 0
@@ -1368,7 +1368,7 @@
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-17T12:40:02.510748+00:00",
+          "ultimo_sondeo": "2026-12-17T13:51:00.943608+00:00",
           "fuente_metricas": "meta_graph_api",
           "fb_page_id": "1340404629166559",
           "alcance_total": 0
@@ -1460,8 +1460,8 @@
       ],
       "status": "activo",
       "created_at": "2026-10-29T12:00:00Z",
-      "updated_at": "2026-12-17T12:40:02.510748+00:00",
-      "refreshed_at": "2026-12-17T12:40:02.510748+00:00",
+      "updated_at": "2026-12-17T13:51:00.943608+00:00",
+      "refreshed_at": "2026-12-17T13:51:00.943608+00:00",
       "warmup_day": 5,
       "meta_ids": {
         "business_id": "2877258589327695",
