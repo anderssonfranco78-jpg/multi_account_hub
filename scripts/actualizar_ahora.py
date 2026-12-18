@@ -5,6 +5,8 @@ Métricas EN VIVO al minuto, bajo demanda, para cualquier agente (Antigravity o 
 
   python scripts/actualizar_ahora.py              # dispara el Centinela en GitHub, espera, baja y resume
   python scripts/actualizar_ahora.py --solo-resumen  # solo imprime el resumen del negocios.json local
+  python scripts/actualizar_ahora.py --producto babyhalo-pro   # en vivo + último video de YT/IG/FB de ese producto
+  python scripts/actualizar_ahora.py --producto babyhalo --solo-resumen   # lo mismo sin disparar GitHub
 
 Pasos:
   1. Toma el token de GitHub ya guardado en la PC (git credential fill, sin contraseñas ni nada hardcodeado).
@@ -36,7 +38,7 @@ API = f"https://api.github.com/repos/{REPO}"
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 CHANNELS = (("youtube_shorts", "YT"), ("instagram_reels", "IG"), ("facebook_reels", "FB"))
 SOURCE_LABEL = {
-    "youtube_rss_publico": "público", "youtube_data_api_v3": "API YT", "meta_graph_api": "API Meta",
+    "youtube_rss_publico": "público", "youtube_web_publico": "público", "youtube_data_api_v3": "API YT", "meta_graph_api": "API Meta",
     "meta_og_publico": "público", "bloqueado_por_meta_sin_login": "sin token",
 }
 
@@ -120,8 +122,64 @@ def summarize(data: Dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
-def print_summary() -> int:
+def _n(value: Any) -> str:
+    return f"{int(value):,}" if isinstance(value, (int, float)) else "—"
+
+
+def find_business(data: Dict[str, Any], slug: str) -> Optional[Dict[str, Any]]:
+    """Exact id first, then partial id/name match (babyhalo -> babyhalo-pro)."""
+    q = slug.strip().lower()
+    items = data.get("businesses", [])
+    for b in items:
+        if str(b.get("id", "")).lower() == q:
+            return b
+    for b in items:
+        if q and (q in str(b.get("id", "")).lower() or q in str(b.get("nombre", "")).lower()):
+            return b
+    return None
+
+
+def product_report(b: Dict[str, Any]) -> str:
+    """Last uploaded video per network (views, likes, comments) + the recent list."""
+    names = {"youtube_shorts": "YouTube Shorts", "instagram_reels": "Instagram Reels", "facebook_reels": "Facebook Reels"}
+    lines = [f"{b.get('nombre', b.get('id'))} · salud {(b.get('metricas_resumen') or {}).get('account_health_score', '—')}", ""]
+    for key, _ in CHANNELS:
+        c = (b.get("cluster_canales") or {}).get(key) or {}
+        vids = c.get("videos_recientes") or []
+        lines.append(f"■ {names[key]} ({c.get('handle', '')}) · seguidores {_n(c.get('seguidores'))} · "
+                     f"{_n(c.get('videos_publicados'))} videos · {_n(c.get('reproducciones_totales'))} vistas")
+        if c.get("fuente_metricas") == "bloqueado_por_meta_sin_login":
+            lines.append("   Sin datos: falta el token de Meta en esta corrida.")
+        elif not vids:
+            lines.append("   Todavía no hay videos publicados en esta red.")
+        else:
+            u = vids[0]
+            lines.append(f"   Último video ({str(u.get('fecha', ''))[:10]}): {u.get('titulo') or '(sin texto)'}")
+            lines.append(f"   Vistas {_n(u.get('vistas'))} · Likes {_n(u.get('likes'))} · Comentarios {_n(u.get('comentarios'))}")
+            lines.append(f"   {u.get('url', '')}")
+            for com in (u.get("comentarios_texto") or [])[:3]:
+                lines.append(f"     💬 {com.get('autor', '')}: {str(com.get('texto', ''))[:90]}")
+            for v in vids[1:]:
+                lines.append(f"   · {str(v.get('fecha', ''))[:10]}  {_n(v.get('vistas')):>7} vistas  "
+                             f"{_n(v.get('likes')):>5} likes  {_n(v.get('comentarios')):>4} com.  {str(v.get('titulo') or '')[:50]}")
+        for k in ("meta_error", "meta_aviso"):
+            if c.get(k):
+                lines.append(f"   Aviso de Meta: {c[k]}")
+        lines.append("")
+    return "\n".join(lines).rstrip()
+
+
+def print_summary(producto: Optional[str] = None) -> int:
     data = json.loads((ROOT / "data" / "negocios.json").read_text(encoding="utf-8"))
+    if producto:
+        b = find_business(data, producto)
+        if not b:
+            ids = ", ".join(str(x.get("id")) for x in data.get("businesses", []))
+            print(f"No encontré el producto '{producto}'. Opciones: {ids}")
+            return 8
+        print(f"Datos del {data.get('updated_at', '—')}\n")
+        print(product_report(b))
+        return 0
     print(summarize(data))
     return 0
 
@@ -129,10 +187,11 @@ def print_summary() -> int:
 def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description="Dispara el Centinela en GitHub y baja las métricas en vivo.")
     ap.add_argument("--solo-resumen", action="store_true", help="No dispara nada; solo resume el negocios.json local")
+    ap.add_argument("--producto", metavar="SLUG", help="Muestra el último video de YT/IG/FB de un producto (ej. babyhalo-pro)")
     ap.add_argument("--timeout", type=int, default=600, help="Segundos máximos de espera (por defecto 600)")
     args = ap.parse_args(argv)
     if args.solo_resumen:
-        return print_summary()
+        return print_summary(args.producto)
 
     token = github_token()
     if not token:
@@ -173,7 +232,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     head = run(["git", "log", "-1", "--format=%h %s"]).stdout.strip()
     print(f"[3/4] PC actualizada · {head}")
     print("[4/4] Resumen:\n")
-    return print_summary()
+    return print_summary(args.producto)
 
 
 if __name__ == "__main__":

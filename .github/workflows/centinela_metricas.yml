@@ -51,8 +51,8 @@ jobs:
           META_TOKEN_RAPIDDICE: ${{ secrets.META_TOKEN_RAPIDDICE }}
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
         run: |
-          python hub_engine.py refresh --all --probe-live
           python scripts/bandeja_comentarios.py
+          python hub_engine.py refresh --all --probe-live
 
       - name: 5. Blindaje Constitucional de Inmutabilidad (§ 7)
         run: |

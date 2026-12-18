@@ -238,6 +238,51 @@
   .tdot { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); flex-shrink: 0; }
   .toast.ok .tdot { background: var(--lime); } .toast.warn .tdot { background: var(--amber); } .toast.bad .tdot { background: var(--red); }
 
+  /* ---------- Vista individual por producto (video por video) ---------- */
+  .bcard[data-vcard] { cursor: pointer; }
+  .bcard[data-vcard]:hover { border-color: var(--line2); }
+  .vcard-hint { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--mut); }
+  .vcard-hint i { width: 14px; height: 14px; }
+  #videosModal { width: min(860px, 96vw); }
+  .vm-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; background: #0E0E0E; border: 1px solid var(--line); border-radius: 13px; padding: 4px; position: sticky; top: 0; z-index: 1; }
+  .vm-tabs button { display: flex; align-items: center; justify-content: center; gap: 6px; border: 0; background: transparent; color: var(--mut); font: 600 12px var(--sans); padding: 9px 4px; border-radius: 9px; cursor: pointer; min-height: 40px; }
+  .vm-tabs button i { width: 16px; height: 16px; }
+  .vm-tabs button.on { background: #262626; color: var(--tx); box-shadow: 0 2px 8px rgba(0,0,0,.4); }
+  .vm-tabs .cnt { font: 400 10px var(--dm); color: var(--mut); }
+  .vm-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .vm-stat { background: #121212; border: 1px solid var(--line2); border-radius: 14px; padding: 10px 12px; min-width: 0; }
+  .vm-stat small { display: block; color: var(--mut); font-size: 11px; }
+  .vm-stat b { font: 400 17px var(--dm); color: var(--tx); }
+  .vm-latest { display: grid; grid-template-columns: 132px 1fr; gap: 14px; background: linear-gradient(160deg, rgba(181,254,77,.07), rgba(255,255,255,.02)); border: 1px solid rgba(181,254,77,.25); border-radius: 18px; padding: 12px; }
+  .vm-thumb { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 12px; background: #0E0E0E; display: block; }
+  .vm-thumb.ph { display: flex; align-items: center; justify-content: center; color: var(--dim); }
+  .vm-kicker { font: 400 10px var(--dm); color: var(--lime); letter-spacing: .04em; }
+  .vm-title { margin: 4px 0 2px; font-size: 14px; font-weight: 700; line-height: 1.35; word-break: break-word; }
+  .vm-date { color: var(--mut); font-size: 11.5px; }
+  .vm-metrics { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+  .vm-metric { display: inline-flex; align-items: center; gap: 5px; background: rgba(255,255,255,.05); border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px; font-size: 12px; }
+  .vm-metric i { width: 13px; height: 13px; color: var(--mut); }
+  .vm-metric b { font-weight: 700; }
+  .vm-comments { display: grid; gap: 6px; margin-top: 8px; }
+  .vm-com { background: rgba(255,255,255,.04); border-radius: 10px; padding: 7px 10px; font-size: 12px; }
+  .vm-com b { color: var(--cyan); font-weight: 600; margin-right: 4px; }
+  .vm-list { display: grid; gap: 8px; }
+  .vm-row { display: grid; grid-template-columns: 46px 1fr auto; gap: 10px; align-items: center; background: #121212; border: 1px solid var(--line); border-radius: 14px; padding: 8px; }
+  .vm-row .vm-thumb { width: 46px; border-radius: 8px; }
+  .vm-row .t { font-size: 12.5px; font-weight: 600; line-height: 1.3; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; word-break: break-word; }
+  .vm-row .m { display: flex; flex-wrap: wrap; gap: 4px 10px; color: var(--mut); font-size: 11.5px; margin-top: 3px; }
+  .vm-row .m b { color: var(--tx); }
+  .vm-empty { text-align: center; padding: 26px 14px; color: var(--mut); background: #121212; border: 1px dashed var(--line2); border-radius: 16px; font-size: 13px; }
+  .vm-empty i { width: 26px; height: 26px; display: block; margin: 0 auto 8px; color: var(--dim); }
+  .vm-open { white-space: nowrap; }
+  @media (max-width: 560px) {
+    .vm-latest { grid-template-columns: 96px 1fr; gap: 10px; }
+    .vm-stat b { font-size: 15px; }
+    .vm-row { grid-template-columns: 40px 1fr; }
+    .vm-row .vm-thumb { width: 40px; }
+    .vm-row .vm-open { grid-column: 1 / -1; justify-content: center; }
+    .vm-tabs button { font-size: 11px; flex-direction: column; gap: 2px; }
+  }
   @media (max-width: 1180px) {
     .hero-bar { grid-template-columns: minmax(0, 1fr); }
     .kpis5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -533,6 +578,7 @@
 <dialog id="logModal"><div id="logBody"></div></dialog>
 <dialog id="newBizModal"><div id="newBizBody"></div></dialog>
 <dialog id="infoModal"><div id="infoBody"></div></dialog>
+<dialog id="videosModal" aria-label="Videos del producto"><div id="videosBody"></div></dialog>
 
 <script>
 (function () {
@@ -1374,6 +1420,11 @@
       localTs = localStorage.getItem(STORAGE_TS_KEY) || '';
     } catch (e) {}
 
+    state.remoteById = {};
+    if (remoteData && Array.isArray(remoteData.businesses)) {
+      remoteData.businesses.forEach(function (rb) { if (rb && rb.id) state.remoteById[rb.id] = rb; });
+      state.remoteUpdatedAt = remoteData.updated_at || '';
+    }
     if (remoteData && Array.isArray(remoteData.businesses)) {
       var remoteTs = remoteData.updated_at || '';
       if (localRaw && Array.isArray(localRaw) && localTs && localTs > remoteTs) {
@@ -1549,7 +1600,7 @@
       var p = b.producto_asociado || {}, cr = b.credenciales_aisladas || {}, m = b.metricas_resumen || {};
       var h = computeHealthBreakdown(b), act = b.status === 'activo', img = bizImg(b);
       var channels = getChannels(b), wDay = getWarmupCount(b.id, b);
-      return '<article class="bcard' + (act ? ' active-biz' : '') + (b.id === state.focusId ? ' focus-ring' : '') + '" id="card-' + esc(b.id) + '">' +
+      return '<article class="bcard' + (act ? ' active-biz' : '') + (b.id === state.focusId ? ' focus-ring' : '') + '" id="card-' + esc(b.id) + '" data-vcard="' + esc(b.id) + '">' +
         '<div class="bhead">' +
           '<div class="btitle">' +
             (img ? '<img class="bthumb" src="' + esc(img) + '" alt="' + esc(b.nombre) + '" loading="lazy">' : '') +
@@ -1577,7 +1628,8 @@
         (function () {
           var tv = 0, tw = 0;
           channels.forEach(function (ch) { tv += Number(ch.data.videos_publicados || 0); tw += Number(ch.data.reproducciones_totales || 0); });
-          return '<div class="acum-strip" title="Suma de YouTube Shorts + Instagram Reels + Facebook Reels desde que abrió cada cuenta"><span>Acumulado 3 redes</span><b class="dm">' + tv + ' videos · ' + tw.toLocaleString('en-US') + ' vistas</b></div>';
+          return '<div class="acum-strip" title="Suma de YouTube Shorts + Instagram Reels + Facebook Reels desde que abrió cada cuenta"><span>Acumulado 3 redes</span><b class="dm">' + tv + ' videos · ' + tw.toLocaleString('en-US') + ' vistas</b></div>' +
+            '<div class="vcard-hint"><i data-lucide="mouse-pointer-click"></i>Toca la tarjeta para ver cada video de YouTube, Instagram y Facebook</div>';
         })() +
 
         '<div class="ch-list">' +
@@ -1595,7 +1647,7 @@
                   : '<span><b>' + Number(ch.data.videos_publicados || 0) + '</b> vids</span>' +
                     '<span><b>' + Number(ch.data.reproducciones_totales || 0).toLocaleString('en-US') + '</b> views</span>' +
                     (ch.data.alcance_total ? '<span><b>' + Number(ch.data.alcance_total).toLocaleString('en-US') + '</b> alcance</span>' : '') +
-                    (ch.data.fuente_metricas ? '<span class="src-tag" title="De dónde sale el número">' + ({ meta_graph_api: 'API Meta', youtube_rss_publico: 'YouTube público', youtube_data_api_v3: 'API YouTube', meta_og_publico: 'Meta público' }[ch.data.fuente_metricas] || esc(ch.data.fuente_metricas)) + '</span>' : '')) +
+                    (ch.data.fuente_metricas ? '<span class="src-tag" title="De dónde sale el número">' + ({ meta_graph_api: 'API Meta', youtube_rss_publico: 'YouTube público', youtube_web_publico: 'YouTube público', youtube_data_api_v3: 'API YouTube', meta_og_publico: 'Meta público' }[ch.data.fuente_metricas] || esc(ch.data.fuente_metricas)) + '</span>' : '')) +
               '</div>' +
               '<div class="ch-acts">' +
                 '<button type="button" class="icon-btn sm" data-copy="' + esc(ch.data.handle) + '" title="Copiar handle ' + esc(ch.data.handle) + '"><i data-lucide="copy"></i></button>' +
@@ -1612,7 +1664,8 @@
         '</div>' +
 
         '<div class="bfoot">' +
-          '<button type="button" class="btn sm btn-lime" data-log="' + esc(b.id) + '"><i data-lucide="plus-circle"></i>Registrar Vistas / Videos Hoy</button>' +
+          '<button type="button" class="btn sm btn-lime" data-videos="' + esc(b.id) + '"><i data-lucide="clapperboard"></i>Videos uno por uno</button>' +
+          '<button type="button" class="btn sm" data-log="' + esc(b.id) + '"><i data-lucide="plus-circle"></i>Registrar Vistas / Videos Hoy</button>' +
           '<button type="button" class="btn sm" data-warmup-plus="' + esc(b.id) + '" title="Avanzar 1 día del protocolo de calentamiento orgánico (5 días)"><i data-lucide="flame"></i>+1 Día Warmup (' + wDay + '/5)</button>' +
           '<button type="button" class="btn sm" data-open="' + esc(b.id) + '" data-tab="credenciales"><i data-lucide="key-round"></i>Credenciales &amp; Ganchos</button>' +
           '<button type="button" class="btn sm ghost" data-toggle-status="' + esc(b.id) + '" title="Cambiar entre Activo y En Preparación"><i data-lucide="power"></i>' + (act ? 'Poner en Espera' : 'Activar Clúster') + '</button>' +
@@ -1620,6 +1673,126 @@
         '</div>' +
       '</article>';
     }).join('');
+  }
+
+  /* ---------- Vista individual por producto: video por video (YouTube · Instagram · Facebook) ---------- */
+  var VM_NETS = [
+    { key: 'youtube_shorts', name: 'YouTube', icon: 'youtube', col: '#ff6b6b', subs: 'Suscriptores' },
+    { key: 'instagram_reels', name: 'Instagram', icon: 'instagram', col: '#f472b6', subs: 'Seguidores' },
+    { key: 'facebook_reels', name: 'Facebook', icon: 'facebook', col: '#60a5fa', subs: 'Seguidores' }
+  ];
+  var vmState = { id: null, net: 'youtube_shorts' };
+  function vmNum(v) { return (typeof v === 'number' && isFinite(v)) ? v.toLocaleString('en-US') : '—'; }
+  function vmDate(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d)) return String(iso).slice(0, 10);
+    var mins = Math.round((Date.now() - d.getTime()) / 60000), rel;
+    if (mins < 60) rel = 'hace ' + Math.max(mins, 1) + ' min';
+    else if (mins < 1440) rel = 'hace ' + Math.round(mins / 60) + ' h';
+    else rel = 'hace ' + Math.round(mins / 1440) + ' d';
+    return d.toLocaleDateString('es-SV', { day: 'numeric', month: 'short', year: 'numeric' }) + ' · ' +
+      d.toLocaleTimeString('es-SV', { hour: 'numeric', minute: '2-digit' }) + ' (' + rel + ')';
+  }
+  function vmChannel(b, key) {
+    var fresh = state.remoteById && state.remoteById[b.id];
+    var src = (fresh && fresh.cluster_canales && fresh.cluster_canales[key]) || (b.cluster_canales || {})[key] || {};
+    return src;
+  }
+  function vmThumb(v, net) {
+    if (v && v.miniatura) return '<img class="vm-thumb" src="' + esc(v.miniatura) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=\'<div class=&quot;vm-thumb ph&quot;><i data-lucide=&quot;' + net.icon + '&quot;></i></div>\';if(window.lucide)lucide.createIcons()">';
+    return '<div class="vm-thumb ph"><i data-lucide="' + net.icon + '"></i></div>';
+  }
+  function vmMetrics(v) {
+    return '<span class="vm-metric"><i data-lucide="eye"></i><b>' + vmNum(v.vistas) + '</b> vistas</span>' +
+      '<span class="vm-metric"><i data-lucide="heart"></i><b>' + vmNum(v.likes) + '</b> likes</span>' +
+      '<span class="vm-metric"><i data-lucide="message-circle"></i><b>' + vmNum(v.comentarios) + '</b> comentarios</span>' +
+      (typeof v.alcance === 'number' ? '<span class="vm-metric"><i data-lucide="users"></i><b>' + vmNum(v.alcance) + '</b> alcance</span>' : '');
+  }
+  function vmNetHtml(b, net) {
+    var c = vmChannel(b, net.key), vids = Array.isArray(c.videos_recientes) ? c.videos_recientes : [];
+    var profile = c.canal_url && c.canal_url !== '#' ? c.canal_url : '';
+    var locked = c.fuente_metricas === 'bloqueado_por_meta_sin_login';
+    var html = '<div class="vm-stats">' +
+      '<div class="vm-stat"><small>' + net.subs + '</small><b>' + (locked ? '—' : vmNum(Number(c.seguidores || 0))) + '</b></div>' +
+      '<div class="vm-stat"><small>Videos</small><b>' + (locked ? '—' : vmNum(Number(c.videos_publicados || 0))) + '</b></div>' +
+      '<div class="vm-stat"><small>Vistas totales</small><b>' + (locked ? '—' : vmNum(Number(c.reproducciones_totales || 0))) + '</b></div>' +
+    '</div>' +
+    '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">' +
+      '<span class="vcard-hint"><i data-lucide="' + net.icon + '" style="color:' + net.col + '"></i><b style="color:var(--tx)">' + esc(c.handle || '') + '</b></span>' +
+      (profile ? '<a class="btn sm ghost" href="' + esc(profile) + '" target="_blank" rel="noopener noreferrer"><i data-lucide="external-link"></i>Abrir perfil</a>' : '') +
+    '</div>';
+    if (locked) {
+      return html + '<div class="vm-empty"><i data-lucide="lock"></i>' + net.name + ' no muestra estos números sin la llave de Meta. Se llenan solos en la próxima vuelta del Centinela.</div>';
+    }
+    if (!vids.length) {
+      return html + '<div class="vm-empty"><i data-lucide="clapperboard"></i>' +
+        (Number(c.videos_publicados || 0) > 0 ? 'Los videos de esta red aparecen aquí en la próxima vuelta del Centinela.' : 'Todavía no hay videos publicados en ' + net.name + '.') + '</div>';
+    }
+    var u = vids[0];
+    html += '<div class="vm-latest">' + vmThumb(u, net) +
+      '<div style="min-width:0">' +
+        '<div class="vm-kicker">ÚLTIMO VIDEO SUBIDO</div>' +
+        '<div class="vm-title">' + esc(u.titulo || 'Video sin descripción') + '</div>' +
+        '<div class="vm-date">' + esc(vmDate(u.fecha)) + '</div>' +
+        '<div class="vm-metrics">' + vmMetrics(u) + '</div>' +
+        '<a class="btn sm btn-lime vm-open" href="' + esc(u.url || profile || '#') + '" target="_blank" rel="noopener noreferrer"><i data-lucide="external-link"></i>Abrir en ' + net.name + '</a>' +
+        ((u.comentarios_texto || []).length ? '<div class="vm-comments">' + u.comentarios_texto.slice(0, 5).map(function (cm) {
+          return '<div class="vm-com"><b>' + esc(cm.autor || '') + '</b>' + esc(cm.texto || '') + '</div>';
+        }).join('') + '</div>' : '') +
+      '</div>' +
+    '</div>';
+    if (vids.length > 1) {
+      html += '<div class="vm-kicker" style="color:var(--mut)">VIDEOS ANTERIORES</div><div class="vm-list">' + vids.slice(1).map(function (v) {
+        return '<div class="vm-row">' + vmThumb(v, net) +
+          '<div style="min-width:0"><div class="t">' + esc(v.titulo || 'Video sin descripción') + '</div>' +
+          '<div class="m"><span>' + esc(vmDate(v.fecha)) + '</span></div>' +
+          '<div class="m"><span><b>' + vmNum(v.vistas) + '</b> vistas</span><span><b>' + vmNum(v.likes) + '</b> likes</span><span><b>' + vmNum(v.comentarios) + '</b> com.</span>' +
+          (typeof v.alcance === 'number' ? '<span><b>' + vmNum(v.alcance) + '</b> alcance</span>' : '') + '</div>' +
+          ((v.comentarios_texto || []).length ? '<div class="m">' + v.comentarios_texto.slice(0, 2).map(function (cm) { return '<span>💬 ' + esc((cm.autor ? cm.autor + ': ' : '') + String(cm.texto || '').slice(0, 80)) + '</span>'; }).join('') + '</div>' : '') +
+          '</div>' +
+          '<a class="btn sm ghost vm-open" href="' + esc(v.url || profile || '#') + '" target="_blank" rel="noopener noreferrer"><i data-lucide="external-link"></i>Abrir</a>' +
+        '</div>';
+      }).join('') + '</div>';
+    }
+    return html;
+  }
+  function renderVideosModal() {
+    var b = state.businesses.filter(function (x) { return x.id === vmState.id; })[0];
+    if (!b) return;
+    var img = bizImg(b), m = b.metricas_resumen || {};
+    var fresh = state.remoteById && state.remoteById[b.id];
+    var net = VM_NETS.filter(function (n) { return n.key === vmState.net; })[0] || VM_NETS[0];
+    $('videosBody').innerHTML =
+      '<div class="dlg-head">' +
+        '<div style="display:flex;gap:12px;align-items:center;min-width:0">' +
+          (img ? '<img class="bthumb" src="' + esc(img) + '" alt="" onerror="this.style.display=\'none\'">' : '') +
+          '<div style="min-width:0"><h2>' + esc(b.nombre) + '</h2>' +
+          '<p>Hoy: ' + (m.videos_hoy || 0) + ' videos · ' + vmNum(Number(m.vistas_hoy || 0)) + ' vistas · Datos ' + esc(vmDate(state.remoteUpdatedAt || state.updatedAt)) + '</p></div>' +
+        '</div>' +
+        '<button type="button" class="icon-btn" data-close="videosModal" aria-label="Cerrar"><i data-lucide="x"></i></button>' +
+      '</div>' +
+      '<div class="dlg-body">' +
+        '<div class="vm-tabs" role="tablist">' + VM_NETS.map(function (n) {
+          var c = vmChannel(b, n.key), cnt = Array.isArray(c.videos_recientes) ? c.videos_recientes.length : 0;
+          return '<button type="button" role="tab" data-vmnet="' + n.key + '" class="' + (n.key === net.key ? 'on' : '') + '" aria-selected="' + (n.key === net.key) + '">' +
+            '<i data-lucide="' + n.icon + '" style="color:' + n.col + '"></i>' + n.name + ' <span class="cnt">' + cnt + '</span></button>';
+        }).join('') + '</div>' +
+        '<div id="vmPane" style="display:grid;gap:12px">' + vmNetHtml(b, net) + '</div>' +
+      '</div>';
+    icons();
+  }
+  function openVideosModal(id, netKey) {
+    vmState.id = id;
+    if (netKey) vmState.net = netKey;
+    else {
+      var b = state.businesses.filter(function (x) { return x.id === id; })[0];
+      var first = b && VM_NETS.filter(function (n) { var c = vmChannel(b, n.key); return (c.videos_recientes || []).length; })[0];
+      vmState.net = first ? first.key : 'youtube_shorts';
+    }
+    renderVideosModal();
+    openDlg($('videosModal'));
+    $('videosModal').scrollTop = 0;
   }
 
   /* ---------- Vista 2: Reloj Algorítmico SV ⇄ USA & Warm-Up ---------- */
@@ -2124,6 +2297,12 @@
 
   /* ---------- Eventos Globales (100% de botones funcionales) ---------- */
   document.addEventListener('click', function (e) {
+    var vmTab = e.target.closest('[data-vmnet]');
+    if (vmTab) { vmState.net = vmTab.dataset.vmnet; renderVideosModal(); return; }
+    var vbtn = e.target.closest('[data-videos]');
+    if (vbtn) { openVideosModal(vbtn.dataset.videos); return; }
+    var vc = e.target.closest('[data-vcard]');
+    if (vc && !e.target.closest('a,button,input,select,textarea,label,summary,[data-open],[data-copy],[data-src]')) { openVideosModal(vc.dataset.vcard); return; }
     var t = e.target.closest('[data-view],[data-tab],[data-focus],[data-st],[data-copy],[data-log],[data-open],[data-toggle-status],[data-warmup-plus],[data-close],[data-newbiz],[data-connect],[data-export],[data-help],[data-eye],[data-src]');
     if (!t) return;
     if (t.dataset.close) { closeDlg($(t.dataset.close)); return; }
@@ -2254,7 +2433,7 @@
     saveState(false); populateSelectors(); renderAll();
     toast('Datos restaurados a la semilla oficial verificada', 'ok');
   });
-  ['detailModal', 'logModal', 'newBizModal', 'infoModal'].forEach(function (id) {
+  ['detailModal', 'logModal', 'newBizModal', 'infoModal', 'videosModal'].forEach(function (id) {
     $(id).addEventListener('click', function (e) { if (e.target === this) closeDlg(this); });
   });
 

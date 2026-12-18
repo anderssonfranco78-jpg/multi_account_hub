@@ -16,6 +16,7 @@ Features:
 """
 
 import argparse
+import concurrent.futures
 import contextlib
 import copy
 from datetime import datetime, timezone
@@ -1412,6 +1413,186 @@ class HubEngine:
     # -------------------------------------------------------------
     # Helper: _probe_public_channel & refresh_metrics
     # -------------------------------------------------------------
+    # -------------------------------------------------------------
+    # YouTube Shorts: RSS + public web pages (no key) + optional Data API v3
+    # -------------------------------------------------------------
+    MAX_VIDEOS_RECIENTES = 10
+
+    @staticmethod
+    def _http_text(url: str, headers: Dict[str, str], timeout: float, limit: int = 3_000_000) -> str:
+        import urllib.request
+        req = urllib.request.Request(url, headers=headers)
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return resp.read(limit).decode("utf-8", errors="ignore")
+
+    @staticmethod
+    def _parse_count(text: str) -> Optional[int]:
+        """'539 views' / '1.2 thousand views' / '1.2K' / '3 million' / 'No views' -> int."""
+        import re
+        t = str(text or "").strip().lower().replace(",", "")
+        if t.startswith("no "):
+            return 0
+        m = re.search(r"([\d.]+)\s*(k|m|b|thousand|million|billion)?", t)
+        if not m:
+            return None
+        mult = {"k": 1e3, "thousand": 1e3, "m": 1e6, "million": 1e6, "b": 1e9, "billion": 1e9}.get(m.group(2) or "", 1)
+        with contextlib.suppress(ValueError):
+            return int(round(float(m.group(1)) * mult))
+        return None
+
+    @staticmethod
+    def _yt_short_page(video_id: str, headers: Dict[str, str], timeout: float) -> Dict[str, Any]:
+        """Exact views, likes and publish date from the public /shorts/<id> page."""
+        import re
+        html = HubEngine._http_text(f"https://www.youtube.com/shorts/{video_id}", headers, timeout)
+        out: Dict[str, Any] = {}
+        m = re.search(r'"viewCount":"(\d+)"', html)
+        if m:
+            out["vistas"] = int(m.group(1))
+        m = re.search(r'"likeCount":"(\d+)"', html) or re.search(r"along with ([\d,]+) other", html)
+        if m:
+            out["likes"] = int(m.group(1).replace(",", ""))
+        m = re.search(r'"publishDate":"([^"]+)"', html) or re.search(r'"uploadDate":"([^"]+)"', html)
+        if m:
+            out["fecha"] = m.group(1)
+        return out
+
+    @staticmethod
+    def _probe_youtube(url: str, headers: Dict[str, str], timeout: float) -> Dict[str, Any]:
+        """
+        Channel totals + last 10 videos one by one. Sources, all keyless:
+        RSS feed (15 newest, views + likes), channel /shorts page (subscribers, ids, titles)
+        and each /shorts/<id> page (exact views, likes, date). YT_API_KEY adds comment counts.
+        Every source is optional: if one fails (YouTube answers 503 at times) the others still fill in.
+        """
+        import re
+        import xml.etree.ElementTree as ET
+        out: Dict[str, Any] = {}
+        channel_id = None
+        m = re.search(r"/channel/(UC[a-zA-Z0-9_-]{16,30})", url)
+        if m:
+            channel_id = m.group(1)
+        else:
+            with contextlib.suppress(Exception):
+                cm = re.search(r'"externalId"\s*:\s*"(UC[a-zA-Z0-9_-]{16,30})"', HubEngine._http_text(url, headers, timeout, 2_000_000))
+                if cm:
+                    channel_id = cm.group(1)
+        if not channel_id:
+            return out
+
+        videos: Dict[str, Dict[str, Any]] = {}
+        order: List[str] = []
+        rss_ok = False
+        try:
+            xml_text = HubEngine._http_text(f"https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}", headers, timeout, 400_000)
+            if "<feed" in xml_text:
+                ns = {"atom": "http://www.w3.org/2005/Atom", "media": "http://search.yahoo.com/mrss/",
+                      "yt": "http://www.youtube.com/xml/schemas/2015"}
+                for entry in ET.fromstring(xml_text).findall("atom:entry", ns):
+                    vid = (entry.findtext("yt:videoId", "", ns) or "").strip()
+                    if not vid:
+                        continue
+                    st = entry.find(".//media:statistics", ns)
+                    rating = entry.find(".//media:starRating", ns)
+                    thumb = entry.find(".//media:thumbnail", ns)
+                    v: Dict[str, Any] = {"id": vid, "titulo": (entry.findtext("atom:title", "", ns) or "").strip(),
+                                         "fecha": (entry.findtext("atom:published", "", ns) or "").strip()}
+                    with contextlib.suppress(Exception):
+                        v["vistas"] = int(st.attrib["views"])  # type: ignore[union-attr]
+                    with contextlib.suppress(Exception):
+                        v["likes"] = int(rating.attrib["count"])  # type: ignore[union-attr]
+                    if thumb is not None and thumb.attrib.get("url"):
+                        v["miniatura"] = thumb.attrib["url"]
+                    videos[vid] = v
+                    order.append(vid)
+                rss_ok = True
+        except Exception:
+            pass
+
+        shorts_order: List[str] = []
+        with contextlib.suppress(Exception):
+            html = HubEngine._http_text(f"https://www.youtube.com/channel/{channel_id}/shorts", headers, timeout)
+            sm = re.search(r'"accessibilityLabel":"([\d.,]+\s*[KMB]?)\s+subscribers?', html) or \
+                re.search(r'"([\d.,]+\s*[KMB]?) subscribers?"', html)
+            if sm:
+                subs = HubEngine._parse_count(sm.group(1))
+                if subs is not None:
+                    out["seguidores"] = subs
+            for vid, acc in re.findall(r'"entityId":"shorts-shelf-item-([\w-]{11})","accessibilityText":"((?:[^"\\]|\\.)*)"', html):
+                v = videos.setdefault(vid, {"id": vid})
+                tm = re.match(r"(.*), ([^,]+ views?) - play Short$", acc)
+                if tm:
+                    v.setdefault("titulo", tm.group(1).encode().decode("unicode_escape", errors="ignore") if "\\u" in tm.group(1) else tm.group(1))
+                    approx = HubEngine._parse_count(tm.group(2))
+                    if approx is not None and "vistas" not in v:
+                        v["vistas"] = approx
+                if vid not in shorts_order:
+                    shorts_order.append(vid)
+
+        if not videos:
+            return out
+
+        # Exact views/likes/date for the newest ones (shorts page lists newest first; RSS too).
+        order = shorts_order + [vid for vid in order if vid not in shorts_order]
+        candidates = order[:HubEngine.MAX_VIDEOS_RECIENTES + 5]
+        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+            futs = {pool.submit(HubEngine._yt_short_page, vid, headers, timeout): vid for vid in candidates}
+            for fut in concurrent.futures.as_completed(futs):
+                with contextlib.suppress(Exception):
+                    page = fut.result()
+                    v = videos[futs[fut]]
+                    for k in ("vistas", "likes"):
+                        if isinstance(page.get(k), int):
+                            v[k] = max(page[k], int(v.get(k) or 0))
+                    if page.get("fecha"):
+                        v["fecha"] = page["fecha"]
+
+        api_key = os.environ.get("YT_API_KEY", "").strip()
+        if api_key and candidates:
+            with contextlib.suppress(Exception):
+                api_url = ("https://www.googleapis.com/youtube/v3/videos?part=statistics&id="
+                           + ",".join(candidates[:50]) + f"&key={api_key}")
+                for item in json.loads(HubEngine._http_text(api_url, {}, timeout)).get("items", []):
+                    stv = item.get("statistics", {})
+                    v = videos.get(item.get("id"))
+                    if v is not None:
+                        for src, dst in (("viewCount", "vistas"), ("likeCount", "likes"), ("commentCount", "comentarios")):
+                            if str(stv.get(src, "")).isdigit():
+                                v[dst] = int(stv[src])
+
+        ordered = sorted(videos.values(), key=lambda v: str(v.get("fecha") or ""), reverse=True)
+        total_views = sum(int(v.get("vistas") or 0) for v in ordered)
+        out["videos_publicados"] = len(ordered)
+        out["reproducciones_totales"] = total_views
+        out["fuente_metricas"] = "youtube_rss_publico" if rss_ok else "youtube_web_publico"
+        out["_videos_detalle"] = [{"publicado": v["fecha"], "vistas": int(v.get("vistas") or 0)} for v in ordered if v.get("fecha")]
+        dates = [v["fecha"] for v in ordered if v.get("fecha")]
+        if dates:
+            out["ultimo_post"] = dates[0][:10]
+        out["videos_recientes"] = [{
+            "id": v["id"],
+            "titulo": str(v.get("titulo") or "")[:120],
+            "fecha": v.get("fecha", ""),
+            "vistas": int(v.get("vistas") or 0),
+            "likes": v.get("likes"),
+            "comentarios": v.get("comentarios"),
+            "url": f"https://www.youtube.com/shorts/{v['id']}",
+            **({"miniatura": v["miniatura"]} if v.get("miniatura") else {"miniatura": f"https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg"}),
+        } for v in ordered[:HubEngine.MAX_VIDEOS_RECIENTES]]
+
+        # Optional official API: exact channel totals beyond the visible window.
+        if api_key:
+            with contextlib.suppress(Exception):
+                api_url = f"https://www.googleapis.com/youtube/v3/channels?part=statistics&id={channel_id}&key={api_key}"
+                stats = (json.loads(HubEngine._http_text(api_url, {}, timeout)).get("items") or [{}])[0].get("statistics", {})
+                if stats:
+                    if not stats.get("hiddenSubscriberCount"):
+                        out["seguidores"] = int(stats.get("subscriberCount", 0))
+                    out["reproducciones_totales"] = max(total_views, int(stats.get("viewCount", 0)))
+                    out["videos_publicados"] = max(len(ordered), int(stats.get("videoCount", 0)))
+                    out["fuente_metricas"] = "youtube_data_api_v3"
+        return out
+
     @staticmethod
     def _probe_public_channel(platform: str, ch_info: Dict[str, Any], timeout: float = 10.0) -> Dict[str, Any]:
         """
@@ -1435,66 +1616,7 @@ class HubEngine:
         out: Dict[str, Any] = {}
         try:
             if platform == "youtube_shorts":
-                channel_id = None
-                m = re.search(r"/channel/(UC[a-zA-Z0-9_-]{16,30})", url)
-                if m:
-                    channel_id = m.group(1)
-                else:
-                    req = urllib.request.Request(url, headers=headers)
-                    with urllib.request.urlopen(req, timeout=timeout) as resp:
-                        html = resp.read(2_000_000).decode("utf-8", errors="ignore")
-                    cm = re.search(r'"externalId"\s*:\s*"(UC[a-zA-Z0-9_-]{16,30})"', html)
-                    if cm:
-                        channel_id = cm.group(1)
-                if channel_id:
-                    rss_url = f"https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}"
-                    req_rss = urllib.request.Request(rss_url, headers=headers)
-                    with urllib.request.urlopen(req_rss, timeout=timeout) as resp_rss:
-                        xml_text = resp_rss.read(250_000).decode("utf-8", errors="ignore")
-                    if "<feed" in xml_text:
-                        root = ET.fromstring(xml_text)
-                        ns = {"atom": "http://www.w3.org/2005/Atom", "media": "http://search.yahoo.com/mrss/"}
-                        entries = root.findall("atom:entry", ns)
-                        views = 0
-                        latest = None
-                        detalle: List[Dict[str, Any]] = []
-                        for entry in entries:
-                            pub_el = entry.find("atom:published", ns)
-                            pub_txt = pub_el.text.strip() if (pub_el is not None and pub_el.text) else None
-                            if pub_txt and latest is None:
-                                latest = pub_txt[:10]
-                            v_views = 0
-                            st_el = entry.find(".//media:statistics", ns)
-                            if st_el is not None and st_el.attrib.get("views"):
-                                with contextlib.suppress(ValueError):
-                                    v_views = int(st_el.attrib["views"])
-                            views += v_views
-                            if pub_txt:
-                                detalle.append({"publicado": pub_txt, "vistas": v_views})
-                        out["videos_publicados"] = len(entries)
-                        out["reproducciones_totales"] = views
-                        out["_videos_detalle"] = detalle
-                        out["fuente_metricas"] = "youtube_rss_publico"
-                        if latest:
-                            out["ultimo_post"] = latest
-                    # Optional official YouTube Data API v3 (free key in env YT_API_KEY):
-                    # exact channel totals (subs, views, videos) beyond the RSS 15-video window.
-                    api_key = os.environ.get("YT_API_KEY", "").strip()
-                    if api_key:
-                        with contextlib.suppress(Exception):
-                            api_url = (
-                                "https://www.googleapis.com/youtube/v3/channels"
-                                f"?part=statistics&id={channel_id}&key={api_key}"
-                            )
-                            with urllib.request.urlopen(api_url, timeout=timeout) as resp_api:
-                                api_data = json.loads(resp_api.read().decode("utf-8", errors="ignore"))
-                            stats = (api_data.get("items") or [{}])[0].get("statistics", {})
-                            if stats:
-                                if not stats.get("hiddenSubscriberCount"):
-                                    out["seguidores"] = int(stats.get("subscriberCount", 0))
-                                out["reproducciones_totales"] = max(views, int(stats.get("viewCount", 0)))
-                                out["videos_publicados"] = max(len(out.get("_videos_detalle", [])), int(stats.get("videoCount", 0)))
-                                out["fuente_metricas"] = "youtube_data_api_v3"
+                out = HubEngine._probe_youtube(url, headers, timeout)
             elif platform in ("instagram_reels", "facebook_reels"):
                 req = urllib.request.Request(url, headers=headers)
                 with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -1546,6 +1668,19 @@ class HubEngine:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             return json.loads(resp.read().decode("utf-8", errors="ignore"))
 
+    @classmethod
+    def _graph_rich(cls, path: str, rich_fields: str, basic_fields: str, token: str) -> Dict[str, Any]:
+        """Asks for the detailed fields; if Meta rejects one of them, falls back to the basic list."""
+        try:
+            return cls._graph_get(path, {"fields": rich_fields, "limit": cls.META_MAX_REELS}, token)
+        except Exception:
+            return cls._graph_get(path, {"fields": basic_fields, "limit": cls.META_MAX_REELS}, token)
+
+    @staticmethod
+    def _caption_title(text: Any, limit: int = 80) -> str:
+        t = " ".join(str(text or "").split())
+        return t if len(t) <= limit else t[:limit - 1].rstrip() + "…"
+
     @staticmethod
     def _graph_error_text(exc: Exception) -> str:
         msg = ""
@@ -1578,6 +1713,7 @@ class HubEngine:
             return {}
         out: Dict[str, Any] = {}
         detalle: List[Dict[str, Any]] = []
+        recientes: List[Dict[str, Any]] = []
         try:
             if platform == "instagram_reels":
                 ig_id = str(ch_info.get("ig_user_id") or "").strip()
@@ -1585,10 +1721,9 @@ class HubEngine:
                     return {}
                 prof = cls._graph_get(ig_id, {"fields": "followers_count,media_count,username"}, token)
                 out["seguidores"] = int(prof.get("followers_count") or 0)
-                media = cls._graph_get(f"{ig_id}/media", {
-                    "fields": "id,media_type,media_product_type,timestamp",
-                    "limit": cls.META_MAX_REELS,
-                }, token)
+                media = cls._graph_rich(f"{ig_id}/media",
+                                        "id,media_type,media_product_type,timestamp,caption,permalink,like_count,comments_count,thumbnail_url",
+                                        "id,media_type,media_product_type,timestamp", token)
                 views = reach = 0
                 reels = [m for m in media.get("data", []) or []
                          if m.get("media_product_type") == "REELS" or m.get("media_type") == "VIDEO"]
@@ -1603,6 +1738,17 @@ class HubEngine:
                     views += vals.get("views", 0)
                     reach += vals.get("reach", 0)
                     detalle.append({"publicado": m.get("timestamp", ""), "vistas": vals.get("views", vals.get("reach", 0))})
+                    recientes.append({
+                        "id": m.get("id", ""),
+                        "titulo": cls._caption_title(m.get("caption")),
+                        "fecha": m.get("timestamp", ""),
+                        "vistas": vals.get("views", vals.get("reach", 0)),
+                        "alcance": vals.get("reach"),
+                        "likes": m.get("like_count"),
+                        "comentarios": m.get("comments_count"),
+                        "url": m.get("permalink") or f"https://www.instagram.com/{prof.get('username', '')}/",
+                        **({"miniatura": m["thumbnail_url"]} if m.get("thumbnail_url") else {}),
+                    })
                 out["videos_publicados"] = len(reels)
                 out["reproducciones_totales"] = views or reach
                 out["alcance_total"] = reach
@@ -1613,9 +1759,10 @@ class HubEngine:
                 page = cls._graph_get(page_id, {"fields": "followers_count,fan_count,access_token"}, token)
                 page_token = page.get("access_token") or token  # system-user token -> page token
                 out["seguidores"] = int(page.get("followers_count") or page.get("fan_count") or 0)
-                reels_resp = cls._graph_get(f"{page_id}/video_reels", {
-                    "fields": "id,created_time", "limit": cls.META_MAX_REELS,
-                }, page_token)
+                reels_resp = cls._graph_rich(f"{page_id}/video_reels",
+                                             "id,created_time,description,permalink_url,picture,"
+                                             "likes.summary(true).limit(0),comments.summary(true).limit(0)",
+                                             "id,created_time", page_token)
                 reels = reels_resp.get("data", []) or []
                 views = reach = 0
                 avisos: List[str] = []
@@ -1640,6 +1787,19 @@ class HubEngine:
                     # for Reels (#100, verified 2026-12-15), so FB only reports plays.
                     views += plays or 0
                     detalle.append({"publicado": r.get("created_time", ""), "vistas": plays or 0})
+                    link = str(r.get("permalink_url") or "")
+                    if link.startswith("/"):
+                        link = "https://www.facebook.com" + link
+                    recientes.append({
+                        "id": r.get("id", ""),
+                        "titulo": cls._caption_title(r.get("description")),
+                        "fecha": r.get("created_time", ""),
+                        "vistas": plays or 0,
+                        "likes": ((r.get("likes") or {}).get("summary") or {}).get("total_count"),
+                        "comentarios": ((r.get("comments") or {}).get("summary") or {}).get("total_count"),
+                        "url": link or f"https://www.facebook.com/reel/{r.get('id', '')}",
+                        **({"miniatura": r["picture"]} if r.get("picture") else {}),
+                    })
                 if avisos:
                     out["meta_aviso"] = "; ".join(dict.fromkeys(avisos))[:300]
                 out["videos_publicados"] = len(reels)
@@ -1652,6 +1812,8 @@ class HubEngine:
         if dates:
             out["ultimo_post"] = dates[0][:10]
         out["_videos_detalle"] = detalle
+        recientes.sort(key=lambda v: str(v.get("fecha") or ""), reverse=True)
+        out["videos_recientes"] = recientes[:cls.MAX_VIDEOS_RECIENTES]
         out["fuente_metricas"] = "meta_graph_api"
         return out
 
@@ -1667,6 +1829,49 @@ class HubEngine:
                 fallback["meta_error"] = res["meta_error"]
             return fallback
         return cls._probe_public_channel(platform, ch_info)
+
+    def _load_comments_index(self) -> Dict[str, List[Dict[str, Any]]]:
+        """
+        data/comentarios_pendientes.json (written by scripts/bandeja_comentarios.py) indexed by the
+        video link, so each video shows the real comment texts the inbox already collected.
+        """
+        path = os.path.join(os.path.dirname(os.path.abspath(self.storage.file_path)), "comentarios_pendientes.json")
+        index: Dict[str, List[Dict[str, Any]]] = {}
+        with contextlib.suppress(Exception):
+            with open(path, "r", encoding="utf-8") as fh:
+                data = json.load(fh)
+            for bucket in ("preguntas_reales", "quejas_hate", "bot_link"):
+                for c in data.get(bucket, []) or []:
+                    link = self._norm_link(c.get("permalink"))
+                    if link and str(c.get("texto") or "").strip():
+                        index.setdefault(link, []).append({
+                            "autor": c.get("autor", ""), "texto": str(c.get("texto"))[:300],
+                            "fecha": c.get("fecha", ""), "tipo": c.get("tipo", ""),
+                        })
+        return index
+
+    @staticmethod
+    def _norm_link(url: Any) -> str:
+        u = str(url or "").strip().lower().split("?")[0].rstrip("/")
+        return u.replace("://facebook.com", "://www.facebook.com").replace("://instagram.com", "://www.instagram.com")
+
+    @classmethod
+    def _attach_comment_texts(cls, videos: List[Dict[str, Any]], index: Dict[str, List[Dict[str, Any]]]) -> List[Dict[str, Any]]:
+        out = []
+        for v in videos:
+            v = dict(v)
+            link = cls._norm_link(v.get("url"))
+            vid = str(v.get("id") or "")
+            texts = index.get(link) or []
+            if not texts and vid:
+                texts = [c for k, lst in index.items() if vid in k for c in lst]
+            if texts:
+                texts = sorted(texts, key=lambda c: str(c.get("fecha") or ""), reverse=True)[:10]
+                v["comentarios_texto"] = texts
+                if not isinstance(v.get("comentarios"), int) or v["comentarios"] < len(texts):
+                    v["comentarios"] = len(texts)
+            out.append(v)
+        return out
 
     @staticmethod
     def _today_sv() -> str:
@@ -1816,6 +2021,7 @@ class HubEngine:
                         if probe_live:
                             probe_jobs.append((ch_info, ch_key, meta_token))
 
+            comments_index = self._load_comments_index() if probe_live else {}
             if probe_live and probe_jobs:
                 with concurrent.futures.ThreadPoolExecutor(max_workers=9) as pool:
                     fut_map = {
@@ -1839,9 +2045,15 @@ class HubEngine:
                                 ch_info.pop("meta_aviso", None)
                             if isinstance(live_res.get("alcance_total"), int):
                                 ch_info["alcance_total"] = live_res["alcance_total"]
-                            for k in ("seguidores", "reproducciones_totales", "videos_publicados"):
+                            for k in ("reproducciones_totales", "videos_publicados"):
                                 if isinstance(live_res.get(k), int):
                                     ch_info[k] = max(int(ch_info.get(k) or 0), live_res[k])
+                            # Followers can go down: a real reading (> 0) replaces the old one.
+                            if isinstance(live_res.get("seguidores"), int) and live_res["seguidores"] > 0:
+                                ch_info["seguidores"] = live_res["seguidores"]
+                            if isinstance(live_res.get("videos_recientes"), list) and live_res["videos_recientes"]:
+                                ch_info["videos_recientes"] = self._attach_comment_texts(
+                                    live_res["videos_recientes"], comments_index)
                             if live_res.get("ultimo_post"):
                                 ch_info["ultimo_post"] = live_res["ultimo_post"]
 
