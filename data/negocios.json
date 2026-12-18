@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "updated_at": "2026-12-18T04:56:56.546892+00:00",
+  "updated_at": "2026-12-18T07:11:15.684225+00:00",
   "total_businesses": 9,
   "businesses": [
     {
@@ -36,38 +36,137 @@
           "handle": "@SteamFurPro",
           "canal_url": "https://www.youtube.com/channel/UCpJo7z99cTA1DFC36nK0Zng",
           "estado": "activo",
-          "seguidores": 0,
-          "reproducciones_totales": 1501,
+          "seguidores": 2,
+          "reproducciones_totales": 1541,
           "videos_publicados": 3,
-          "ultimo_post": "2026-12-18",
-          "ultimo_sondeo": "2026-12-18T04:56:51.266557+00:00",
-          "fuente_metricas": "youtube_rss_publico"
+          "ultimo_post": "2026-12-17",
+          "ultimo_sondeo": "2026-12-18T07:11:11.805878+00:00",
+          "fuente_metricas": "youtube_rss_publico",
+          "videos_recientes": [
+            {
+              "id": "nCyL2vmCBps",
+              "titulo": "Gentle Steam Grooming Brush for Shedding Pets #shorts",
+              "fecha": "2026-12-17T17:00:00-08:00",
+              "vistas": 96,
+              "likes": 5,
+              "comentarios": null,
+              "url": "https://www.youtube.com/shorts/nCyL2vmCBps",
+              "miniatura": "https://i3.ytimg.com/vi/nCyL2vmCBps/hqdefault.jpg"
+            },
+            {
+              "id": "rUUa4Nl-T3g",
+              "titulo": "3-in-1 Steam Brush That Cats Actually Love #shorts",
+              "fecha": "2026-12-16T17:00:24-08:00",
+              "vistas": 1346,
+              "likes": 8,
+              "comentarios": null,
+              "url": "https://www.youtube.com/shorts/rUUa4Nl-T3g",
+              "miniatura": "https://i3.ytimg.com/vi/rUUa4Nl-T3g/hqdefault.jpg"
+            },
+            {
+              "id": "P8ZQXQRmChQ",
+              "titulo": "Watch Cool Ultrasonic Mist Peel Cat Hair in ONE Clean Piece #shorts",
+              "fecha": "2026-12-15T08:15:10-08:00",
+              "vistas": 99,
+              "likes": 0,
+              "comentarios": null,
+              "url": "https://www.youtube.com/shorts/P8ZQXQRmChQ",
+              "miniatura": "https://i1.ytimg.com/vi/P8ZQXQRmChQ/hqdefault.jpg"
+            }
+          ]
         },
         "instagram_reels": {
           "handle": "@steamfurpro",
           "canal_url": "https://www.instagram.com/steamfurpro",
           "estado": "activo",
           "seguidores": 0,
-          "reproducciones_totales": 123,
+          "reproducciones_totales": 124,
           "videos_publicados": 3,
           "ultimo_post": "2026-12-18",
-          "ultimo_sondeo": "2026-12-18T04:56:51.266557+00:00",
+          "ultimo_sondeo": "2026-12-18T07:11:11.805878+00:00",
           "fuente_metricas": "meta_graph_api",
           "ig_user_id": "17841426080611526",
-          "alcance_total": 113
+          "alcance_total": 114,
+          "videos_recientes": [
+            {
+              "id": "18510279406102543",
+              "titulo": "Tired of pet hair flying everywhere when brushing? Comment LINK and I'll send y…",
+              "fecha": "2026-12-18T00:31:17+0000",
+              "vistas": 1,
+              "alcance": 4,
+              "likes": 0,
+              "comentarios": 0,
+              "url": "https://www.instagram.com/reel/DhEeJmgK8ik/",
+              "miniatura": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/958463357_18134525587869354_6510472778814700343_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=cZxZx8iCilQQ7kNvwHJBCYb&_nc_oc=Adph3fGjKKE9OlvUSq6FS4csVWbQ1L3SVdGLPr_5FYVBusTgzsm9DgFZ2c3G5g7Aa4U&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=2cOImaMkW_0KrdNkUOraWw&_nc_tpa=Q5bMBQIUe_QPT_2UNMUBF5nOJE2DUikEJC3uaGOjnKq4k-qLkyB3lHIFRfKBUdklBNhJgIzmI-rlIvFnBQ&_nc_ct=FQQlBhUKLDwVChUEAAAA&oh=00_AQW8c0MZ39tcaAUFEx3SqTZentTTDBhMzWCTg-IFufqGnA&oe=6B2A9DE6"
+            },
+            {
+              "id": "17904412005615253",
+              "titulo": "Cat parents, would your cat sit still for this? Comment LINK and I'll send you…",
+              "fecha": "2026-12-17T00:31:10+0000",
+              "vistas": 115,
+              "alcance": 103,
+              "likes": 0,
+              "comentarios": 0,
+              "url": "https://www.instagram.com/reel/DhB5WLXFSUi/",
+              "miniatura": "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-15/958463600_18134369320869354_2600040713787303668_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=swSM_qTo8V4Q7kNvwE_mzR_&_nc_oc=Ador1_tKKz_59wVwTI6GYlWVGKpy1c_KFfw-c2E-ar3sR3ini56U4QFj3eJpVcLq4bY&_nc_zt=23&_nc_ht=scontent-sea5-2.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=2cOImaMkW_0KrdNkUOraWw&_nc_tpa=Q5bMBQIpzK45rEVmh3_l6E4WZ_aFzhyV24hJBqccMMBqsJZjgeWZPIx71rz7TOPZmdnL-HQpZl9_4RERQg&_nc_ct=FQQlBhUKLDwVChUEAAAA&oh=00_AQVT95XBNQQthocrgGPYcTFNrNtQ8VkjEV0HYZ7NT6fSfA&oe=6B2A9FC8"
+            },
+            {
+              "id": "18188344204438930",
+              "titulo": "No more flying pet hair on black clothes or living room couches 🐾✨ SteamFur Pro…",
+              "fecha": "2026-12-15T16:01:10+0000",
+              "vistas": 8,
+              "alcance": 7,
+              "likes": 0,
+              "comentarios": 0,
+              "url": "https://www.instagram.com/reel/Dg-aLIjI3Gn/",
+              "miniatura": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/958682986_18134141869869354_6617846613421060579_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=L18z1wVCUzQQ7kNvwHsYa34&_nc_oc=Adp69oFzdTRguQhhKeIYDZbhGaZgqWSaIfwiAZsXRNDsDE1qVI8lSS1vPIG44cYz42c&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=2cOImaMkW_0KrdNkUOraWw&_nc_tpa=Q5bMBQKTVn_2A4UetHh9whqhQTkSAxliWagGZppVTGbaatH--UVHxq2ISCmBxDmtwhpVFVkKkMpZoy_EYQ&_nc_ct=FQQlBhUKLDwVChUEAAAA&oh=00_AQUuMhCgA9zKRpgb94KjM2EQQawYCRjf6cQqzztdDZZY_g&oe=6B2AB7E0"
+            }
+          ]
         },
         "facebook_reels": {
           "handle": "SteamFur Pro",
           "canal_url": "https://www.facebook.com/1347536081770971",
           "estado": "activo",
           "seguidores": 0,
-          "reproducciones_totales": 274,
+          "reproducciones_totales": 314,
           "videos_publicados": 3,
           "ultimo_post": "2026-12-18",
-          "ultimo_sondeo": "2026-12-18T04:56:51.266557+00:00",
+          "ultimo_sondeo": "2026-12-18T07:11:11.805878+00:00",
           "fuente_metricas": "meta_graph_api",
           "fb_page_id": "1347536081770971",
-          "alcance_total": 0
+          "alcance_total": 0,
+          "videos_recientes": [
+            {
+              "id": "1731555368630827",
+              "titulo": "Tired of pet hair flying everywhere when brushing? Comment LINK and I'll send y…",
+              "fecha": "2026-12-18T00:31:04+0000",
+              "vistas": 118,
+              "likes": 0,
+              "comentarios": 0,
+              "url": "https://www.facebook.com/reel/1731555368630827/",
+              "miniatura": "https://scontent-sea5-1.xx.fbcdn.net/v/t15.5256-10/969307188_1858561815292226_2091052997013498407_n.jpg?stp=dst-jpg_p160x160_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=810293&_nc_ohc=VwyeXbyEVbsQ7kNvwFM1epe&_nc_oc=Adqb4VSNe6dwgk_y3_mIoOJDxJN28RY0Yrg-Dfs1NvyJz92th8TXY5AXpgkM5DxqiTE&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=ADk9D8YEAAAA&_nc_gid=raYTr1XYnclmz1iUv6p0QA&_nc_tpa=Q5bMBQIFw4igk3fyHQcSYYUAINbJHfYU8BHCAlVu_qmu3NZARzbwoq8sDkB4SmLciH3N7Naudpt27DsNrg&oh=00_AQW5ieaqmiboJr17azvo_Vt_SzZNkp6DIdyqL-opL7gogw&oe=6B2ACB0F"
+            },
+            {
+              "id": "4100183276953607",
+              "titulo": "Cat parents, would your cat sit still for this? Comment LINK and I'll send you…",
+              "fecha": "2026-12-17T00:31:00+0000",
+              "vistas": 194,
+              "likes": 0,
+              "comentarios": 0,
+              "url": "https://www.facebook.com/reel/4100183276953607/",
+              "miniatura": "https://scontent-sea5-1.xx.fbcdn.net/v/t15.5256-10/958161331_4634504506861078_6163927937710368902_n.jpg?stp=dst-jpg_p160x160_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=810293&_nc_ohc=vJZoBfeMniMQ7kNvwEPQLiR&_nc_oc=Adop09U67vJ8fufMngNyVQHg8tVbjDxVkowD-SF7Sra8G_cSIwG6O_uKT8Nh0fdz3lk&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=ADk9D8YEAAAA&_nc_gid=raYTr1XYnclmz1iUv6p0QA&_nc_tpa=Q5bMBQJS5Zb51ajQuHmNUU1QnchhxRNE6cHQFEe_HlNyv2o-phRpctR8lRwwaaOBK3z8AdH6r-dalbuI-w&oh=00_AQVMnOc4JLAKx6cBJKSiSKRa3YIkKz81Q_GWmrDdzWn62A&oe=6B2A9E1C"
+            },
+            {
+              "id": "1148942954420190",
+              "titulo": "No more flying pet hair on black clothes or living room couches 🐾✨ SteamFur Pro…",
+              "fecha": "2026-12-15T16:00:50+0000",
+              "vistas": 2,
+              "likes": 0,
+              "comentarios": 0,
+              "url": "https://www.facebook.com/reel/1148942954420190/",
+              "miniatura": "https://scontent-sea5-1.xx.fbcdn.net/v/t15.5256-10/958158975_1822496775703986_925338611827939730_n.jpg?stp=dst-jpg_p160x160_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=810293&_nc_ohc=61LkkQvUNi8Q7kNvwHkgg9t&_nc_oc=AdqmG95ztAnaAGW4Tb4tt2QfWt0jIQGzHz6knuyq-Pnkr6MaFxOcw5_P5F-FekmS_z0&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=ADk9D8YEAAAA&_nc_gid=raYTr1XYnclmz1iUv6p0QA&_nc_tpa=Q5bMBQI4_zWERg8dZixfdEYIK_BIfuX80PiKzvNzQKQsf7LapRBEx9qqGum-IJlParUpAkWFEa1dK28nfg&oh=00_AQUX9RSpzELtil6LevJETFKp4XvMiY1QzvEsPiWCDubYjA&oe=6B2AA05E"
+            }
+          ]
         }
       },
       "credenciales_aisladas": {
@@ -83,15 +182,15 @@
         }
       },
       "metricas_resumen": {
-        "videos_hoy": 3,
-        "vistas_hoy": 1177,
+        "videos_hoy": 0,
+        "vistas_hoy": 81,
         "clics_tienda_hoy": 0,
-        "vistas_ultimos_7_dias": 1877,
+        "vistas_ultimos_7_dias": 1958,
         "tasa_conversion_bio_pct": 0.0,
         "dias_sin_publicar": 0,
         "account_health_score": 92.5,
         "health_status": "optimo",
-        "vistas_totales": 1898,
+        "vistas_totales": 1979,
         "videos_totales": 9
       },
       "historial_metricas": [
@@ -117,6 +216,14 @@
           "vistas": 1177,
           "videos_publicados": 3,
           "vistas_totales_acum": 1898,
+          "videos_totales_acum": 9
+        },
+        {
+          "fecha": "2026-12-18",
+          "fuente": "centinela_sonda",
+          "vistas": 81,
+          "videos_publicados": 0,
+          "vistas_totales_acum": 1979,
           "videos_totales_acum": 9
         }
       ],
@@ -156,8 +263,8 @@
       ],
       "status": "activo",
       "created_at": "2026-09-20T12:00:00Z",
-      "updated_at": "2026-12-18T04:56:51.266557+00:00",
-      "refreshed_at": "2026-12-18T04:56:51.266557+00:00",
+      "updated_at": "2026-12-18T07:11:11.805878+00:00",
+      "refreshed_at": "2026-12-18T07:11:11.805878+00:00",
       "warmup_day": 5,
       "meta_ids": {
         "business_id": "1445006250859200",
@@ -200,24 +307,91 @@
           "canal_url": "https://www.youtube.com/channel/UCZFEEyOLQf2s9k-TAvz60jA",
           "estado": "activo",
           "seguidores": 0,
-          "reproducciones_totales": 124,
+          "reproducciones_totales": 166,
           "videos_publicados": 3,
-          "ultimo_post": "2026-12-18",
-          "ultimo_sondeo": "2026-12-18T04:56:51.266557+00:00",
-          "fuente_metricas": "youtube_rss_publico"
+          "ultimo_post": "2026-12-17",
+          "ultimo_sondeo": "2026-12-18T07:11:11.805878+00:00",
+          "fuente_metricas": "youtube_rss_publico",
+          "videos_recientes": [
+            {
+              "id": "-mr8uv_JE9Q",
+              "titulo": "Ultrasonic Water Resonance Plaque Cleaner at Home #shorts",
+              "fecha": "2026-12-17T17:00:33-08:00",
+              "vistas": 35,
+              "likes": 0,
+              "comentarios": null,
+              "url": "https://www.youtube.com/shorts/-mr8uv_JE9Q",
+              "miniatura": "https://i2.ytimg.com/vi/-mr8uv_JE9Q/hqdefault.jpg"
+            },
+            {
+              "id": "agf5J1kKBaU",
+              "titulo": "At-Home Ultrasonic Plaque Remover Tool #shorts",
+              "fecha": "2026-12-16T17:00:17-08:00",
+              "vistas": 95,
+              "likes": 0,
+              "comentarios": null,
+              "url": "https://www.youtube.com/shorts/agf5J1kKBaU",
+              "miniatura": "https://i2.ytimg.com/vi/agf5J1kKBaU/hqdefault.jpg"
+            },
+            {
+              "id": "T02Zjv8fs3A",
+              "titulo": "37kHz Ultrasonic Scaler Transformation vs Stubborn Coffee Stains #shorts",
+              "fecha": "2026-12-15T08:15:01-08:00",
+              "vistas": 36,
+              "likes": 0,
+              "comentarios": null,
+              "url": "https://www.youtube.com/shorts/T02Zjv8fs3A",
+              "miniatura": "https://i1.ytimg.com/vi/T02Zjv8fs3A/hqdefault.jpg"
+            }
+          ]
         },
         "instagram_reels": {
           "handle": "@ultrasmilepro.us",
           "canal_url": "https://www.instagram.com/ultrasmilepro.us",
           "estado": "activo",
           "seguidores": 0,
-          "reproducciones_totales": 14,
+          "reproducciones_totales": 121,
           "videos_publicados": 3,
           "ultimo_post": "2026-12-18",
-          "ultimo_sondeo": "2026-12-18T04:56:51.266557+00:00",
+          "ultimo_sondeo": "2026-12-18T07:11:11.805878+00:00",
           "fuente_metricas": "meta_graph_api",
           "ig_user_id": "17841425928504903",
-          "alcance_total": 15
+          "alcance_total": 114,
+          "videos_recientes": [
+            {
+              "id": "17912259219398277",
+              "titulo": "Want the price and official link? Comment LINK and I'll DM you both right away.…",
+              "fecha": "2026-12-18T00:31:23+0000",
+              "vistas": 114,
+              "alcance": 107,
+              "likes": 0,
+              "comentarios": 0,
+              "url": "https://www.instagram.com/reel/DhEeJDVHI9u/",
+              "miniatura": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/969805902_18129446665864284_357637527998711593_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=JlnBlBXMr0wQ7kNvwHlhP_L&_nc_oc=Adp3LaaJpdE4sbHa8lTNekLimmQwE-Sx6GlgIkzIFsReYZp9AMIkieUKeCO_T4CV7gk&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=vPQeZxVQLkCpenSQL3hTaA&_nc_tpa=Q5bMBQKrh9del8E2s-5z58aiUcmRiNlM0FUFl2eEP2-o4-I1NS-Akm5Dx4bsP8WbeDsfE0pY7F37jj8ooQ&_nc_ct=FQQlBhUKLDwVChUEAAAA&oh=00_AQX0Mrj6_yZPXzvfLxH8NJIeddYxz3TSc9dyYRTpMHnTTQ&oe=6B2A9BA0"
+            },
+            {
+              "id": "18088384952713831",
+              "titulo": "Interested in getting one? Comment LINK and I'll send you the product page and…",
+              "fecha": "2026-12-17T00:31:24+0000",
+              "vistas": 5,
+              "alcance": 5,
+              "likes": 0,
+              "comentarios": 0,
+              "url": "https://www.instagram.com/reel/DhB5WHjDNV1/",
+              "miniatura": "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-15/958294766_18129250168864284_8843214223543923206_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=0UTN_LJe7lUQ7kNvwFSuw4p&_nc_oc=AdojEfWtPDQuhypRqA03qUBcYXw2cT1yb1-LYEMvs2d7B90524QeRxcv2Ner_llBSHc&_nc_zt=23&_nc_ht=scontent-sea5-2.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=vPQeZxVQLkCpenSQL3hTaA&_nc_tpa=Q5bMBQIGXtKndiVRVIHugkvWIBRb135JDP3c0JNibH4m0E_nKE7aMASt7SX9Ho4jba1w-A55L587abGJRQ&_nc_ct=FQQlBhUKLDwVChUEAAAA&oh=00_AQV_ZJv58sv_4S599wQ5cAQYorXlWa73oZLJEuiEaAZYAg&oe=6B2A95BC"
+            },
+            {
+              "id": "18123599432121173",
+              "titulo": "Lift stubborn coffee, tea, and tartar buildup safely at your bathroom mirror 🦷✨…",
+              "fecha": "2026-12-15T16:01:14+0000",
+              "vistas": 2,
+              "alcance": 2,
+              "likes": 0,
+              "comentarios": 0,
+              "url": "https://www.instagram.com/reel/Dg-aKnolM1h/",
+              "miniatura": "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-15/958331084_18128971363864284_3297538895504755820_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=hEg4q5cApwYQ7kNvwGX9aAm&_nc_oc=Adr2Jas1l60kF8TQiLqFVGeAmT7Y2CwTWmtHI65lXDKJUiNlLMObfCkP53pP8jChM9w&_nc_zt=23&_nc_ht=scontent-sea5-2.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=vPQeZxVQLkCpenSQL3hTaA&_nc_tpa=Q5bMBQIEelLsZbowJtccxmDgIK-CM6Wl_bTjAbrpgvmvJeYo2SJq4WdvbfYTPX8AW4P81_w2i27aoTDmVg&_nc_ct=FQQlBhUKLDwVChUEAAAA&oh=00_AQVln2aL2k7GUQ_70YrO7FMcnzF-oMmhwMXZle6mG8lY8A&oe=6B2AC0D5"
+            }
+          ]
         },
         "facebook_reels": {
           "handle": "UltraSmile Pro",
@@ -227,10 +401,42 @@
           "reproducciones_totales": 53,
           "videos_publicados": 3,
           "ultimo_post": "2026-12-18",
-          "ultimo_sondeo": "2026-12-18T04:56:51.266557+00:00",
+          "ultimo_sondeo": "2026-12-18T07:11:11.805878+00:00",
           "fuente_metricas": "meta_graph_api",
           "fb_page_id": "1500320079822815",
-          "alcance_total": 0
+          "alcance_total": 0,
+          "videos_recientes": [
+            {
+              "id": "1517760390201813",
+              "titulo": "Want the price and official link? Comment LINK and I'll DM you both right away.…",
+              "fecha": "2026-12-18T00:31:00+0000",
+              "vistas": 50,
+              "likes": 0,
+              "comentarios": 0,
+              "url": "https://www.facebook.com/reel/1517760390201813/",
+              "miniatura": "https://scontent-sea5-1.xx.fbcdn.net/v/t15.5256-10/960389197_1537204511656151_7989860086382912046_n.jpg?stp=dst-jpg_p160x160_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=810293&_nc_ohc=5Zk6HGkpMQgQ7kNvwEQ1lTP&_nc_oc=AdoNJWkUaFNxdE4TQYA4EMYBCFbPzfgwp4d9C8YTD-i96gH1EFPzkokVeye-zPIqpvo&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=ADk9D8YEAAAA&_nc_gid=sY6aUbyBi5n0s2l4gRBovw&_nc_tpa=Q5bMBQJ3KELZ4neJRY_UUhoxBG_krTRufXaNVew0Jr6DYzq8_6ssaPsaZbV5b_XsTzutqP_LyAAzbBUR-w&oh=00_AQVHUVY0fy9gt3vQnZl9m3ke_ZJsD7fDZbF5_EgzDm0j7g&oe=6B2AB0DD"
+            },
+            {
+              "id": "2245865289326439",
+              "titulo": "Interested in getting one? Comment LINK and I'll send you the product page and…",
+              "fecha": "2026-12-17T00:31:00+0000",
+              "vistas": 0,
+              "likes": 0,
+              "comentarios": 0,
+              "url": "https://www.facebook.com/reel/2245865289326439/",
+              "miniatura": "https://scontent-sea5-1.xx.fbcdn.net/v/t15.5256-10/967736930_1335737868689853_6763140165840197514_n.jpg?stp=dst-jpg_p160x160_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=810293&_nc_ohc=uEVU9tIGPCQQ7kNvwGcfULq&_nc_oc=AdqgGsALZtpq0w4m7j6XVRMVwwdkT6R2Wsvfw2tz5K3r0cc20KSbEV-ZBBwaXOX2aYc&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=ADk9D8YEAAAA&_nc_gid=sY6aUbyBi5n0s2l4gRBovw&_nc_tpa=Q5bMBQLK53pnzm9-JQDq6uBMxhYPb_CDvjc44hktzRNhfR58WmbGP759RQV5A-ab_an53vD6K5giJ7MX9g&oh=00_AQUQ3Mt9KgjQ3q_LyMVw2O5lz_ZKyXxwLQBZ63aNwwlmMg&oe=6B2AB867"
+            },
+            {
+              "id": "1068495892945839",
+              "titulo": "Lift stubborn coffee, tea, and tartar buildup safely at your bathroom mirror 🦷✨…",
+              "fecha": "2026-12-15T16:00:50+0000",
+              "vistas": 3,
+              "likes": 0,
+              "comentarios": 0,
+              "url": "https://www.facebook.com/reel/1068495892945839/",
+              "miniatura": "https://scontent-sea5-2.xx.fbcdn.net/v/t15.5256-10/961409911_1866520731124006_2097945546818395457_n.jpg?stp=dst-jpg_p160x160_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=810293&_nc_ohc=C34Vuh8wuG4Q7kNvwHvTHVR&_nc_oc=Ado5q6vf5_jZGaaJHdgENvvldTC4x9dqj4O-LZj52vrleTZzPxEuCsmHWhbhnxBNlnU&_nc_zt=23&_nc_ht=scontent-sea5-2.xx&edm=ADk9D8YEAAAA&_nc_gid=sY6aUbyBi5n0s2l4gRBovw&_nc_tpa=Q5bMBQLCql2vznQiebCHmoV4np0q2_MNlV5DL7nFdgSN1Azy7SyBAixulIhCFtMRYDiIhbl3kjD80xx-3g&oh=00_AQXqz_mitsR_M2x_J8H-KfGZ0Myx6nI4cpz-s-YmJ1nFPA&oe=6B2AB25A"
+            }
+          ]
         }
       },
       "credenciales_aisladas": {
@@ -246,15 +452,15 @@
         }
       },
       "metricas_resumen": {
-        "videos_hoy": 3,
-        "vistas_hoy": 163,
+        "videos_hoy": 0,
+        "vistas_hoy": 149,
         "clics_tienda_hoy": 0,
-        "vistas_ultimos_7_dias": 179,
+        "vistas_ultimos_7_dias": 328,
         "tasa_conversion_bio_pct": 0.0,
         "dias_sin_publicar": 0,
         "account_health_score": 92.5,
         "health_status": "optimo",
-        "vistas_totales": 191,
+        "vistas_totales": 340,
         "videos_totales": 9
       },
       "historial_metricas": [
@@ -280,6 +486,14 @@
           "vistas": 163,
           "videos_publicados": 3,
           "vistas_totales_acum": 191,
+          "videos_totales_acum": 9
+        },
+        {
+          "fecha": "2026-12-18",
+          "fuente": "centinela_sonda",
+          "vistas": 149,
+          "videos_publicados": 0,
+          "vistas_totales_acum": 340,
           "videos_totales_acum": 9
         }
       ],
@@ -319,8 +533,8 @@
       ],
       "status": "activo",
       "created_at": "2026-09-21T12:00:00Z",
-      "updated_at": "2026-12-18T04:56:51.266557+00:00",
-      "refreshed_at": "2026-12-18T04:56:51.266557+00:00",
+      "updated_at": "2026-12-18T07:11:11.805878+00:00",
+      "refreshed_at": "2026-12-18T07:11:11.805878+00:00",
       "warmup_day": 5,
       "meta_ids": {
         "business_id": "2229391277924598",
@@ -363,37 +577,136 @@
           "canal_url": "https://www.youtube.com/channel/UCe9UbsuzMXT6hzonYsTd7HA",
           "estado": "activo",
           "seguidores": 0,
-          "reproducciones_totales": 311,
+          "reproducciones_totales": 354,
           "videos_publicados": 3,
-          "ultimo_post": "2026-12-18",
-          "ultimo_sondeo": "2026-12-18T04:56:51.266557+00:00",
-          "fuente_metricas": "youtube_rss_publico"
+          "ultimo_post": "2026-12-17",
+          "ultimo_sondeo": "2026-12-18T07:11:11.805878+00:00",
+          "fuente_metricas": "youtube_rss_publico",
+          "videos_recientes": [
+            {
+              "id": "9VqKxm1JhPs",
+              "titulo": "ASMR Inflatable Lumbar Support Belt — Manual Air Pump #shorts",
+              "fecha": "2026-12-17T17:00:32-08:00",
+              "vistas": 220,
+              "likes": 1,
+              "comentarios": null,
+              "url": "https://www.youtube.com/shorts/9VqKxm1JhPs",
+              "miniatura": "https://i2.ytimg.com/vi/9VqKxm1JhPs/hqdefault.jpg"
+            },
+            {
+              "id": "v_kxySZIQog",
+              "titulo": "Inflatable Lower Back Decompression Belt (No Cords) #shorts",
+              "fecha": "2026-12-16T17:00:06-08:00",
+              "vistas": 85,
+              "likes": 0,
+              "comentarios": null,
+              "url": "https://www.youtube.com/shorts/v_kxySZIQog",
+              "miniatura": "https://i3.ytimg.com/vi/v_kxySZIQog/hqdefault.jpg"
+            },
+            {
+              "id": "V4fZamMljp4",
+              "titulo": "Why Elastic Back Braces Fail vs Vertical Air-Column Decompression #shorts",
+              "fecha": "2026-12-15T08:15:22-08:00",
+              "vistas": 49,
+              "likes": 0,
+              "comentarios": null,
+              "url": "https://www.youtube.com/shorts/V4fZamMljp4",
+              "miniatura": "https://i3.ytimg.com/vi/V4fZamMljp4/hqdefault.jpg"
+            }
+          ]
         },
         "instagram_reels": {
           "handle": "@spinereliefpro.us",
           "canal_url": "https://www.instagram.com/spinereliefpro.us",
           "estado": "activo",
           "seguidores": 0,
-          "reproducciones_totales": 149,
+          "reproducciones_totales": 181,
           "videos_publicados": 3,
           "ultimo_post": "2026-12-18",
-          "ultimo_sondeo": "2026-12-18T04:56:51.266557+00:00",
+          "ultimo_sondeo": "2026-12-18T07:11:11.805878+00:00",
           "fuente_metricas": "meta_graph_api",
           "ig_user_id": "17841456435452383",
-          "alcance_total": 142
+          "alcance_total": 152,
+          "videos_recientes": [
+            {
+              "id": "18100244099153273",
+              "titulo": "Sitting at a desk or driving all day? Comment SIZE and I'll DM you the waist fi…",
+              "fecha": "2026-12-18T00:31:39+0000",
+              "vistas": 31,
+              "alcance": 9,
+              "likes": 1,
+              "comentarios": 0,
+              "url": "https://www.instagram.com/reel/DhEeJrFj0xm/",
+              "miniatura": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/958164401_18004665764881182_7274469865432694323_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=Yps8UiouPhAQ7kNvwF8L-pA&_nc_oc=Ado5yAO6YNMfeloPj2Md9KCyXQYwBDIZRlC5yXuWi9zBclsnqx_cKctdhAYCVlv53po&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=0hRqpNY8ypPtdmQKQhtRIQ&_nc_tpa=Q5bMBQIy-SZj6siVJdXATp1QVEDRJ2uoBMZvnwE2FyXiUm65xMHXf6szqUWugVwiW1SBxkhfUgoQrI21Iw&_nc_ct=FQQlBhUKLDwVChUEAAAA&oh=00_AQVj0ukorj-R3w7dTKR5ucOE5Rf4i1IIwPDI5wOTBUWZGQ&oe=6B2AA8C1"
+            },
+            {
+              "id": "17921978019554476",
+              "titulo": "Not sure it fits your waist? Comment SIZE and I'll DM you the measurements and…",
+              "fecha": "2026-12-17T00:31:19+0000",
+              "vistas": 30,
+              "alcance": 41,
+              "likes": 0,
+              "comentarios": 0,
+              "url": "https://www.instagram.com/reel/DhB5UWiiqVU/",
+              "miniatura": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/958369972_18004488344881182_5755059476535541391_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=IhZHbdlxfP0Q7kNvwE5XWSY&_nc_oc=AdqNUDROBWfg7yLEbiWWOHrFFv6BAcxuaGNl86w7o6f2RgGkZ3swwu4kJ35FEyumI0Q&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=0hRqpNY8ypPtdmQKQhtRIQ&_nc_tpa=Q5bMBQJ6Gqgd85xJvP_DSQKhclD3DssTZ3W5hCDrBjfrokV5LYUi8od2vmyEw43CHEgiYDxftIp1K4-Mig&_nc_ct=FQQlBhUKLDwVChUEAAAA&oh=00_AQXnuqxlNtN2s_PimqakQFiI9BR18CzrpkBM7ZVl9_AnTg&oe=6B2AA4FB"
+            },
+            {
+              "id": "17896571955686665",
+              "titulo": "Elastic back braces only squeeze your waist — vertical air columns physically l…",
+              "fecha": "2026-12-15T16:01:08+0000",
+              "vistas": 120,
+              "alcance": 102,
+              "likes": 1,
+              "comentarios": 0,
+              "url": "https://www.instagram.com/reel/Dg-aKLGDL9W/",
+              "miniatura": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/958298091_18004252565881182_191729207854769673_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=51vGeQSOHFUQ7kNvwHWYzLZ&_nc_oc=AdqX8m3a0S92XAAQP594yUtIZav9lnn8lN1v_kQgHnfnZqEpYtJ7fDj22O4mnVsQi8o&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=0hRqpNY8ypPtdmQKQhtRIQ&_nc_tpa=Q5bMBQJZsWNsCZng-062WkZa5zPPMb0cofKQfAZiWwB5cqwr3W2br6bODsAF6eZr0KS_VywCqYfUg1Kovw&_nc_ct=FQQlBhUKLDwVChUEAAAA&oh=00_AQVt6eBYcnEmVwkSq3IALLgsZpqDbCvCFKOmIzfy4_5A4g&oe=6B2AB9FD"
+            }
+          ]
         },
         "facebook_reels": {
           "handle": "SpineRelief Pro",
           "canal_url": "https://www.facebook.com/1369649699575793",
           "estado": "activo",
           "seguidores": 0,
-          "reproducciones_totales": 99,
+          "reproducciones_totales": 112,
           "videos_publicados": 3,
           "ultimo_post": "2026-12-18",
-          "ultimo_sondeo": "2026-12-18T04:56:51.266557+00:00",
+          "ultimo_sondeo": "2026-12-18T07:11:11.805878+00:00",
           "fuente_metricas": "meta_graph_api",
           "fb_page_id": "1369649699575793",
-          "alcance_total": 0
+          "alcance_total": 0,
+          "videos_recientes": [
+            {
+              "id": "1854703269054296",
+              "titulo": "Sitting at a desk or driving all day? Comment SIZE and I'll DM you the waist fi…",
+              "fecha": "2026-12-18T00:31:05+0000",
+              "vistas": 57,
+              "likes": 0,
+              "comentarios": 0,
+              "url": "https://www.facebook.com/reel/1854703269054296/",
+              "miniatura": "https://scontent-sea5-2.xx.fbcdn.net/v/t15.5256-10/958129567_1024129790217153_5071846541491570130_n.jpg?stp=dst-jpg_p160x160_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=810293&_nc_ohc=0Ps-JMsTF40Q7kNvwEV-4ok&_nc_oc=Adphpt9Asnkpo7www8m7tjg8NYOUpqbQ-qJQJcEF25cGX4XGMtrCoGhFrQutoruaFMQ&_nc_zt=23&_nc_ht=scontent-sea5-2.xx&edm=ADk9D8YEAAAA&_nc_gid=8TPrgohxC4F1WLPbJ319WA&_nc_tpa=Q5bMBQIgMIWlbq2Oe8OzaF88s6AVEbTpzz6J-pPCvfVfCUqWsptoNx2RXVtxMclcj_k7bzTNG3nm4ZgNDA&oh=00_AQU-nuUItr0AV7BW9bHBcUYnOCkvIy0Grj5E13-kpwizjw&oe=6B2A9622"
+            },
+            {
+              "id": "1479535763674258",
+              "titulo": "Not sure it fits your waist? Comment SIZE and I'll DM you the measurements and…",
+              "fecha": "2026-12-17T00:30:44+0000",
+              "vistas": 44,
+              "likes": 0,
+              "comentarios": 0,
+              "url": "https://www.facebook.com/reel/1479535763674258/",
+              "miniatura": "https://scontent-sea5-2.xx.fbcdn.net/v/t15.5256-10/969307078_1518387580162573_2132480836633585683_n.jpg?stp=dst-jpg_p160x160_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=810293&_nc_ohc=F2-FpV4JVpMQ7kNvwFF7blM&_nc_oc=AdocvR5STVscAFSjdEdBNls0WnfnzbVuMUnsCBSqiSKZgJEsgSaW_C7v7jQPw4IIUq0&_nc_zt=23&_nc_ht=scontent-sea5-2.xx&edm=ADk9D8YEAAAA&_nc_gid=8TPrgohxC4F1WLPbJ319WA&_nc_tpa=Q5bMBQJ9ryD70jleGKFd--_iUGL_fpvfzpSgA4Ahpgb3Tw6dYNl1_0XGj7xJryP1-oIWPnzLbUJ5wMmxPQ&oh=00_AQUNFWhHt4DPhJRnHLM6aAv4PW4GYOP2VRZ98JcOxEGUBw&oe=6B2AC766"
+            },
+            {
+              "id": "1183289344633145",
+              "titulo": "Elastic back braces only squeeze your waist — vertical air columns physically l…",
+              "fecha": "2026-12-15T16:01:06+0000",
+              "vistas": 11,
+              "likes": 0,
+              "comentarios": 0,
+              "url": "https://www.facebook.com/reel/1183289344633145/",
+              "miniatura": "https://scontent-sea5-1.xx.fbcdn.net/v/t15.5256-10/958115178_1641555443965684_2874588625051517782_n.jpg?stp=dst-jpg_p160x160_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=810293&_nc_ohc=etPQuMg1mGcQ7kNvwGWti-T&_nc_oc=AdrPlVOOKw0yiHyQQByuo6mLtgTnF7kN7pwqIaLIT6gMYAm9c5JQlgcEWWBhZ4dgi1Y&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=ADk9D8YEAAAA&_nc_gid=8TPrgohxC4F1WLPbJ319WA&_nc_tpa=Q5bMBQKVuu9_DbNA_9UiRMES7MIDy3RM_PEm9S9gfPa0nx5P3jogDLVhDM0OFMRp0stP1OINLU_wc7UwWA&oh=00_AQWF4qqGXr674u5fbXDoY-NNxWqmGYOack1En1T2PKX79Q&oe=6B2ABB02"
+            }
+          ]
         }
       },
       "credenciales_aisladas": {
@@ -409,15 +722,15 @@
         }
       },
       "metricas_resumen": {
-        "videos_hoy": 3,
-        "vistas_hoy": 351,
+        "videos_hoy": 0,
+        "vistas_hoy": 88,
         "clics_tienda_hoy": 0,
-        "vistas_ultimos_7_dias": 539,
+        "vistas_ultimos_7_dias": 627,
         "tasa_conversion_bio_pct": 0.0,
         "dias_sin_publicar": 0,
         "account_health_score": 92.5,
         "health_status": "optimo",
-        "vistas_totales": 559,
+        "vistas_totales": 647,
         "videos_totales": 9
       },
       "historial_metricas": [
@@ -443,6 +756,14 @@
           "vistas": 351,
           "videos_publicados": 3,
           "vistas_totales_acum": 559,
+          "videos_totales_acum": 9
+        },
+        {
+          "fecha": "2026-12-18",
+          "fuente": "centinela_sonda",
+          "vistas": 88,
+          "videos_publicados": 0,
+          "vistas_totales_acum": 647,
           "videos_totales_acum": 9
         }
       ],
@@ -482,8 +803,8 @@
       ],
       "status": "activo",
       "created_at": "2026-09-22T12:00:00Z",
-      "updated_at": "2026-12-18T04:56:51.266557+00:00",
-      "refreshed_at": "2026-12-18T04:56:51.266557+00:00",
+      "updated_at": "2026-12-18T07:11:11.805878+00:00",
+      "refreshed_at": "2026-12-18T07:11:11.805878+00:00",
       "warmup_day": 5,
       "meta_ids": {
         "business_id": "1469452427906285",
@@ -525,12 +846,44 @@
           "handle": "@AeroForceX3",
           "canal_url": "https://www.youtube.com/channel/UCs7T_-pfKu6TNnX1meA_ngQ",
           "estado": "activo",
-          "seguidores": 0,
-          "reproducciones_totales": 356,
+          "seguidores": 1,
+          "reproducciones_totales": 384,
           "videos_publicados": 3,
-          "ultimo_post": "2026-12-18",
-          "ultimo_sondeo": "2026-12-18T04:56:51.266557+00:00",
-          "fuente_metricas": "youtube_rss_publico"
+          "ultimo_post": "2026-12-17",
+          "ultimo_sondeo": "2026-12-18T07:11:11.805878+00:00",
+          "fuente_metricas": "youtube_rss_publico",
+          "videos_recientes": [
+            {
+              "id": "hnX1XIBSZtQ",
+              "titulo": "150,000 RPM Mini Jet Fan for Car Interior & Seams #shorts",
+              "fecha": "2026-12-17T17:00:23-08:00",
+              "vistas": 169,
+              "likes": 4,
+              "comentarios": null,
+              "url": "https://www.youtube.com/shorts/hnX1XIBSZtQ",
+              "miniatura": "https://i1.ytimg.com/vi/hnX1XIBSZtQ/hqdefault.jpg"
+            },
+            {
+              "id": "KWRPFjtp_U0",
+              "titulo": "Matte Black Cordless Jet Fan — Pocket Power #shorts",
+              "fecha": "2026-12-16T17:00:02-08:00",
+              "vistas": 165,
+              "likes": 0,
+              "comentarios": null,
+              "url": "https://www.youtube.com/shorts/KWRPFjtp_U0",
+              "miniatura": "https://i4.ytimg.com/vi/KWRPFjtp_U0/hqdefault.jpg"
+            },
+            {
+              "id": "lgxE-fUztNM",
+              "titulo": "130,000 RPM Pocket Jet Blower vs Keyboard Dust & Crumbs #shorts",
+              "fecha": "2026-12-15T08:15:18-08:00",
+              "vistas": 50,
+              "likes": 0,
+              "comentarios": null,
+              "url": "https://www.youtube.com/shorts/lgxE-fUztNM",
+              "miniatura": "https://i1.ytimg.com/vi/lgxE-fUztNM/hqdefault.jpg"
+            }
+          ]
         },
         "instagram_reels": {
           "handle": "@aeroforcex3.us",
@@ -540,23 +893,90 @@
           "reproducciones_totales": 134,
           "videos_publicados": 3,
           "ultimo_post": "2026-12-18",
-          "ultimo_sondeo": "2026-12-18T04:56:51.266557+00:00",
+          "ultimo_sondeo": "2026-12-18T07:11:11.805878+00:00",
           "fuente_metricas": "meta_graph_api",
           "ig_user_id": "17841447503956316",
-          "alcance_total": 131
+          "alcance_total": 132,
+          "videos_recientes": [
+            {
+              "id": "18124676818949242",
+              "titulo": "Would you keep this in your car or on your desk? Comment LINK and I'll DM you t…",
+              "fecha": "2026-12-18T00:30:27+0000",
+              "vistas": 106,
+              "alcance": 105,
+              "likes": 0,
+              "comentarios": 0,
+              "url": "https://www.instagram.com/reel/DhEeDKKK_YQ/",
+              "miniatura": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/966535003_18070702547583466_3046125468848271894_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=ACzZ2Se8KskQ7kNvwFYMq0H&_nc_oc=AdrKLhRdSlxAatv2qiwygVB_peVjEoXfWeyxbYt97L2qxMjY5WhZs_71txDQs8kAjq8&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=nCwryC7d4ExCc_y9qxPYiA&_nc_tpa=Q5bMBQKHcHhYJAhVdCoWqI9UhPcYOqY8k2TzMwm3wjyLuunkQcmaIhfbJUxXHDMSLIewJFBaPh3oOjsxJA&_nc_ct=FQQlBhUKLDwVChUEAAAA&oh=00_AQWH6LB7_4AlsO_P0UVSg7kWwQuELuzS5IqWQ3L7HeewuQ&oe=6B2AC3D1"
+            },
+            {
+              "id": "18142787011728685",
+              "titulo": "For the friend who hates dusty keyboards and desks. Want one? Comment LINK for…",
+              "fecha": "2026-12-17T00:31:06+0000",
+              "vistas": 16,
+              "alcance": 17,
+              "likes": 0,
+              "comentarios": 0,
+              "url": "https://www.instagram.com/reel/DhB5VmBwAH3/",
+              "miniatura": "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-15/958298626_18070479008583466_2642293651296080042_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=uai_2AF3dbgQ7kNvwF9HiZy&_nc_oc=Adr5JXXx_uuR1ebXevTYASe1fP0wDmh5fSLdboOo9oErmAmSCUGZmIlfmKTWOPuHJ_M&_nc_zt=23&_nc_ht=scontent-sea5-2.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=nCwryC7d4ExCc_y9qxPYiA&_nc_tpa=Q5bMBQLdzMmO9DP14eKezOm9DBwKXIO3rmM3SDwG8BWEMzHlZn33t04RAPETFO1L1Qnpr1-V9wliu1svQA&_nc_ct=FQQlBhUKLDwVChUEAAAA&oh=00_AQX0KLlawvU9TGYvkWPpcKQe4UH91UOwjNxFxgQnYpLZfw&oe=6B2A94E9"
+            },
+            {
+              "id": "17959278879289772",
+              "titulo": "Never buy another disposable can of compressed air again 🌪️⚡ AeroForce X3™ unle…",
+              "fecha": "2026-12-15T16:00:52+0000",
+              "vistas": 12,
+              "alcance": 10,
+              "likes": 0,
+              "comentarios": 0,
+              "url": "https://www.instagram.com/reel/Dg-aJjjMBw1/",
+              "miniatura": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/958141151_18070160207583466_8927718211037096091_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=04lrPil8aMMQ7kNvwHmEhRn&_nc_oc=AdoANlHjJyFn153-Y0kTHuOlkB9BWazfXR-IOZLezzQp9xod17WAfNonF-CjyTRK6g8&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=nCwryC7d4ExCc_y9qxPYiA&_nc_tpa=Q5bMBQI8LCuufAaxCmZP6fNBFChdtx3RxYQWeeuiTjyToy8p1TXE5xlUleTv8bMVF7mAhBn87S7Kn_EjSw&_nc_ct=FQQlBhUKLDwVChUEAAAA&oh=00_AQUtC-liQs1VdN_Dtko6iFjPAc7uHR5FLSt1bqNphQDkLA&oe=6B2AA9D3"
+            }
+          ]
         },
         "facebook_reels": {
           "handle": "AeroForce X3",
           "canal_url": "https://www.facebook.com/1450285508166880",
           "estado": "activo",
           "seguidores": 0,
-          "reproducciones_totales": 37,
+          "reproducciones_totales": 46,
           "videos_publicados": 3,
           "ultimo_post": "2026-12-18",
-          "ultimo_sondeo": "2026-12-18T04:56:51.266557+00:00",
+          "ultimo_sondeo": "2026-12-18T07:11:11.805878+00:00",
           "fuente_metricas": "meta_graph_api",
           "fb_page_id": "1450285508166880",
-          "alcance_total": 0
+          "alcance_total": 0,
+          "videos_recientes": [
+            {
+              "id": "2421439261937569",
+              "titulo": "Would you keep this in your car or on your desk? Comment LINK and I'll DM you t…",
+              "fecha": "2026-12-18T00:30:10+0000",
+              "vistas": 46,
+              "likes": 0,
+              "comentarios": 0,
+              "url": "https://www.facebook.com/reel/2421439261937569/",
+              "miniatura": "https://scontent-sea5-1.xx.fbcdn.net/v/t15.5256-10/969307125_30018543441071960_7337967280514779670_n.jpg?stp=dst-jpg_p160x160_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=810293&_nc_ohc=9_567GSRg2QQ7kNvwFvrT3w&_nc_oc=AdpOrBh7zYGqc1YiO0e970_XTDwRRm2uiJVpLEzzdBlmBXsiKT-zq3AwSXUgu0gM-l0&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=ADk9D8YEAAAA&_nc_gid=wPWgzJ3VihRg4-4NceaK9w&_nc_tpa=Q5bMBQI0eewBxiewshUvFpmDe_7lYd_x8tgQ4He5XcT2JLFpFMVBrd_YSMSigVQaClBGUUuOf70aimjjtw&oh=00_AQW2QD-jwlcitM5DO0uEC1aVaQ1ExzOez9zf9joY6Hykzw&oe=6B2AA19A"
+            },
+            {
+              "id": "2385628218867096",
+              "titulo": "For the friend who hates dusty keyboards and desks. Want one? Comment LINK for…",
+              "fecha": "2026-12-17T00:30:55+0000",
+              "vistas": 0,
+              "likes": 0,
+              "comentarios": 0,
+              "url": "https://www.facebook.com/reel/2385628218867096/",
+              "miniatura": "https://scontent-sea5-1.xx.fbcdn.net/v/t15.5256-10/956370671_1781735102921972_4773039289870281507_n.jpg?stp=dst-jpg_p160x160_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=810293&_nc_ohc=WH1SlnKr8iAQ7kNvwEaXw38&_nc_oc=AdoecV-_hiTSrwTucYDdJDBcIM-xA-WxyDLG92cX1_zQkeQeVfxjWzC04h4KWRO9as0&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=ADk9D8YEAAAA&_nc_gid=wPWgzJ3VihRg4-4NceaK9w&_nc_tpa=Q5bMBQJlWWgNfzuWxZ-jJrae9dAKwU_PPd-p6W64UfmT-AgIW6Q0-bUBDXgTCj2labSyxCtrFIAG3QVb-A&oh=00_AQWU0ocWbgV0hIj2vUKEmR4sSely0p1lxcyYSqLUwb_rEA&oe=6B2AA0F7"
+            },
+            {
+              "id": "41994755850123493",
+              "titulo": "Never buy another disposable can of compressed air again 🌪️⚡ AeroForce X3™ unle…",
+              "fecha": "2026-12-15T16:00:41+0000",
+              "vistas": 0,
+              "likes": 0,
+              "comentarios": 0,
+              "url": "https://www.facebook.com/reel/41994755850123493/",
+              "miniatura": "https://scontent-sea5-2.xx.fbcdn.net/v/t15.5256-10/958114987_2234889997433798_3056442439653801476_n.jpg?stp=dst-jpg_p160x160_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=810293&_nc_ohc=4WcKB9FQC-UQ7kNvwEJzY8L&_nc_oc=AdopnUk9NtVsUAg9SW2e10W6NczWXJwb1BEu5O08hIqCXAfJvzbbCWa-M_QB1GWrECI&_nc_zt=23&_nc_ht=scontent-sea5-2.xx&edm=ADk9D8YEAAAA&_nc_gid=wPWgzJ3VihRg4-4NceaK9w&_nc_tpa=Q5bMBQL__RN2qbsbOGLm1VVbWnl2PfCowCYvdZasYx3ZmRmVG2pe9z56xAkY3uHo72cElQ-yDL8sGkPvRw&oh=00_AQUWZwis1xXHV6nw2inRERuA23NZUMgit14r90IoJIXnQw&oe=6B2AA9B8"
+            }
+          ]
         }
       },
       "credenciales_aisladas": {
@@ -572,15 +992,15 @@
         }
       },
       "metricas_resumen": {
-        "videos_hoy": 3,
-        "vistas_hoy": 458,
+        "videos_hoy": 0,
+        "vistas_hoy": 37,
         "clics_tienda_hoy": 0,
-        "vistas_ultimos_7_dias": 495,
+        "vistas_ultimos_7_dias": 532,
         "tasa_conversion_bio_pct": 0.0,
         "dias_sin_publicar": 0,
         "account_health_score": 92.5,
         "health_status": "optimo",
-        "vistas_totales": 527,
+        "vistas_totales": 564,
         "videos_totales": 9
       },
       "historial_metricas": [
@@ -606,6 +1026,14 @@
           "vistas": 458,
           "videos_publicados": 3,
           "vistas_totales_acum": 527,
+          "videos_totales_acum": 9
+        },
+        {
+          "fecha": "2026-12-18",
+          "fuente": "centinela_sonda",
+          "vistas": 37,
+          "videos_publicados": 0,
+          "vistas_totales_acum": 564,
           "videos_totales_acum": 9
         }
       ],
@@ -645,8 +1073,8 @@
       ],
       "status": "activo",
       "created_at": "2026-09-23T12:00:00Z",
-      "updated_at": "2026-12-18T04:56:51.266557+00:00",
-      "refreshed_at": "2026-12-18T04:56:51.266557+00:00",
+      "updated_at": "2026-12-18T07:11:11.805878+00:00",
+      "refreshed_at": "2026-12-18T07:11:11.805878+00:00",
       "warmup_day": 5,
       "meta_ids": {
         "business_id": "29035002036192994",
@@ -688,25 +1116,92 @@
           "handle": "@BabyHaloPro",
           "canal_url": "https://www.youtube.com/channel/UCVfZXbrQkf0LQjyj0FLx1OA",
           "estado": "activo",
-          "seguidores": 0,
-          "reproducciones_totales": 3233,
+          "seguidores": 1,
+          "reproducciones_totales": 3401,
           "videos_publicados": 3,
-          "ultimo_post": "2026-12-18",
-          "ultimo_sondeo": "2026-12-18T04:56:51.266557+00:00",
-          "fuente_metricas": "youtube_rss_publico"
+          "ultimo_post": "2026-12-17",
+          "ultimo_sondeo": "2026-12-18T07:11:11.805878+00:00",
+          "fuente_metricas": "youtube_rss_publico",
+          "videos_recientes": [
+            {
+              "id": "vjz30A0YPpk",
+              "titulo": "Whisper-Quiet Baby Nail File with Soft Night LED #shorts",
+              "fecha": "2026-12-17T17:00:14-08:00",
+              "vistas": 540,
+              "likes": 8,
+              "comentarios": null,
+              "url": "https://www.youtube.com/shorts/vjz30A0YPpk",
+              "miniatura": "https://i3.ytimg.com/vi/vjz30A0YPpk/hqdefault.jpg"
+            },
+            {
+              "id": "Jm5b0ZPDwHM",
+              "titulo": "Trim Baby Nails Safely While They Sleep (Zero Pinch) #shorts",
+              "fecha": "2026-12-16T17:00:12-08:00",
+              "vistas": 1217,
+              "likes": 20,
+              "comentarios": null,
+              "url": "https://www.youtube.com/shorts/Jm5b0ZPDwHM",
+              "miniatura": "https://i3.ytimg.com/vi/Jm5b0ZPDwHM/hqdefault.jpg"
+            },
+            {
+              "id": "IL7hM7JU6rM",
+              "titulo": "Why Parents Are Ditching Metal Baby Nail Clippers (Safe Night LED) #shorts",
+              "fecha": "2026-12-15T08:15:25-08:00",
+              "vistas": 1644,
+              "likes": 10,
+              "comentarios": null,
+              "url": "https://www.youtube.com/shorts/IL7hM7JU6rM",
+              "miniatura": "https://i2.ytimg.com/vi/IL7hM7JU6rM/hqdefault.jpg"
+            }
+          ]
         },
         "instagram_reels": {
           "handle": "@babyhalopro.us",
           "canal_url": "https://www.instagram.com/babyhalopro.us",
           "estado": "activo",
           "seguidores": 0,
-          "reproducciones_totales": 389,
+          "reproducciones_totales": 390,
           "videos_publicados": 3,
           "ultimo_post": "2026-12-17",
-          "ultimo_sondeo": "2026-12-18T04:56:51.266557+00:00",
+          "ultimo_sondeo": "2026-12-18T07:11:11.805878+00:00",
           "fuente_metricas": "meta_graph_api",
           "ig_user_id": "17841450916880117",
-          "alcance_total": 351
+          "alcance_total": 352,
+          "videos_recientes": [
+            {
+              "id": "18076117376789087",
+              "titulo": "New parents, would this make nail time way less stressful? Comment LINK and I'l…",
+              "fecha": "2026-12-17T00:31:18+0000",
+              "vistas": 110,
+              "alcance": 100,
+              "likes": 2,
+              "comentarios": 0,
+              "url": "https://www.instagram.com/reel/DhB5VzwnfRT/",
+              "miniatura": "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-15/958777721_18041476298697230_8994737928402258388_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=IkCcyu0CDNQQ7kNvwHq9E1B&_nc_oc=AdrXSUcM0I3t2FdDuxCAHlLGUpnPy2T0lNZ31zsZu2tfSGXc-LosWn231IhaZ6a2gY8&_nc_zt=23&_nc_ht=scontent-sea5-2.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=IEhQsp3N8DyscqHi0N3bpw&_nc_tpa=Q5bMBQKfSP775DQdWd0K65-nnH2Zu3U45_m2YoH-Y4e1avDLWoZvEiMwOu9xoo-nymnCdRCmrPe2_oph_w&_nc_ct=FQQlBhUKLDwVChUEAAAA&oh=00_AQWjgPLrMpDQKE6naEbxaEbR6M5F5odejHqY_bF2CSsdWw&oe=6B2AB25E"
+            },
+            {
+              "id": "18133963618866995",
+              "titulo": "Would you get this for your baby or as a baby shower gift? Comment HOME or GIFT…",
+              "fecha": "2026-12-17T00:30:44+0000",
+              "vistas": 117,
+              "alcance": 105,
+              "likes": 0,
+              "comentarios": 0,
+              "url": "https://www.instagram.com/reel/DhB5RqyDpz5/",
+              "miniatura": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/958174463_18041476112697230_4331859429323953583_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=Ku0Rf2nTdR8Q7kNvwGKlRNU&_nc_oc=Adq2VbbUQ3opra7s7CcdrmMTLQe9eb6gBPCRkhtxP4ia5VZPEu12_XHC0PNd9FbJMW0&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=IEhQsp3N8DyscqHi0N3bpw&_nc_tpa=Q5bMBQIxkVBh6V4i7Xsve4q3EPZPEajOn6JwfJIHMc_dzLvVNoaHcuFO5CQ0YPvlxVX6LcGQDbLOVvDn2A&_nc_ct=FQQlBhUKLDwVChUEAAAA&oh=00_AQUzf9W3wkPInJa3RJ1ecQIZ1-wFJRRbPANl7yfBbed2mQ&oe=6B2AA170"
+            },
+            {
+              "id": "18109460192648927",
+              "titulo": "Stop risking tiny fingertip nicks with metal baby nail clippers 👶✨ BabyHalo Pro…",
+              "fecha": "2026-12-15T16:01:24+0000",
+              "vistas": 163,
+              "alcance": 147,
+              "likes": 0,
+              "comentarios": 0,
+              "url": "https://www.instagram.com/reel/Dg-aLswCAqz/",
+              "miniatura": "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-15/958682936_18041201669697230_5116614489151261797_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=BK4w6nGGAMwQ7kNvwHKeY3V&_nc_oc=AdoIuwSSPlLZlT5WGj5xZs2jO9GOyFTQSbZFQoDhUFNau84XueR3sz96M1MeCsoZdhc&_nc_zt=23&_nc_ht=scontent-sea5-2.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=IEhQsp3N8DyscqHi0N3bpw&_nc_tpa=Q5bMBQLm9PKNSZ0vo2siW1OUWZx-N6TvU_7b_DKtR7MMp5TmdhiBM4PCMn0lpmrj-a-yAAgH5QUBy0ouUg&_nc_ct=FQQlBhUKLDwVChUEAAAA&oh=00_AQWnEZ1LpmqyB8a6m_T2V2Okm5IK9svZZrcy_db-WEZ7cg&oe=6B2ABD26"
+            }
+          ]
         },
         "facebook_reels": {
           "handle": "BabyHalo Pro",
@@ -716,10 +1211,42 @@
           "reproducciones_totales": 174,
           "videos_publicados": 3,
           "ultimo_post": "2026-12-18",
-          "ultimo_sondeo": "2026-12-18T04:56:51.266557+00:00",
+          "ultimo_sondeo": "2026-12-18T07:11:11.805878+00:00",
           "fuente_metricas": "meta_graph_api",
           "fb_page_id": "1396830446854710",
-          "alcance_total": 0
+          "alcance_total": 0,
+          "videos_recientes": [
+            {
+              "id": "1171986325474035",
+              "titulo": "Would you get this for your baby or as a baby shower gift? Comment HOME or GIFT…",
+              "fecha": "2026-12-18T00:30:22+0000",
+              "vistas": 144,
+              "likes": 1,
+              "comentarios": 0,
+              "url": "https://www.facebook.com/reel/1171986325474035/",
+              "miniatura": "https://scontent-sea5-1.xx.fbcdn.net/v/t15.5256-10/958685858_992242323967962_6819171773383880095_n.jpg?stp=dst-jpg_p160x160_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=810293&_nc_ohc=VGjQXT-6D0UQ7kNvwEzqce4&_nc_oc=AdrOJDRH5J5GZXL3aScUFuZTJWQ44ZmEYj1gBbjNaauEMEbRtAVVp0jIg3juCqtWxlw&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=ADk9D8YEAAAA&_nc_gid=6rwVxKPROz2WWsD5kf2EUg&_nc_tpa=Q5bMBQLGZdu0Pr7yJ66Pk8MkmRLdn14zGnWsezPycds_hWlwbiliUE3IDQq4m1yLCbVWpddDhCqJHsQBSA&oh=00_AQVEzr-kVl8wSUBA2U4tp04eFPfy6j0UAXboesVSxeFnSQ&oe=6B2AC678"
+            },
+            {
+              "id": "3581806781994079",
+              "titulo": "New parents, would this make nail time way less stressful? Comment LINK and I'l…",
+              "fecha": "2026-12-17T00:30:57+0000",
+              "vistas": 25,
+              "likes": 0,
+              "comentarios": 0,
+              "url": "https://www.facebook.com/reel/3581806781994079/",
+              "miniatura": "https://scontent-sea5-1.xx.fbcdn.net/v/t15.5256-10/897320714_2097633477556917_2030468281721598972_n.jpg?stp=dst-jpg_p160x160_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=810293&_nc_ohc=dI4nERC8wN8Q7kNvwGVNMsR&_nc_oc=AdrGiz3At5lAuPfoM822WMjpX1V1E8k9gEuGXI3d2PJGIzqYauIT9SN1n3egrG3bW78&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=ADk9D8YEAAAA&_nc_gid=6rwVxKPROz2WWsD5kf2EUg&_nc_tpa=Q5bMBQIhTyQaXXxRRewzSTk-CLXXKHzxLGM0bDXt2983qXHcJZ6cJ9eaPV5V4bkDkU0owR8nq-IgiIY7bw&oh=00_AQVvM4tCAeC1KlfOFjvO2K-dFrjz4YWcwsAORiksizDw_w&oe=6B2A9599"
+            },
+            {
+              "id": "2983307132041009",
+              "titulo": "Stop risking tiny fingertip nicks with metal baby nail clippers 👶✨ BabyHalo Pro…",
+              "fecha": "2026-12-15T16:00:41+0000",
+              "vistas": 5,
+              "likes": 0,
+              "comentarios": 0,
+              "url": "https://www.facebook.com/reel/2983307132041009/",
+              "miniatura": "https://scontent-sea5-1.xx.fbcdn.net/v/t15.5256-10/958156929_1475772037357712_1866458658627965409_n.jpg?stp=dst-jpg_p160x160_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=810293&_nc_ohc=WYHMRsJ5iuoQ7kNvwGDB2Ky&_nc_oc=AdrJhODJ2DL-UcgqyHPKdObKCVfzkJO-TLxhKu1HkrfBDPc2us_v8oZEcrIB34DalsQ&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=ADk9D8YEAAAA&_nc_gid=6rwVxKPROz2WWsD5kf2EUg&_nc_tpa=Q5bMBQLkriF1qV3L2oek4yTjc6LFNyOB7BIeVCKCZ-n8HqF_yeaT4anxUFWAEWSer2vIsY98yhTTxpHaEw&oh=00_AQWGnlIXjewD-C_7M2mIGqqNJmJDrQ747WctICv78RduFA&oe=6B2AB681"
+            }
+          ]
         }
       },
       "credenciales_aisladas": {
@@ -735,15 +1262,15 @@
         }
       },
       "metricas_resumen": {
-        "videos_hoy": 2,
-        "vistas_hoy": 1532,
+        "videos_hoy": 0,
+        "vistas_hoy": 169,
         "clics_tienda_hoy": 0,
-        "vistas_ultimos_7_dias": 2636,
+        "vistas_ultimos_7_dias": 2805,
         "tasa_conversion_bio_pct": 0.0,
         "dias_sin_publicar": 0,
         "account_health_score": 92.5,
         "health_status": "optimo",
-        "vistas_totales": 3796,
+        "vistas_totales": 3965,
         "videos_totales": 9
       },
       "historial_metricas": [
@@ -769,6 +1296,14 @@
           "vistas": 1532,
           "videos_publicados": 2,
           "vistas_totales_acum": 3796,
+          "videos_totales_acum": 9
+        },
+        {
+          "fecha": "2026-12-18",
+          "fuente": "centinela_sonda",
+          "vistas": 169,
+          "videos_publicados": 0,
+          "vistas_totales_acum": 3965,
           "videos_totales_acum": 9
         }
       ],
@@ -808,8 +1343,8 @@
       ],
       "status": "activo",
       "created_at": "2026-10-29T12:00:00Z",
-      "updated_at": "2026-12-18T04:56:51.266557+00:00",
-      "refreshed_at": "2026-12-18T04:56:51.266557+00:00",
+      "updated_at": "2026-12-18T07:11:11.805878+00:00",
+      "refreshed_at": "2026-12-18T07:11:11.805878+00:00",
       "warmup_day": 5,
       "meta_ids": {
         "business_id": "1708819907581259",
@@ -852,24 +1387,91 @@
           "canal_url": "https://www.youtube.com/channel/UCRRdRYmzxGYX8brSojes9wg",
           "estado": "activo",
           "seguidores": 0,
-          "reproducciones_totales": 53,
+          "reproducciones_totales": 76,
           "videos_publicados": 3,
-          "ultimo_post": "2026-12-18",
-          "ultimo_sondeo": "2026-12-18T04:56:51.266557+00:00",
-          "fuente_metricas": "youtube_rss_publico"
+          "ultimo_post": "2026-12-17",
+          "ultimo_sondeo": "2026-12-18T07:11:11.805878+00:00",
+          "fuente_metricas": "youtube_rss_publico",
+          "videos_recientes": [
+            {
+              "id": "Riu_mfCkpd0",
+              "titulo": "Erase Sweater Pills & Fuzz in Seconds (Electric Shaver) #shorts",
+              "fecha": "2026-12-17T17:00:06-08:00",
+              "vistas": 23,
+              "likes": 0,
+              "comentarios": null,
+              "url": "https://www.youtube.com/shorts/Riu_mfCkpd0",
+              "miniatura": "https://i3.ytimg.com/vi/Riu_mfCkpd0/hqdefault.jpg"
+            },
+            {
+              "id": "aVF7GzTi2mY",
+              "titulo": "Restore Old Sweaters & Fabrics in One Pass #shorts",
+              "fecha": "2026-12-16T17:00:16-08:00",
+              "vistas": 45,
+              "likes": 0,
+              "comentarios": null,
+              "url": "https://www.youtube.com/shorts/aVF7GzTi2mY",
+              "miniatura": "https://i2.ytimg.com/vi/aVF7GzTi2mY/hqdefault.jpg"
+            },
+            {
+              "id": "XsGMFFn3ql8",
+              "titulo": "10 Years of Sweater Pilling Erased in ONE Glide (LED Display) #shorts",
+              "fecha": "2026-12-15T08:15:29-08:00",
+              "vistas": 8,
+              "likes": 0,
+              "comentarios": null,
+              "url": "https://www.youtube.com/shorts/XsGMFFn3ql8",
+              "miniatura": "https://i1.ytimg.com/vi/XsGMFFn3ql8/hqdefault.jpg"
+            }
+          ]
         },
         "instagram_reels": {
           "handle": "@luxeweavepro.us",
           "canal_url": "https://www.instagram.com/luxeweavepro.us",
           "estado": "activo",
           "seguidores": 0,
-          "reproducciones_totales": 145,
+          "reproducciones_totales": 160,
           "videos_publicados": 3,
           "ultimo_post": "2026-12-18",
-          "ultimo_sondeo": "2026-12-18T04:56:51.266557+00:00",
+          "ultimo_sondeo": "2026-12-18T07:11:11.805878+00:00",
           "fuente_metricas": "meta_graph_api",
           "ig_user_id": "17841457232654481",
-          "alcance_total": 167
+          "alcance_total": 180,
+          "videos_recientes": [
+            {
+              "id": "17982113546932683",
+              "titulo": "For the friend who refuses to throw away their favorite sweater. Want details?…",
+              "fecha": "2026-12-18T00:30:25+0000",
+              "vistas": 39,
+              "alcance": 75,
+              "likes": 0,
+              "comentarios": 0,
+              "url": "https://www.instagram.com/reel/DhEeC8HK7YB/",
+              "miniatura": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/958163126_17994263618907756_5211481020163202818_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=7tOrOiwYp8kQ7kNvwEFwjFY&_nc_oc=AdoRzCXh1N7a0VUV0cLdXoq1xKRFKC5-FcKLGthBBErn5RLEHOnxfkctLBpoUUwCsDw&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=bSP0prrgrFwx6lrriCFaRA&_nc_tpa=Q5bMBQKgzxbvDlBw1UPwbn8q5-tPKJCJgNADMQpY3FX63fl46BfPziWQfccGYykDluPnfbN-H-ROqo5PzQ&_nc_ct=FQQlBhUKLDwVChUEAAAA&oh=00_AQXGzF1ETbfGF-aeqcNx3wOJZ96iVQYpb1d8c6VycYtI5w&oe=6B2A9A24"
+            },
+            {
+              "id": "18021813173989819",
+              "titulo": "Want the price and link? Comment LINK and I'll DM you both right away. 🧶✨ #Clot…",
+              "fecha": "2026-12-17T00:31:02+0000",
+              "vistas": 6,
+              "alcance": 5,
+              "likes": 0,
+              "comentarios": 0,
+              "url": "https://www.instagram.com/reel/DhB5VDwyNYc/",
+              "miniatura": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/958231594_17993969864907756_142064496608553256_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=8L08ZxJgBxEQ7kNvwEAahRU&_nc_oc=AdoVpBhbw6vUg99qviDqcpaYFLGqgKLkMYe4P6WceOhoQ8QqIRcNSgIbdum5ybkFIk4&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=bSP0prrgrFwx6lrriCFaRA&_nc_tpa=Q5bMBQIip8TmffnpVImTDb0wvW-Y7IgGNsprryJmIZnibkESGNVpmsMBwcptUdVIfnWcxA68dmNclbpU4g&_nc_ct=FQQlBhUKLDwVChUEAAAA&oh=00_AQVBu1wSyXdNqBR-1G7aWMle7eRcVZDL39GbfCSTWXwCMg&oe=6B2A9EAB"
+            },
+            {
+              "id": "18120474653011557",
+              "titulo": "Make old pilled sweaters, coats, and fabric couches look brand-new in 60 second…",
+              "fecha": "2026-12-15T16:00:52+0000",
+              "vistas": 115,
+              "alcance": 100,
+              "likes": 1,
+              "comentarios": 0,
+              "url": "https://www.instagram.com/reel/Dg-aJgjhmhZ/",
+              "miniatura": "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-15/952386630_17993571863907756_4238238537309262040_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=-ynW5GeqcS4Q7kNvwHcocZx&_nc_oc=AdqWVQm3CNLBrXPR7SXGLs5J-YisAmRi3gftzKxbhL6WxITyklaw5LjlUfHKQqTUa0Y&_nc_zt=23&_nc_ht=scontent-sea5-2.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=bSP0prrgrFwx6lrriCFaRA&_nc_tpa=Q5bMBQLbNShuKvh26pII7-QSJ8sky3EXlHutupXGAsadfeJrSZTpozAMZTSvEVBC_GlVzIJ03LYX97zfZQ&_nc_ct=FQQlBhUKLDwVChUEAAAA&oh=00_AQWfYv6gTE2hpyX_CUgLl52EF7c1r86tziV-oBQzdTpFvg&oe=6B2AAB92"
+            }
+          ]
         },
         "facebook_reels": {
           "handle": "LuxeWeave Pro",
@@ -879,10 +1481,42 @@
           "reproducciones_totales": 52,
           "videos_publicados": 3,
           "ultimo_post": "2026-12-18",
-          "ultimo_sondeo": "2026-12-18T04:56:51.266557+00:00",
+          "ultimo_sondeo": "2026-12-18T07:11:11.805878+00:00",
           "fuente_metricas": "meta_graph_api",
           "fb_page_id": "1317542811453478",
-          "alcance_total": 0
+          "alcance_total": 0,
+          "videos_recientes": [
+            {
+              "id": "2245125426360545",
+              "titulo": "For the friend who refuses to throw away their favorite sweater. Want details?…",
+              "fecha": "2026-12-18T00:30:07+0000",
+              "vistas": 0,
+              "likes": 0,
+              "comentarios": 0,
+              "url": "https://www.facebook.com/reel/2245125426360545/",
+              "miniatura": "https://scontent-sea5-1.xx.fbcdn.net/v/t15.5256-10/907719150_1810035603441036_8489356706145371505_n.jpg?stp=dst-jpg_p160x160_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=810293&_nc_ohc=jggS-TY24B8Q7kNvwEGv04O&_nc_oc=AdpI03CWst-uPvB-OWyKyHxmxQNnzZ9rNAZ8ARTHQv4BELa-oMNIRgt1Q7hOswKKeiM&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=ADk9D8YEAAAA&_nc_gid=8lj6Kz_-AaNJ-D_hgW4HSg&_nc_tpa=Q5bMBQL6xYqvnJmAyteMCNvkMqI5PS1pC-m9OifjjbhAkUMHyblrFCPMLTp5hS8HBkoULVnsFCLXTN_CPA&oh=00_AQXMdRjVVru9YPWZMxgo9DL0vxPqKx_azmvaOxybSbAY7g&oe=6B2AA93A"
+            },
+            {
+              "id": "1893844521630907",
+              "titulo": "Want the price and link? Comment LINK and I'll DM you both right away. 🧶✨ #Clot…",
+              "fecha": "2026-12-17T00:30:49+0000",
+              "vistas": 21,
+              "likes": 0,
+              "comentarios": 0,
+              "url": "https://www.facebook.com/reel/1893844521630907/",
+              "miniatura": "https://scontent-sea5-2.xx.fbcdn.net/v/t15.5256-10/895092829_1149843034474232_3205434651607655241_n.jpg?stp=dst-jpg_p160x160_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=810293&_nc_ohc=_fGVABdiZ2QQ7kNvwF3sYAr&_nc_oc=AdrnaEH8JGvyYI7nVfU0AYyEt6ShojyIj4uo2iJuWCToVH21pAoIRnJwVgiLXWCxwKg&_nc_zt=23&_nc_ht=scontent-sea5-2.xx&edm=ADk9D8YEAAAA&_nc_gid=8lj6Kz_-AaNJ-D_hgW4HSg&_nc_tpa=Q5bMBQLMor6tCyPhIGXpthMJuwjBHkiiz-7AcdT1ZneUYNwiqgH0fIxOw-abiPYEoCLxkYYYyWFv7akziQ&oh=00_AQWTlJzdHsvajpZ2E2at_zpQ9WZyAFDqCtLgFJ-p3zCocg&oe=6B2A97AA"
+            },
+            {
+              "id": "1641663740462360",
+              "titulo": "Make old pilled sweaters, coats, and fabric couches look brand-new in 60 second…",
+              "fecha": "2026-12-15T16:00:56+0000",
+              "vistas": 31,
+              "likes": 0,
+              "comentarios": 0,
+              "url": "https://www.facebook.com/reel/1641663740462360/",
+              "miniatura": "https://scontent-sea5-2.xx.fbcdn.net/v/t15.5256-10/906629743_1163310736481574_1680375450295288857_n.jpg?stp=dst-jpg_p160x160_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=810293&_nc_ohc=UPnrfswqTq8Q7kNvwHCSmHj&_nc_oc=AdpduZFcW7gy06cXNnndY1mtXKKEYeJZy87ZHCwor7tqvs1cGj4H_pfhkWsDyOoN2iE&_nc_zt=23&_nc_ht=scontent-sea5-2.xx&edm=ADk9D8YEAAAA&_nc_gid=8lj6Kz_-AaNJ-D_hgW4HSg&_nc_tpa=Q5bMBQK-ERWi3lTjLpzTpG6-C34CXygOZeeAjP42KEsu6_8p8EfqkEKiZI2urRXT3L7i5i72lz5wccinTQ&oh=00_AQWryrtxqrwmZ6tcfekngCAi4IENulm-LONCSNb1SROYiA&oe=6B2AC886"
+            }
+          ]
         }
       },
       "credenciales_aisladas": {
@@ -898,15 +1532,15 @@
         }
       },
       "metricas_resumen": {
-        "videos_hoy": 3,
-        "vistas_hoy": 73,
+        "videos_hoy": 0,
+        "vistas_hoy": 38,
         "clics_tienda_hoy": 0,
-        "vistas_ultimos_7_dias": 246,
+        "vistas_ultimos_7_dias": 284,
         "tasa_conversion_bio_pct": 0.0,
         "dias_sin_publicar": 0,
-        "account_health_score": 70.0,
-        "health_status": "estable",
-        "vistas_totales": 250,
+        "account_health_score": 67.5,
+        "health_status": "alerta",
+        "vistas_totales": 288,
         "videos_totales": 9
       },
       "historial_metricas": [
@@ -932,6 +1566,14 @@
           "vistas": 73,
           "videos_publicados": 3,
           "vistas_totales_acum": 250,
+          "videos_totales_acum": 9
+        },
+        {
+          "fecha": "2026-12-18",
+          "fuente": "centinela_sonda",
+          "vistas": 38,
+          "videos_publicados": 0,
+          "vistas_totales_acum": 288,
           "videos_totales_acum": 9
         }
       ],
@@ -971,8 +1613,8 @@
       ],
       "status": "activo",
       "created_at": "2026-10-29T12:00:00Z",
-      "updated_at": "2026-12-18T04:56:51.266557+00:00",
-      "refreshed_at": "2026-12-18T04:56:51.266557+00:00",
+      "updated_at": "2026-12-18T07:11:11.805878+00:00",
+      "refreshed_at": "2026-12-18T07:11:11.805878+00:00",
       "warmup_day": 5,
       "meta_ids": {
         "business_id": "1132045479544332",
@@ -1015,24 +1657,91 @@
           "canal_url": "https://www.youtube.com/channel/UC-kN-Qu83CZytUFgZLrrAXg",
           "estado": "activo",
           "seguidores": 0,
-          "reproducciones_totales": 254,
+          "reproducciones_totales": 265,
           "videos_publicados": 3,
-          "ultimo_post": "2026-12-18",
-          "ultimo_sondeo": "2026-12-18T04:56:51.266557+00:00",
-          "fuente_metricas": "youtube_rss_publico"
+          "ultimo_post": "2026-12-17",
+          "ultimo_sondeo": "2026-12-18T07:11:11.805878+00:00",
+          "fuente_metricas": "youtube_rss_publico",
+          "videos_recientes": [
+            {
+              "id": "drZqFoysRQk",
+              "titulo": "Cordless Solar Garden Lights That Sway in the Breeze #shorts",
+              "fecha": "2026-12-17T17:00:07-08:00",
+              "vistas": 48,
+              "likes": 0,
+              "comentarios": null,
+              "url": "https://www.youtube.com/shorts/drZqFoysRQk",
+              "miniatura": "https://i1.ytimg.com/vi/drZqFoysRQk/hqdefault.jpg"
+            },
+            {
+              "id": "ePA-Oj3jOUE",
+              "titulo": "Solar Firefly Garden Lights — Zero Wiring Needed #shorts",
+              "fecha": "2026-12-16T17:00:32-08:00",
+              "vistas": 137,
+              "likes": 1,
+              "comentarios": null,
+              "url": "https://www.youtube.com/shorts/ePA-Oj3jOUE",
+              "miniatura": "https://i2.ytimg.com/vi/ePA-Oj3jOUE/hqdefault.jpg"
+            },
+            {
+              "id": "MyKvPSy94fY",
+              "titulo": "These Swaying Solar Firefly Lights Transform Any Yard at Dusk #shorts",
+              "fecha": "2026-12-15T08:15:17-08:00",
+              "vistas": 80,
+              "likes": 0,
+              "comentarios": null,
+              "url": "https://www.youtube.com/shorts/MyKvPSy94fY",
+              "miniatura": "https://i2.ytimg.com/vi/MyKvPSy94fY/hqdefault.jpg"
+            }
+          ]
         },
         "instagram_reels": {
           "handle": "@solarfireflypro.us",
           "canal_url": "https://www.instagram.com/solarfireflypro.us",
           "estado": "activo",
           "seguidores": 0,
-          "reproducciones_totales": 175,
+          "reproducciones_totales": 178,
           "videos_publicados": 3,
           "ultimo_post": "2026-12-18",
-          "ultimo_sondeo": "2026-12-18T04:56:51.266557+00:00",
+          "ultimo_sondeo": "2026-12-18T07:11:11.805878+00:00",
           "fuente_metricas": "meta_graph_api",
           "ig_user_id": "17841452158030105",
-          "alcance_total": 172
+          "alcance_total": 175,
+          "videos_recientes": [
+            {
+              "id": "18136070092701471",
+              "titulo": "No wiring, no electric bill — just warm glow every sunset. Want the price and l…",
+              "fecha": "2026-12-18T00:31:15+0000",
+              "vistas": 19,
+              "alcance": 33,
+              "likes": 1,
+              "comentarios": 0,
+              "url": "https://www.instagram.com/reel/DhEeJMQC-Uo/",
+              "miniatura": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/945717534_18029330033738602_6964331991390672795_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=CQrj3qiuH1gQ7kNvwGeQYGG&_nc_oc=Adrt7yrHHFOVs6Ru72O6UeZ9HKWxhj4smcm_kwFfHz_VjhlkfUl_TZxAfZlY3x1qK1s&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=To2avQrujSplv0oxRKb0CQ&_nc_tpa=Q5bMBQJyPaYsGU-tzqaxoAws4HWN2jhcjMWRNQIhlsq-vimpuxJvbBrFVOONYScCxJLkl-6iStPAgh7KFA&_nc_ct=FQQlBhUKLDwVChUEAAAA&oh=00_AQXCZClelBNyN9661ImPfNEMgP6V4Ui7fOtZZwg19wP_Vw&oe=6B2A9D27"
+            },
+            {
+              "id": "17885116374632612",
+              "titulo": "Would you put these in your garden or along your walkway? Comment HOME or GIFT…",
+              "fecha": "2026-12-17T00:30:59+0000",
+              "vistas": 13,
+              "alcance": 12,
+              "likes": 0,
+              "comentarios": 0,
+              "url": "https://www.instagram.com/reel/DhB5Uo7lvkr/",
+              "miniatura": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/957893201_18029063027738602_1932734209218671342_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=OSwE3rYwTJcQ7kNvwE51V3L&_nc_oc=AdrPjqCwHzjbgH3iEXhIZtZPm6bmOdjJLPrvbVJ1-u3mOIW-MlwoeLhe8Jperk4d1Hs&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=To2avQrujSplv0oxRKb0CQ&_nc_tpa=Q5bMBQIlP91V1NxBayqyHHOFDxyEkgryMtT92Cwuh_diXX5-bePI-1xKMnbDo4krC_euBsgnulKTo4XZuw&_nc_ct=FQQlBhUKLDwVChUEAAAA&oh=00_AQUpQI9-UmOd_tVVypWMtQ_GS35FffRUVOPX1hAoQ-CRkA&oe=6B2AA77C"
+            },
+            {
+              "id": "18182091469447220",
+              "titulo": "Turn your front walkway or backyard patio into an evening retreat in 60 seconds…",
+              "fecha": "2026-12-15T16:00:54+0000",
+              "vistas": 146,
+              "alcance": 130,
+              "likes": 1,
+              "comentarios": 0,
+              "url": "https://www.instagram.com/reel/Dg-aJ9HhqS9/",
+              "miniatura": "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-15/958389318_18028705475738602_4941797333799511538_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=vhrnkdH541UQ7kNvwEgHr1i&_nc_oc=AdoOeHtW0vtRokxh6XoZO7Xaa25GhOKsMk8cHdiZha41Yrj8ZKgtKvfg-PGbYH-Kr4U&_nc_zt=23&_nc_ht=scontent-sea5-2.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=To2avQrujSplv0oxRKb0CQ&_nc_tpa=Q5bMBQJkAUoXR3OL3g8FBohJWZRTTCbbGibC-uOGL3PawZ7Uj5NaVLSIAOyjkGXcO8JEHpOlEOjcGGQgfQ&_nc_ct=FQQlBhUKLDwVChUEAAAA&oh=00_AQXwmPiSX2OaVov4tgnydKNK8YhnQjVzBcafn9ci0dcwAA&oe=6B2AA9D8"
+            }
+          ]
         },
         "facebook_reels": {
           "handle": "SolarFirefly Pro",
@@ -1042,10 +1751,42 @@
           "reproducciones_totales": 12,
           "videos_publicados": 3,
           "ultimo_post": "2026-12-18",
-          "ultimo_sondeo": "2026-12-18T04:56:51.266557+00:00",
+          "ultimo_sondeo": "2026-12-18T07:11:11.805878+00:00",
           "fuente_metricas": "meta_graph_api",
           "fb_page_id": "1505848785937181",
-          "alcance_total": 0
+          "alcance_total": 0,
+          "videos_recientes": [
+            {
+              "id": "1179204014958826",
+              "titulo": "No wiring, no electric bill — just warm glow every sunset. Want the price and l…",
+              "fecha": "2026-12-18T00:30:59+0000",
+              "vistas": 4,
+              "likes": 0,
+              "comentarios": 0,
+              "url": "https://www.facebook.com/reel/1179204014958826/",
+              "miniatura": "https://scontent-sea5-1.xx.fbcdn.net/v/t15.5256-10/907690962_1475431960763863_819802114300893062_n.jpg?stp=dst-jpg_p160x160_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=810293&_nc_ohc=Y09ChtmgBHgQ7kNvwGo_ltL&_nc_oc=AdpK16sgn3thNKd6QpFqY4ZcAMneaWl4Tj7TCTYGVbMhWV3aYAUBtXGXK516OLlCD58&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=ADk9D8YEAAAA&_nc_gid=rWxzXcTohZjmzyyleWRvxg&_nc_tpa=Q5bMBQKY46SNwpoPLhY2f3QXcDwJIdEJkTCDx16SKGF1CRNMV9bSYaRmpi46iJ895hQuodxlQFs7qEm9fg&oh=00_AQVkPzrCjE4FL5EMFS-mzUm0BQFmFQepIwqVkLMNXjl1rQ&oe=6B2ACA73"
+            },
+            {
+              "id": "1119928881084939",
+              "titulo": "Would you put these in your garden or along your walkway? Comment HOME or GIFT…",
+              "fecha": "2026-12-17T00:30:49+0000",
+              "vistas": 8,
+              "likes": 0,
+              "comentarios": 0,
+              "url": "https://www.facebook.com/reel/1119928881084939/",
+              "miniatura": "https://scontent-sea5-1.xx.fbcdn.net/v/t15.5256-10/958145195_2968451733538585_2223557172394019712_n.jpg?stp=dst-jpg_p160x160_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=810293&_nc_ohc=34wr1QfBYAkQ7kNvwHWWGMd&_nc_oc=AdpC4u5XTHvm5ZKpLgP_unroBI-vvAwhmUu0qbmdxmYzzVLcz1MIJZ4OD4mJtADhGPI&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=ADk9D8YEAAAA&_nc_gid=rWxzXcTohZjmzyyleWRvxg&_nc_tpa=Q5bMBQIFumyGp0rHPDykQAicoPKdrMSaVAPBUIcKhBsxOI9OuRG65TLCd99OpVYPI0q0Fm_AW2Br65etrw&oh=00_AQWhcBp8txpcV75tY7evPGGWv7cegsyFQVZ8jfiM2DP8hA&oe=6B2AB12C"
+            },
+            {
+              "id": "2253259491940047",
+              "titulo": "Turn your front walkway or backyard patio into an evening retreat in 60 seconds…",
+              "fecha": "2026-12-15T16:01:06+0000",
+              "vistas": 0,
+              "likes": 0,
+              "comentarios": 0,
+              "url": "https://www.facebook.com/reel/2253259491940047/",
+              "miniatura": "https://scontent-sea5-1.xx.fbcdn.net/v/t15.5256-10/958143070_1409301791130695_7167876052585295887_n.jpg?stp=dst-jpg_p160x160_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=810293&_nc_ohc=A59EOQpyNQsQ7kNvwHQFwrG&_nc_oc=AdpxJqcxx6qPPgUSQekSbELZLCfmiHDmjBd115iTdbnlg1NbtcsNpGjJUm7SfqwkXf4&_nc_zt=23&_nc_ht=scontent-sea5-1.xx&edm=ADk9D8YEAAAA&_nc_gid=rWxzXcTohZjmzyyleWRvxg&_nc_tpa=Q5bMBQJd-pZau0A1iAPR4mDawmBAN3WMBITDwtFazZZbrpcfGOeoP4FFKXn7GVAdU3odhK2TGEiOEmJbxw&oh=00_AQWMmukoKVWdyVj177Y9NqbKyiRwhOZImLyWE-czZMQLDg&oe=6B2ABF6C"
+            }
+          ]
         }
       },
       "credenciales_aisladas": {
@@ -1061,15 +1802,15 @@
         }
       },
       "metricas_resumen": {
-        "videos_hoy": 3,
-        "vistas_hoy": 137,
+        "videos_hoy": 0,
+        "vistas_hoy": 14,
         "clics_tienda_hoy": 0,
-        "vistas_ultimos_7_dias": 407,
+        "vistas_ultimos_7_dias": 421,
         "tasa_conversion_bio_pct": 0.0,
         "dias_sin_publicar": 0,
-        "account_health_score": 86.3,
-        "health_status": "optimo",
-        "vistas_totales": 441,
+        "account_health_score": 73.6,
+        "health_status": "estable",
+        "vistas_totales": 455,
         "videos_totales": 9
       },
       "historial_metricas": [
@@ -1095,6 +1836,14 @@
           "vistas": 137,
           "videos_publicados": 3,
           "vistas_totales_acum": 441,
+          "videos_totales_acum": 9
+        },
+        {
+          "fecha": "2026-12-18",
+          "fuente": "centinela_sonda",
+          "vistas": 14,
+          "videos_publicados": 0,
+          "vistas_totales_acum": 455,
           "videos_totales_acum": 9
         }
       ],
@@ -1134,8 +1883,8 @@
       ],
       "status": "activo",
       "created_at": "2026-10-29T12:00:00Z",
-      "updated_at": "2026-12-18T04:56:51.266557+00:00",
-      "refreshed_at": "2026-12-18T04:56:51.266557+00:00",
+      "updated_at": "2026-12-18T07:11:11.805878+00:00",
+      "refreshed_at": "2026-12-18T07:11:11.805878+00:00",
       "warmup_day": 5,
       "meta_ids": {
         "business_id": "1780212226392777",
@@ -1181,7 +1930,7 @@
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-18T04:56:51.266557+00:00",
+          "ultimo_sondeo": "2026-12-18T07:11:11.805878+00:00",
           "fuente_metricas": "youtube_rss_publico"
         },
         "instagram_reels": {
@@ -1192,7 +1941,7 @@
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-18T04:56:51.266557+00:00",
+          "ultimo_sondeo": "2026-12-18T07:11:11.805878+00:00",
           "fuente_metricas": "meta_graph_api",
           "ig_user_id": "17841417602795955",
           "alcance_total": 0
@@ -1205,7 +1954,7 @@
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-18T04:56:51.266557+00:00",
+          "ultimo_sondeo": "2026-12-18T07:11:11.805878+00:00",
           "fuente_metricas": "meta_graph_api",
           "fb_page_id": "1479923461867527",
           "alcance_total": 0
@@ -1259,6 +2008,14 @@
           "videos_publicados": 0,
           "vistas_totales_acum": 0,
           "videos_totales_acum": 0
+        },
+        {
+          "fecha": "2026-12-18",
+          "fuente": "centinela_sonda",
+          "vistas": 0,
+          "videos_publicados": 0,
+          "vistas_totales_acum": 0,
+          "videos_totales_acum": 0
         }
       ],
       "ganchos_conversion": {
@@ -1297,8 +2054,8 @@
       ],
       "status": "activo",
       "created_at": "2026-10-29T12:00:00Z",
-      "updated_at": "2026-12-18T04:56:51.266557+00:00",
-      "refreshed_at": "2026-12-18T04:56:51.266557+00:00",
+      "updated_at": "2026-12-18T07:11:11.805878+00:00",
+      "refreshed_at": "2026-12-18T07:11:11.805878+00:00",
       "warmup_day": 5,
       "meta_ids": {
         "business_id": "1106216415554196",
@@ -1344,7 +2101,7 @@
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-18T04:56:51.266557+00:00",
+          "ultimo_sondeo": "2026-12-18T07:11:11.805878+00:00",
           "fuente_metricas": "youtube_rss_publico"
         },
         "instagram_reels": {
@@ -1355,7 +2112,7 @@
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-18T04:56:51.266557+00:00",
+          "ultimo_sondeo": "2026-12-18T07:11:11.805878+00:00",
           "fuente_metricas": "meta_graph_api",
           "ig_user_id": "17841456356479059",
           "alcance_total": 0
@@ -1368,7 +2125,7 @@
           "reproducciones_totales": 0,
           "videos_publicados": 0,
           "ultimo_post": null,
-          "ultimo_sondeo": "2026-12-18T04:56:51.266557+00:00",
+          "ultimo_sondeo": "2026-12-18T07:11:11.805878+00:00",
           "fuente_metricas": "meta_graph_api",
           "fb_page_id": "1340404629166559",
           "alcance_total": 0
@@ -1422,6 +2179,14 @@
           "videos_publicados": 0,
           "vistas_totales_acum": 0,
           "videos_totales_acum": 0
+        },
+        {
+          "fecha": "2026-12-18",
+          "fuente": "centinela_sonda",
+          "vistas": 0,
+          "videos_publicados": 0,
+          "vistas_totales_acum": 0,
+          "videos_totales_acum": 0
         }
       ],
       "ganchos_conversion": {
@@ -1460,8 +2225,8 @@
       ],
       "status": "activo",
       "created_at": "2026-10-29T12:00:00Z",
-      "updated_at": "2026-12-18T04:56:51.266557+00:00",
-      "refreshed_at": "2026-12-18T04:56:51.266557+00:00",
+      "updated_at": "2026-12-18T07:11:11.805878+00:00",
+      "refreshed_at": "2026-12-18T07:11:11.805878+00:00",
       "warmup_day": 5,
       "meta_ids": {
         "business_id": "2877258589327695",
