@@ -122,7 +122,7 @@
 
   /* ===== Vistas ===== */
   .view { display: none; flex-direction: column; gap: 14px; }
-  body[data-view="clusters"] #vClusters, body[data-view="reloj"] #vReloj, body[data-view="escudo"] #vEscudo { display: flex; }
+  body[data-view="clusters"] #vClusters, body[data-view="reloj"] #vReloj, body[data-view="escudo"] #vEscudo, body[data-view="mercado"] #vMercado { display: flex; }
 
   /* ===== Hero & KPIs Superiores ===== */
   .hero-bar { background: var(--g-win); border: 1px solid var(--line2); border-radius: var(--r); padding: 18px 20px; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.7fr); gap: 16px; align-items: center; }
@@ -452,6 +452,16 @@
       </div>
     </section>
 
+    <!-- ============ VISTA MERCADO: PINTEREST, GOOGLE Y BING SHOPPING ============ -->
+    <section class="view" id="vMercado">
+      <div class="row3" id="mercadoTot"></div>
+      <article class="card">
+        <div class="card-head"><h3><i data-lucide="shopping-bag"></i>Mercado en EE. UU. por producto</h3></div>
+        <div style="overflow-x:auto"><table class="tbl" id="mercadoTbl"></table></div>
+        <p style="margin:0;font-size:12px;color:var(--mut)">Pinterest usa una sola cuenta de Ralf &amp; Co. con un tablero por producto. Google y Bing son listados gratuitos. Para ver quién va primero y cómo alcanzarlo, abre el Analista.</p>
+      </article>
+    </section>
+
     <!-- ============ VISTA 2: SALUD & RELOJ ALGORÍTMICO EE. UU. ============ -->
     <section class="view" id="vReloj">
       <div class="row3">
@@ -566,6 +576,7 @@
 <!-- ============ DOCK INFERIOR ============ -->
 <nav class="dock" aria-label="Navegación rápida">
   <button type="button" class="btn ghost tab on" data-tab="clusters"><i data-lucide="layers"></i><span class="lbl">Cuentas</span><span class="mlbl">Cuentas</span></button>
+  <button type="button" class="btn ghost tab" data-tab="mercado"><i data-lucide="shopping-bag"></i><span class="lbl">Mercado</span><span class="mlbl">Mercado</span></button>
   <button type="button" class="btn ghost tab" data-tab="reloj"><i data-lucide="clock"></i><span class="lbl">Salud &amp; USA</span><span class="mlbl">Salud</span></button>
   <button type="button" class="btn ghost tab" data-tab="escudo"><i data-lucide="shield"></i><span class="lbl">Anti-Hash</span><span class="mlbl">Escudo</span></button>
   <a id="dockHunterBtn" href="../dropshipping_hunter/index.html" class="btn ghost" title="Ir a Dropshipping Hunter"><i data-lucide="crosshair"></i><span class="lbl">Hunter</span><span class="mlbl">Hunter</span></a>
@@ -1816,6 +1827,27 @@
     }).join('');
   }
 
+  /* ---------- Vista Mercado: resultados de Pinterest, Google Shopping y Bing Shopping ---------- */
+  var MERCADOS = [['pinterest', 'Pinterest'], ['google_shopping', 'Google Shopping'], ['bing_shopping', 'Bing Shopping']];
+  function renderMercado() {
+    var tbl = $('mercadoTbl'), tot = $('mercadoTot'); if (!tbl || !tot) return;
+    function dato(b, k) {
+      var m = (b.mercados_usa || {})[k] || {};
+      return { on: /^(activ|conect|public)/.test(m.estado || ''), vistas: Number(m.impresiones) || 0, clics: Number(m.clics != null ? m.clics : m.clics_salientes) || 0, tablero: m.tablero || '' };
+    }
+    tot.innerHTML = MERCADOS.map(function (p) {
+      var on = 0, v = 0, c = 0;
+      state.businesses.forEach(function (b) { var d = dato(b, p[0]); on += d.on ? 1 : 0; v += d.vistas; c += d.clics; });
+      return '<article class="card"><div class="card-head"><h3>' + p[1] + '</h3><span class="bdg ' + (on ? 'ok">Activo' : 'warn">Falta la cuenta') + '</span></div><div class="clock-big">' + c.toLocaleString('en-US') + '</div><small class="muted">clics a la tienda · ' + v.toLocaleString('en-US') + ' vistas · ' + on + ' de ' + state.businesses.length + ' productos</small></article>';
+    }).join('');
+    tbl.innerHTML = '<thead><tr><th>Producto</th>' + MERCADOS.map(function (p) { return '<th>' + p[1] + '</th>'; }).join('') + '</tr></thead><tbody>' + state.businesses.map(function (b) {
+      return '<tr><td><b>' + esc(b.nombre) + '</b></td>' + MERCADOS.map(function (p) {
+        var d = dato(b, p[0]);
+        return '<td><span class="bdg ' + (d.on ? 'ok">Activo' : 'warn">Pendiente') + '</span><br><small class="muted">' + (d.on ? d.clics + ' clics · ' + d.vistas + ' vistas' : esc(d.tablero) || 'Sin datos todavía') + '</small></td>';
+      }).join('') + '</tr>';
+    }).join('') + '</tbody>';
+  }
+
   function renderHealthMatrix() {
     var tbl = $('healthMatrixTbl'); if (!tbl) return;
     var rows = state.businesses.map(function (b) {
@@ -2082,7 +2114,7 @@
       var slug = nombre.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || ('negocio-' + Date.now());
       var srp = parseFloat(f.srp.value) || 34.99;
       var landed = parseFloat(f.landed.value) || 8.50;
-      var gw = srp * 0.0349 + 0.49, br = landed * 0.15, cb = srp * 0.01;
+      var gw = srp * 0.035, br = landed * 0.15, cb = srp * 0.01; // Wompi SV 3.50% (IVA incl.; verificar 1a liquidación Banco Agrícola)
       var profit = Math.round((srp - landed - gw - br - cb) * 100) / 100;
       var margin = Math.round((profit / srp) * 10000) / 100;
       var markup = Math.round((srp / Math.max(0.01, landed)) * 100) / 100;
@@ -2269,7 +2301,7 @@
     if (v === 'negocios') v = 'clusters';
     else if (v === 'rotacion' || v === 'creativos') v = 'reloj';
     else if (v === 'salud') v = 'escudo';
-    if (['clusters', 'reloj', 'escudo'].indexOf(v) < 0) v = 'clusters';
+    if (['clusters', 'mercado', 'reloj', 'escudo'].indexOf(v) < 0) v = 'clusters';
     state.view = v;
     document.body.dataset.view = v;
     document.querySelectorAll('#viewSeg button').forEach(function (b) { b.classList.toggle('on', b.dataset.view === v); });
@@ -2290,6 +2322,7 @@
     renderGrid();
     renderWarmup();
     renderHealthMatrix();
+    renderMercado();
     renderHashCmd();
     updateCentinelaBadge();
     icons();

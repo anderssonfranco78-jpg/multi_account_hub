@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "updated_at": "2026-12-19T11:42:30.090061+00:00",
+  "updated_at": "2026-12-19T14:53:36.169811+00:00",
   "total_businesses": 9,
   "businesses": [
     {
@@ -16,12 +16,12 @@
         "costo_proveedor_usd": 3.45,
         "costo_envio_usd": 1.99,
         "costo_puesto_usd": 5.44,
-        "beneficio_neto_usd": 21.47,
-        "margen_neto_pct": 71.59,
+        "beneficio_neto_usd": 22.38,
+        "margen_neto_pct": 74.62,
         "markup_multiplier": 5.51,
         "proveedor_url": "https://www.aliexpress.com/item/1005007791672610.html",
         "sourcing_cj_url": "https://cjdropshipping.com/list-detail.html?search=steamy%20pet%20brush",
-        "linea_logistica": "AliExpress Choice / USPS (7–12 días hábiles a EE. UU. · 7,111 uds en DSers · Tracking activo)",
+        "linea_logistica": "AliExpress Choice / USPS (9?18 d US ? Stone's Store 4.9? 1,029 rev ? Variante correcta mapeada: GREEN = 985 uds ? 3,108 DSers total ? 2026-12-19)",
         "paises_objetivo": [
           "US",
           "CA",
@@ -310,6 +310,30 @@
         "fb_page_id": "1347536081770971",
         "ig_user_id": "17841426080611526",
         "ig_handle": "@steamfurpro"
+      },
+      "mercados_usa": {
+        "pinterest": {
+          "estado": "pendiente_login",
+          "tablero": "Cat & Dog Grooming Finds",
+          "pines_publicados": 0,
+          "impresiones": 0,
+          "clics_salientes": 0,
+          "utm_url": "https://ralfandco.myshopify.com/products/steamfur-pro?utm_source=pinterest&utm_medium=organic&utm_campaign=steamfur-pro"
+        },
+        "google_shopping": {
+          "estado": "pendiente_login",
+          "listado_gratuito": true,
+          "impresiones": 0,
+          "clics": 0,
+          "utm_url": "https://ralfandco.myshopify.com/products/steamfur-pro?utm_source=google_shopping&utm_medium=free_listing&utm_campaign=steamfur-pro"
+        },
+        "bing_shopping": {
+          "estado": "pendiente_login",
+          "listado_gratuito": true,
+          "impresiones": 0,
+          "clics": 0,
+          "utm_url": "https://ralfandco.myshopify.com/products/steamfur-pro?utm_source=bing_shopping&utm_medium=free_listing&utm_campaign=steamfur-pro"
+        }
       }
     },
     {
@@ -322,15 +346,15 @@
         "categoria": "Dental Health & Personal Care",
         "descripcion": "Home dental hygiene scaler (37 kHz acoustic resonance, 5 modes & 9 intensity levels, UV sterilizer cap, LED spotlight, Smart Gum-Protection Chip). Standard Kit ($34.99) & Pro Kit ($44.99).",
         "precio_sugerido_usd": 44.99,
-        "costo_proveedor_usd": 14.59,
-        "costo_envio_usd": 1.99,
-        "costo_puesto_usd": 16.58,
-        "beneficio_neto_usd": 23.41,
-        "margen_neto_pct": 52.03,
-        "markup_multiplier": 2.71,
+        "costo_proveedor_usd": 14.75,
+        "costo_envio_usd": 0.0,
+        "costo_puesto_usd": 14.75,
+        "beneficio_neto_usd": 26.01,
+        "margen_neto_pct": 57.81,
+        "markup_multiplier": 3.05,
         "proveedor_url": "https://www.aliexpress.us/item/3256812408628459.html",
         "sourcing_cj_url": "https://cjdropshipping.com/list-detail.html?search=ultrasonic%20tooth%20cleaner",
-        "linea_logistica": "AliExpress Selection Standard / USPS (Shop1102733355 · White More Tools · 1,995 uds en DSers · 2026-12-04)",
+        "linea_logistica": "AliExpress Selection Standard / USPS (9?18 d US ? Shop1102733355 5.0? ? 1,995 DSers / 997 SKU ? qty 20/50/100 OK ? 2026-12-19)",
         "paises_objetivo": [
           "US",
           "CA",
@@ -619,6 +643,30 @@
         "fb_page_id": "1500320079822815",
         "ig_user_id": "17841425928504903",
         "ig_handle": "@ultrasmilepro.us"
+      },
+      "mercados_usa": {
+        "pinterest": {
+          "estado": "pendiente_login",
+          "tablero": "Daily Dental & Smile Care",
+          "pines_publicados": 0,
+          "impresiones": 0,
+          "clics_salientes": 0,
+          "utm_url": "https://ralfandco.myshopify.com/products/prosmile-ultrasonic?utm_source=pinterest&utm_medium=organic&utm_campaign=prosmile-ultrasonic"
+        },
+        "google_shopping": {
+          "estado": "pendiente_login",
+          "listado_gratuito": true,
+          "impresiones": 0,
+          "clics": 0,
+          "utm_url": "https://ralfandco.myshopify.com/products/prosmile-ultrasonic?utm_source=google_shopping&utm_medium=free_listing&utm_campaign=prosmile-ultrasonic"
+        },
+        "bing_shopping": {
+          "estado": "pendiente_login",
+          "listado_gratuito": true,
+          "impresiones": 0,
+          "clics": 0,
+          "utm_url": "https://ralfandco.myshopify.com/products/prosmile-ultrasonic?utm_source=bing_shopping&utm_medium=free_listing&utm_campaign=prosmile-ultrasonic"
+        }
       }
     },
     {
@@ -630,16 +678,16 @@
         "product_image": "assets/images/spinerelief.webp",
         "categoria": "Health & Ergonomics",
         "descripcion": "100% mechanical H-column pneumatic lumbar traction belt (116x13cm, fits 29\"-49\" waists with included extension belt, PU leather + TPU air core + manual pressure-gauge air pump) for L1-L5 disc decompression.",
-        "precio_sugerido_usd": 54.99,
-        "costo_proveedor_usd": 26.79,
+        "precio_sugerido_usd": 69.99,
+        "costo_proveedor_usd": 33.29,
         "costo_envio_usd": 0.0,
-        "costo_puesto_usd": 26.79,
-        "beneficio_neto_usd": 21.22,
-        "margen_neto_pct": 38.59,
-        "markup_multiplier": 2.05,
-        "proveedor_url": "https://www.aliexpress.com/item/1005007419053159.html",
+        "costo_puesto_usd": 33.29,
+        "beneficio_neto_usd": 28.56,
+        "margen_neto_pct": 40.81,
+        "markup_multiplier": 2.1,
+        "proveedor_url": "https://www.aliexpress.com/item/1005009917340126.html",
         "sourcing_cj_url": "https://cjdropshipping.com/list-detail.html?search=lumbar%20traction%20belt",
-        "linea_logistica": "AliExpress Standard / USPS (2,635 uds en DSers · Tracking activo · 2026-12-04)",
+        "linea_logistica": "AliExpress Standard / USPS (12?21 d US ? Professional Potective Store 4.8? ? 2,635 DSers / 882 Khaki ? qty 20/50 OK ? 2026-12-19)",
         "paises_objetivo": [
           "US",
           "CA",
@@ -928,6 +976,30 @@
         "fb_page_id": "1369649699575793",
         "ig_user_id": "17841456435452383",
         "ig_handle": "@spinereliefpro.us"
+      },
+      "mercados_usa": {
+        "pinterest": {
+          "estado": "pendiente_login",
+          "tablero": "Desk Comfort & Back Relief",
+          "pines_publicados": 0,
+          "impresiones": 0,
+          "clics_salientes": 0,
+          "utm_url": "https://ralfandco.myshopify.com/products/spinerelief-pro?utm_source=pinterest&utm_medium=organic&utm_campaign=spinerelief-pro"
+        },
+        "google_shopping": {
+          "estado": "pendiente_login",
+          "listado_gratuito": true,
+          "impresiones": 0,
+          "clics": 0,
+          "utm_url": "https://ralfandco.myshopify.com/products/spinerelief-pro?utm_source=google_shopping&utm_medium=free_listing&utm_campaign=spinerelief-pro"
+        },
+        "bing_shopping": {
+          "estado": "pendiente_login",
+          "listado_gratuito": true,
+          "impresiones": 0,
+          "clics": 0,
+          "utm_url": "https://ralfandco.myshopify.com/products/spinerelief-pro?utm_source=bing_shopping&utm_medium=free_listing&utm_campaign=spinerelief-pro"
+        }
       }
     },
     {
@@ -940,15 +1012,15 @@
         "categoria": "Automotive & Tactical Tools",
         "descripcion": "Handheld micro-turbine jet fan with 130,000 RPM brushless motor, 3 adjustable speed gears + Violent Turbo mode, detachable concentrator nozzle, and USB-C charging (CE/FCC/RoHS).",
         "precio_sugerido_usd": 59.99,
-        "costo_proveedor_usd": 15.55,
+        "costo_proveedor_usd": 12.69,
         "costo_envio_usd": 1.99,
-        "costo_puesto_usd": 17.54,
-        "beneficio_neto_usd": 36.64,
-        "margen_neto_pct": 61.08,
-        "markup_multiplier": 3.42,
-        "proveedor_url": "https://www.aliexpress.us/item/3256810301124414.html",
+        "costo_puesto_usd": 14.68,
+        "beneficio_neto_usd": 40.41,
+        "margen_neto_pct": 67.36,
+        "markup_multiplier": 4.09,
+        "proveedor_url": "https://www.aliexpress.us/item/3256811596519645.html",
         "sourcing_cj_url": "https://cjdropshipping.com/list-detail.html?search=turbo%20jet%20fan%20130000",
-        "linea_logistica": "AliExpress Selection Standard / USPS (~8 días US · OBAME Shop Store · X6 violent fan · 1,418 uds en DSers · 2026-12-04)",
+        "linea_logistica": "AliExpress Selection Standard / USPS (9?18 d US ? OBAME Shop Store 4.9? 18,648 rev ? ALERTA STOCK EN VIVO: 42 uds / Shopify 999 ? qty 50 tope 42 ? Global 1005011782834397 ? 2026-12-19)",
         "paises_objetivo": [
           "US",
           "CA",
@@ -1237,6 +1309,30 @@
         "fb_page_id": "1450285508166880",
         "ig_user_id": "17841447503956316",
         "ig_handle": "@aeroforcex3.us"
+      },
+      "mercados_usa": {
+        "pinterest": {
+          "estado": "pendiente_login",
+          "tablero": "PC Desk & Car Detailing Gear",
+          "pines_publicados": 0,
+          "impresiones": 0,
+          "clics_salientes": 0,
+          "utm_url": "https://ralfandco.myshopify.com/products/aeroforce-x3?utm_source=pinterest&utm_medium=organic&utm_campaign=aeroforce-x3"
+        },
+        "google_shopping": {
+          "estado": "pendiente_login",
+          "listado_gratuito": true,
+          "impresiones": 0,
+          "clics": 0,
+          "utm_url": "https://ralfandco.myshopify.com/products/aeroforce-x3?utm_source=google_shopping&utm_medium=free_listing&utm_campaign=aeroforce-x3"
+        },
+        "bing_shopping": {
+          "estado": "pendiente_login",
+          "listado_gratuito": true,
+          "impresiones": 0,
+          "clics": 0,
+          "utm_url": "https://ralfandco.myshopify.com/products/aeroforce-x3?utm_source=bing_shopping&utm_medium=free_listing&utm_campaign=aeroforce-x3"
+        }
       }
     },
     {
@@ -1249,15 +1345,15 @@
         "categoria": "Baby Care & Parenting",
         "descripcion": "Whisper-quiet 3-speed USB rechargeable baby nail trimmer with soft cushioned grinding pads and built-in front night LED light for pinch-free newborn, infant, toddler, and adult nail care.",
         "precio_sugerido_usd": 39.99,
-        "costo_proveedor_usd": 3.24,
+        "costo_proveedor_usd": 3.18,
         "costo_envio_usd": 9.99,
-        "costo_puesto_usd": 13.23,
-        "beneficio_neto_usd": 22.49,
-        "margen_neto_pct": 56.24,
-        "markup_multiplier": 3.02,
+        "costo_puesto_usd": 13.17,
+        "beneficio_neto_usd": 23.04,
+        "margen_neto_pct": 57.61,
+        "markup_multiplier": 3.04,
         "proveedor_url": "https://www.alibaba.com/product-detail/_1601985563057.html?channel=dropship&src=dsers",
         "sourcing_cj_url": "https://cjdropshipping.com/list-detail.html?search=baby%20nail%20trimmer",
-        "linea_logistica": "Alibaba Dropshipping Standard / USPS (~10 días hábiles a EE. UU. · 9,999 uds en DSers)",
+        "linea_logistica": "Alibaba Dropshipping Standard / USPS (14?42 d US ? Tienda 4.4? ? 0 rev prod ? Flete $9.99 pendiente confirmar con login Alibaba ? 2026-12-19)",
         "paises_objetivo": [
           "US",
           "CA",
@@ -1546,6 +1642,30 @@
         "fb_page_id": "1396830446854710",
         "ig_user_id": "17841450916880117",
         "ig_handle": "@babyhalopro.us"
+      },
+      "mercados_usa": {
+        "pinterest": {
+          "estado": "pendiente_login",
+          "tablero": "Safe Newborn & Baby Care",
+          "pines_publicados": 0,
+          "impresiones": 0,
+          "clics_salientes": 0,
+          "utm_url": "https://ralfandco.myshopify.com/products/babyhalo-pro?utm_source=pinterest&utm_medium=organic&utm_campaign=babyhalo-pro"
+        },
+        "google_shopping": {
+          "estado": "pendiente_login",
+          "listado_gratuito": true,
+          "impresiones": 0,
+          "clics": 0,
+          "utm_url": "https://ralfandco.myshopify.com/products/babyhalo-pro?utm_source=google_shopping&utm_medium=free_listing&utm_campaign=babyhalo-pro"
+        },
+        "bing_shopping": {
+          "estado": "pendiente_login",
+          "listado_gratuito": true,
+          "impresiones": 0,
+          "clics": 0,
+          "utm_url": "https://ralfandco.myshopify.com/products/babyhalo-pro?utm_source=bing_shopping&utm_medium=free_listing&utm_campaign=babyhalo-pro"
+        }
       }
     },
     {
@@ -1559,14 +1679,14 @@
         "descripcion": "Smart LED digital electric fabric shaver and lint remover in Pearl White & Rose Gold with 304 stainless-steel honeycomb guard, 5W rotary motor, and 5V USB charging.",
         "precio_sugerido_usd": 39.99,
         "costo_proveedor_usd": 3.18,
-        "costo_envio_usd": 10.34,
-        "costo_puesto_usd": 13.52,
-        "beneficio_neto_usd": 22.15,
-        "margen_neto_pct": 55.39,
-        "markup_multiplier": 2.96,
+        "costo_envio_usd": 10.83,
+        "costo_puesto_usd": 14.01,
+        "beneficio_neto_usd": 22.08,
+        "margen_neto_pct": 55.21,
+        "markup_multiplier": 2.85,
         "proveedor_url": "https://www.alibaba.com/product-detail/_1601456938669.html?channel=dropship&src=dsers",
         "sourcing_cj_url": "https://cjdropshipping.com/list-detail.html?search=electric%20fabric%20shaver%20led",
-        "linea_logistica": "Alibaba Dropshipping Standard / USPS (~14–17 días hábiles a EE. UU. · 9,999 uds en DSers)",
+        "linea_logistica": "Alibaba Dropshipping Standard / USPS (11?29 d US ? ALERTA Tienda 3.7? 6,895 rev ? 0 rev prod ? Flete pendiente confirmar con login Alibaba ? 2026-12-19)",
         "paises_objetivo": [
           "US",
           "CA",
@@ -1855,6 +1975,30 @@
         "fb_page_id": "1317542811453478",
         "ig_user_id": "17841457232654481",
         "ig_handle": "@luxeweavepro.us"
+      },
+      "mercados_usa": {
+        "pinterest": {
+          "estado": "pendiente_login",
+          "tablero": "Closet & Fabric Care Hacks",
+          "pines_publicados": 0,
+          "impresiones": 0,
+          "clics_salientes": 0,
+          "utm_url": "https://ralfandco.myshopify.com/products/luxeweave-pro?utm_source=pinterest&utm_medium=organic&utm_campaign=luxeweave-pro"
+        },
+        "google_shopping": {
+          "estado": "pendiente_login",
+          "listado_gratuito": true,
+          "impresiones": 0,
+          "clics": 0,
+          "utm_url": "https://ralfandco.myshopify.com/products/luxeweave-pro?utm_source=google_shopping&utm_medium=free_listing&utm_campaign=luxeweave-pro"
+        },
+        "bing_shopping": {
+          "estado": "pendiente_login",
+          "listado_gratuito": true,
+          "impresiones": 0,
+          "clics": 0,
+          "utm_url": "https://ralfandco.myshopify.com/products/luxeweave-pro?utm_source=bing_shopping&utm_medium=free_listing&utm_campaign=luxeweave-pro"
+        }
       }
     },
     {
@@ -1867,15 +2011,15 @@
         "categoria": "Garden & Outdoor Lighting",
         "descripcion": "10-LED swaying solar firefly garden stake light in Warm Golden White with flexible wind-responsive stems, IP65 all-weather waterproof rating, and automatic 8-12h dusk-to-dawn illumination.",
         "precio_sugerido_usd": 39.99,
-        "costo_proveedor_usd": 10.48,
-        "costo_envio_usd": 1.99,
-        "costo_puesto_usd": 12.47,
-        "beneficio_neto_usd": 23.36,
-        "margen_neto_pct": 58.41,
-        "markup_multiplier": 3.21,
+        "costo_proveedor_usd": 10.96,
+        "costo_envio_usd": 0.0,
+        "costo_puesto_usd": 10.96,
+        "beneficio_neto_usd": 25.59,
+        "margen_neto_pct": 63.99,
+        "markup_multiplier": 3.65,
         "proveedor_url": "https://www.aliexpress.us/item/3256809548020754.html",
         "sourcing_cj_url": "https://cjdropshipping.com/list-detail.html?search=solar%20firefly%20garden%20lights",
-        "linea_logistica": "AliExpress Selection Standard / USPS (~9 días US · FULLEVER Official Store · 5,988 uds en DSers · 2026-12-04)",
+        "linea_logistica": "AliExpress Selection Standard / USPS (9?18 d US ? FULLEVER Official Store ? 5,988 DSers / 999 SKU ? qty 20/50/100 OK ? 0 rev prod ? 2026-12-19)",
         "paises_objetivo": [
           "US",
           "CA",
@@ -2164,6 +2308,30 @@
         "fb_page_id": "1505848785937181",
         "ig_user_id": "17841452158030105",
         "ig_handle": "@solarfireflypro.us"
+      },
+      "mercados_usa": {
+        "pinterest": {
+          "estado": "pendiente_login",
+          "tablero": "Backyard Patio & Solar Lights",
+          "pines_publicados": 0,
+          "impresiones": 0,
+          "clics_salientes": 0,
+          "utm_url": "https://ralfandco.myshopify.com/products/solarfirefly-pro?utm_source=pinterest&utm_medium=organic&utm_campaign=solarfirefly-pro"
+        },
+        "google_shopping": {
+          "estado": "pendiente_login",
+          "listado_gratuito": true,
+          "impresiones": 0,
+          "clics": 0,
+          "utm_url": "https://ralfandco.myshopify.com/products/solarfirefly-pro?utm_source=google_shopping&utm_medium=free_listing&utm_campaign=solarfirefly-pro"
+        },
+        "bing_shopping": {
+          "estado": "pendiente_login",
+          "listado_gratuito": true,
+          "impresiones": 0,
+          "clics": 0,
+          "utm_url": "https://ralfandco.myshopify.com/products/solarfirefly-pro?utm_source=bing_shopping&utm_medium=free_listing&utm_campaign=solarfirefly-pro"
+        }
       }
     },
     {
@@ -2177,14 +2345,14 @@
         "descripcion": "Double-sided triangular magnetic window cleaner with NdFeB magnets, natural latex squeegee blades, replaceable absorbent cotton fiber pads, and built-in anti-fall wrist safety tether.",
         "precio_sugerido_usd": 49.99,
         "costo_proveedor_usd": 18.85,
-        "costo_envio_usd": 3.28,
-        "costo_puesto_usd": 22.13,
-        "beneficio_neto_usd": 21.81,
-        "margen_neto_pct": 43.63,
-        "markup_multiplier": 2.26,
+        "costo_envio_usd": 0.0,
+        "costo_puesto_usd": 18.85,
+        "beneficio_neto_usd": 26.06,
+        "margen_neto_pct": 52.13,
+        "markup_multiplier": 2.65,
         "proveedor_url": "https://www.aliexpress.us/item/3256808888648441.html",
         "sourcing_cj_url": "https://cjdropshipping.com/list-detail.html?search=magnetic%20window%20cleaner",
-        "linea_logistica": "AliExpress Standard Shipping / USPS (~8 días hábiles a EE. UU. · 6,930 uds en DSers)",
+        "linea_logistica": "AliExpress Standard Shipping / USPS (9?18 d US ? Gotop Home Living Store 5.0? 7 rev ? 6,923 DSers ? qty 20/50/100 OK ? base $24.99 <$20 neto ? 2026-12-19)",
         "paises_objetivo": [
           "US",
           "CA",
@@ -2343,6 +2511,30 @@
         "fb_page_id": "1479923461867527",
         "ig_user_id": "17841417602795955",
         "ig_handle": "@magneglidepro.us"
+      },
+      "mercados_usa": {
+        "pinterest": {
+          "estado": "pendiente_login",
+          "tablero": "Smart Home Cleaning Tools",
+          "pines_publicados": 0,
+          "impresiones": 0,
+          "clics_salientes": 0,
+          "utm_url": "https://ralfandco.myshopify.com/products/magneglide-pro?utm_source=pinterest&utm_medium=organic&utm_campaign=magneglide-pro"
+        },
+        "google_shopping": {
+          "estado": "pendiente_login",
+          "listado_gratuito": true,
+          "impresiones": 0,
+          "clics": 0,
+          "utm_url": "https://ralfandco.myshopify.com/products/magneglide-pro?utm_source=google_shopping&utm_medium=free_listing&utm_campaign=magneglide-pro"
+        },
+        "bing_shopping": {
+          "estado": "pendiente_login",
+          "listado_gratuito": true,
+          "impresiones": 0,
+          "clics": 0,
+          "utm_url": "https://ralfandco.myshopify.com/products/magneglide-pro?utm_source=bing_shopping&utm_medium=free_listing&utm_campaign=magneglide-pro"
+        }
       }
     },
     {
@@ -2358,12 +2550,12 @@
         "costo_proveedor_usd": 6.03,
         "costo_envio_usd": 17.89,
         "costo_puesto_usd": 23.92,
-        "beneficio_neto_usd": 19.75,
-        "margen_neto_pct": 39.51,
+        "beneficio_neto_usd": 20.23,
+        "margen_neto_pct": 40.47,
         "markup_multiplier": 2.09,
         "proveedor_url": "https://www.alibaba.com/product-detail/_1601375763259.html",
         "sourcing_cj_url": "https://cjdropshipping.com/list-detail.html?search=16%20in%201%20vegetable%20chopper",
-        "linea_logistica": "Alibaba Dropshipping Standard / USPS (Taizhou Hongmei · 15 in 1 green · 300 uds en DSers · 2026-12-04)",
+        "linea_logistica": "Alibaba Dropshipping Standard / USPS (11?28 d US ? Taizhou Hongmei 4.3? ? 300 DSers vs 100 Shopify ? Flete pendiente confirmar con login Alibaba ? 2026-12-19)",
         "paises_objetivo": [
           "US",
           "CA",
@@ -2522,7 +2714,33 @@
         "fb_page_id": "1340404629166559",
         "ig_user_id": "17841456356479059",
         "ig_handle": "@rapiddicepro.us"
+      },
+      "mercados_usa": {
+        "pinterest": {
+          "estado": "pendiente_login",
+          "tablero": "Fast Meal Prep Kitchen Tools",
+          "pines_publicados": 0,
+          "impresiones": 0,
+          "clics_salientes": 0,
+          "utm_url": "https://ralfandco.myshopify.com/products/rapiddice-pro?utm_source=pinterest&utm_medium=organic&utm_campaign=rapiddice-pro"
+        },
+        "google_shopping": {
+          "estado": "pendiente_login",
+          "listado_gratuito": true,
+          "impresiones": 0,
+          "clics": 0,
+          "utm_url": "https://ralfandco.myshopify.com/products/rapiddice-pro?utm_source=google_shopping&utm_medium=free_listing&utm_campaign=rapiddice-pro"
+        },
+        "bing_shopping": {
+          "estado": "pendiente_login",
+          "listado_gratuito": true,
+          "impresiones": 0,
+          "clics": 0,
+          "utm_url": "https://ralfandco.myshopify.com/products/rapiddice-pro?utm_source=bing_shopping&utm_medium=free_listing&utm_campaign=rapiddice-pro"
+        }
       }
     }
-  ]
+  ],
+  "wompi_sv_commission_pct": 3.5,
+  "wompi_sv_note": "Tarifa publicada oficial 3.50% IVA incl.; verificar primera liquidaci?n real en Banco Agr?cola."
 }
